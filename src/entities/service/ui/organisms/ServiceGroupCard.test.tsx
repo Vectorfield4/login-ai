@@ -11,11 +11,11 @@ describe("ServiceGroupCard", () => {
 
     expect(screen.getByRole("link", { name: "Веб и рост" })).toHaveAttribute(
       "href",
-      "/ru/services/group/web-growth",
+      "/ru/services/group/web-growth/",
     );
     expect(screen.getByRole("link", { name: "Мониторинг информации" })).toHaveAttribute(
       "href",
-      "/ru/services/information-monitoring",
+      "/ru/services/information-monitoring/",
     );
   });
 

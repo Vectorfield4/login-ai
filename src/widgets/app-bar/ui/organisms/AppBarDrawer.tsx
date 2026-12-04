@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import { useState } from "react";
+import { CONTACT_EMAIL } from "@/shared/config/constants";
 import { routeUrl } from "@/shared/data/routes";
 import { tokens } from "@/shared/design/tokens.stylex.ts";
 import { type AppLang, useT } from "@/shared/hooks/useT";
@@ -22,6 +23,18 @@ const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     marginTop: tokens.spacing2,
+  },
+  email: {
+    marginTop: tokens.spacing3,
+    minHeight: 44,
+    display: "inline-flex",
+    alignItems: "center",
+    paddingBlock: tokens.spacing1,
+    color: tokens.colorTextSecondary,
+    fontSize: tokens.sizeBody2,
+    textDecoration: "underline",
+    textUnderlineOffset: "0.2em",
+    overflowWrap: "anywhere",
   },
 });
 
@@ -75,6 +88,9 @@ export default function AppBarDrawer({ currentPath, lang, onNavigate }: AppBarDr
           );
         })}
       </nav>
+      <a href={`mailto:${CONTACT_EMAIL}`} {...stylex.props(styles.email)}>
+        {CONTACT_EMAIL}
+      </a>
     </>
   );
 }

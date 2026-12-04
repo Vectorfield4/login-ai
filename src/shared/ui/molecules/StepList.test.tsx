@@ -27,7 +27,7 @@ describe("StepList", () => {
     const { container } = render(<StepList items={makeSteps(2)} lang="ru" />);
     const links = container.querySelectorAll("a");
     expect(links).toHaveLength(2);
-    expect(links[0]).toHaveAttribute("href", "/ru/solutions/solution-0");
+    expect(links[0]).toHaveAttribute("href", "/ru/solutions/solution-0/");
     expect(links[0].querySelector("h4")?.textContent).toBe("title-0");
     expect(links[0].querySelector("p")?.textContent).toBe("text-0");
     expect(links[0].querySelector("svg")).not.toBeNull();

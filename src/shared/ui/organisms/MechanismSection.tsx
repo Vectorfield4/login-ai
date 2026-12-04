@@ -29,7 +29,7 @@ const styles = stylex.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: tokens.colorPrimarySoft,
-    color: tokens.colorPrimary,
+    color: tokens.colorPrimarySoftText,
     fontWeight: 700,
     fontVariantNumeric: "tabular-nums",
   },

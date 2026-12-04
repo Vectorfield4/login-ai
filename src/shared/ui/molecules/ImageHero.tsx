@@ -24,7 +24,7 @@ const styles = stylex.create({
     inset: 0,
     backgroundImage: {
       default: "linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.78) 100%)",
-      "@media (max-width: 699px)": "linear-gradient(180deg, rgba(0,0,0,0.66), rgba(0,0,0,0.84))",
+      "@media (max-width: 499px)": "linear-gradient(180deg, rgba(0,0,0,0.66), rgba(0,0,0,0.84))",
     },
   },
   content: {
@@ -39,12 +39,12 @@ const styles = stylex.create({
   },
   heading: {
     display: "flex",
-    flexDirection: { default: "row", "@media (max-width: 699px)": "column" },
-    alignItems: { default: "center", "@media (max-width: 699px)": "flex-start" },
+    flexDirection: { default: "row", "@media (max-width: 499px)": "column" },
+    alignItems: { default: "center", "@media (max-width: 499px)": "flex-start" },
     gap: tokens.spacing2,
   },
   title: {
-    fontSize: { default: tokens.sizeH2, "@media (max-width: 699px)": "1.875rem" },
+    fontSize: { default: tokens.sizeH2, "@media (max-width: 499px)": "1.875rem" },
     lineHeight: 1.2,
     textWrap: "balance",
   },

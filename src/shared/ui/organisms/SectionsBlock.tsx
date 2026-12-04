@@ -42,7 +42,7 @@ export function SectionsBlock({ sections, lang, style }: SectionsBlockProps) {
         >
           <ListItemScope position={index + 1} type={SCHEMA_TYPE.thing}>
             <CardContent style={styles.content}>
-              <Typography variant="h6" itemProp="name">
+              <Typography variant="h6" component="h3" itemProp="name">
                 {t(section.title)}
               </Typography>
               <Stack gap={1}>

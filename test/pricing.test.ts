@@ -47,7 +47,12 @@ describe("amoCRM analytics add-ons", () => {
     const spec = service.calculator;
     const base = initialState(spec);
     const calculate = (state: typeof base) =>
-      estimate(spec, state, () => undefined, () => undefined);
+      estimate(
+        spec,
+        state,
+        () => undefined,
+        () => undefined,
+      );
     expect(calculate(base).firstPeriod.low).toBe(350000);
 
     const options = [
@@ -59,9 +64,7 @@ describe("amoCRM analytics add-ons", () => {
       expect(base[field]).toBe(false);
       expect(calculate({ ...base, [field]: true }).firstPeriod.low).toBe(350000 + amount);
     }
-    expect(calculate({ ...base, pipelines: 3, scenarios: 4 }).firstPeriod.low).toBe(
-      425000,
-    );
+    expect(calculate({ ...base, pipelines: 3, scenarios: 4 }).firstPeriod.low).toBe(425000);
   });
 });
 

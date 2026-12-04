@@ -5,6 +5,7 @@ import { resolveBreadcrumbs } from "../../shared/data/breadcrumbs";
 import { routeUrl } from "../../shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "../../shared/data/schema";
 import { resolvePageMeta } from "../../shared/data/seo";
+import { YM_GOALS } from "../../shared/data/ymGoals";
 import { astroDicts } from "../../shared/i18n/dict";
 import { createT } from "../../shared/i18n/t";
 import type { TableRow } from "../../shared/types/investors";
@@ -152,6 +153,7 @@ const breadcrumbs = resolveBreadcrumbs("/investors", currentLang);
             <div style="margin-block-start: 16px;">
               <Button
                 href={routeUrl("/contacts", currentLang)}
+                ymGoal={YM_GOALS.investorsHeroCta}
                 variant="contained"
                 size="large"
               >
@@ -177,6 +179,7 @@ const breadcrumbs = resolveBreadcrumbs("/investors", currentLang);
         text={t("investorsPage.ctaText")}
         buttonLabel={t("investorsPage.ctaButton")}
         to="/contacts"
+        ymGoal={YM_GOALS.investorsCta}
         lang={currentLang}
       />
     </main>

@@ -2,6 +2,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { MouseEventHandler, ReactNode } from "react";
 import type { MicrodataAttributes } from "@/shared/data/schema";
+import type { YmGoal } from "@/shared/data/ymGoals";
 import { tokens } from "../../design/tokens.stylex.ts";
 
 type Variant = "contained" | "outlined" | "soft" | "text";
@@ -13,6 +14,8 @@ type ButtonProps = {
   disabled?: boolean;
   fullWidth?: boolean;
   href?: string;
+  target?: "_blank" | "_self";
+  ymGoal?: YmGoal;
   onClick?: MouseEventHandler<HTMLElement>;
   style?: StyleXStyles;
   children: ReactNode;
@@ -48,13 +51,13 @@ const styles = stylex.create({
   },
   outlined: {
     backgroundColor: "transparent",
-    color: tokens.colorPrimary,
+    color: tokens.colorPrimarySoftText,
     border: `1px solid ${tokens.colorPrimary}`,
     ":hover": { backgroundColor: tokens.colorPrimarySoft },
   },
   soft: {
     backgroundColor: tokens.colorPrimarySoft,
-    color: tokens.colorPrimary,
+    color: tokens.colorPrimarySoftText,
     ":hover": { backgroundColor: tokens.colorPrimarySoftHover },
   },
   text: {
@@ -96,6 +99,8 @@ export function Button({
   disabled = false,
   fullWidth = false,
   href,
+  target,
+  ymGoal,
   onClick,
   style,
   children,
@@ -110,7 +115,16 @@ export function Button({
   );
   if (href) {
     return (
-      <a href={href} aria-disabled={disabled} onClick={onClick} {...commonProps} {...microdata}>
+      <a
+        href={href}
+        target={target}
+        data-ym-goal={ymGoal}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
+        aria-disabled={disabled}
+        onClick={onClick}
+        {...commonProps}
+        {...microdata}
+      >
         {children}
       </a>
     );

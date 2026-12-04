@@ -43,7 +43,7 @@ const solutions: Solution[] = [
   }),
 ];
 
-const href = (slug: string) => `/ru/solutions/${slug}`;
+const href = (slug: string) => `/ru/solutions/${slug}/`;
 
 function solutionLinks(): string[] {
   return screen

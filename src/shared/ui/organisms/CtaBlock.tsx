@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import { routeUrl } from "../../data/routes";
+import type { YmGoal } from "../../data/ymGoals";
 import { tokens } from "../../design/tokens.stylex.ts";
 import { Button } from "../atoms/Button";
 import { Card } from "../atoms/Card";
@@ -13,6 +14,7 @@ type CtaBlockProps = {
   buttonLabel: string;
   /** Чистый путь без языкового префикса (локаль подтянется из lang). */
   to?: string;
+  ymGoal: YmGoal;
   lang: "ru" | "en";
 };
 
@@ -37,7 +39,14 @@ const styles = stylex.create({
  * CTA-блок перед футером: секция с alt-фоном и карточкой с красной полосой
  * (кастомный variant="accent") и кнопкой primary.
  */
-export function CtaBlock({ title, text, buttonLabel, to = "/services", lang }: CtaBlockProps) {
+export function CtaBlock({
+  title,
+  text,
+  buttonLabel,
+  to = "/services",
+  lang,
+  ymGoal,
+}: CtaBlockProps) {
   return (
     <Section alt>
       <Container>
@@ -48,7 +57,13 @@ export function CtaBlock({ title, text, buttonLabel, to = "/services", lang }: C
           <Typography variant="body1" color="textSecondary" style={styles.text}>
             {text}
           </Typography>
-          <Button variant="contained" size="large" href={routeUrl(to, lang)} style={styles.button}>
+          <Button
+            variant="contained"
+            size="large"
+            href={routeUrl(to, lang)}
+            ymGoal={ymGoal}
+            style={styles.button}
+          >
             {buttonLabel}
           </Button>
         </Card>

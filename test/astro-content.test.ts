@@ -62,7 +62,7 @@ describe("astro dict: паритет RU/EN через createT", () => {
   it("createT резолвит ключи и интерполирует {var}", () => {
     const t = createT("ru", astroDicts);
     expect(t("services.software-development.title")).toContain("Разработка");
-    expect(t("ui.footer", { year: 2026 })).toBe("© 2026 Login AI");
+    expect(t("ui.footer", { year: 2026 })).toBe("© 2026 Логин ИИ");
   });
 
   it("в словарях нет сырых ключей (значений-ссылок вида ns.slug.field)", () => {

@@ -11,6 +11,7 @@ import { resolveBreadcrumbs } from "../../shared/data/breadcrumbs";
 import { routeUrl } from "../../shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "../../shared/data/schema";
 import { resolvePageMeta } from "../../shared/data/seo";
+import { YM_GOALS } from "../../shared/data/ymGoals";
 import { astroDicts } from "../../shared/i18n/dict";
 import { createT } from "../../shared/i18n/t";
 import { Container, Grid, Section, Typography } from "../../shared/ui/atoms";
@@ -123,6 +124,7 @@ const breadcrumbs = resolveBreadcrumbs("/services", currentLang);
         text={t("servicesPage.ctaText")}
         buttonLabel={t("servicesPage.ctaButton")}
         to="/contacts"
+        ymGoal={YM_GOALS.servicesHubCta}
         lang={currentLang}
       />
     </main>

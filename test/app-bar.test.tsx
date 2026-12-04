@@ -60,7 +60,7 @@ afterEach(() => {
 
 describe("AppBar", () => {
   it("логотип отдаётся строкой-путем, а не объектом ассета", () => {
-    const { container } = renderAppBar("/ru/cases");
+    const { container } = renderAppBar("/ru/cases/");
 
     const logo = container.querySelector("img[width='32']");
     expect(logo).not.toBeNull();
@@ -68,26 +68,26 @@ describe("AppBar", () => {
   });
 
   it("ведёт пункт «Решения» на индекс раздела", () => {
-    renderAppBar("/ru/cases");
+    renderAppBar("/ru/cases/");
 
-    expect(screen.getByRole("link", { name: "Решения" })).toHaveAttribute("href", "/ru/solutions");
+    expect(screen.getByRole("link", { name: "Решения" })).toHaveAttribute("href", "/ru/solutions/");
   });
 
   it("отмечает индекс раздела текущей страницей", () => {
-    renderAppBar("/ru/solutions");
+    renderAppBar("/ru/solutions/");
 
     expect(screen.getByRole("link", { name: "Решения" })).toHaveAttribute("aria-current", "page");
   });
 
   it("оставляет раздел открытым, но не текущим на детальной странице", () => {
-    renderAppBar("/ru/solutions/customer-experience");
+    renderAppBar("/ru/solutions/customer-experience/");
 
     const trigger = screen.getByRole("link", { name: "Решения" });
     expect(trigger).toHaveAttribute("aria-current", "true");
   });
 
   it("подсвечивает текущее решение в выпадающем списке", () => {
-    renderAppBar("/ru/solutions/customer-experience");
+    renderAppBar("/ru/solutions/customer-experience/");
 
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Решения" }).parentElement as Element);
 
@@ -98,7 +98,7 @@ describe("AppBar", () => {
   });
 
   it("подсвечивает ссылку на все решения на индексе раздела", () => {
-    renderAppBar("/ru/solutions");
+    renderAppBar("/ru/solutions/");
 
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Решения" }).parentElement as Element);
 
@@ -108,13 +108,13 @@ describe("AppBar", () => {
   });
 
   it("держит раздел услуг активным на странице услуги", () => {
-    renderAppBar("/ru/services/information-monitoring");
+    renderAppBar("/ru/services/information-monitoring/");
 
     expect(screen.getByRole("link", { name: "Услуги" })).toHaveAttribute("aria-current", "true");
   });
 
   it("подкрашивает группу и направление текущей услуги, но без подчёркивания", () => {
-    renderAppBar("/ru/services/information-monitoring");
+    renderAppBar("/ru/services/information-monitoring/");
 
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Услуги" }).parentElement as Element);
 
@@ -128,29 +128,29 @@ describe("AppBar", () => {
   });
 
   it("добавляет ссылку на все решения в выпадающий список", () => {
-    renderAppBar("/ru/cases");
+    renderAppBar("/ru/cases/");
 
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Решения" }).parentElement as Element);
 
     expect(screen.getByRole("menuitem", { name: "Все решения" })).toHaveAttribute(
       "href",
-      "/ru/solutions",
+      "/ru/solutions/",
     );
   });
 
   it("добавляет ссылку на все услуги в выпадающий список", () => {
-    renderAppBar("/ru/cases");
+    renderAppBar("/ru/cases/");
 
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Услуги" }).parentElement as Element);
 
     expect(screen.getByRole("menuitem", { name: "Все услуги" })).toHaveAttribute(
       "href",
-      "/ru/services",
+      "/ru/services/",
     );
   });
 
   it("ставит ссылку на все решения первым в выпадающем списке", () => {
-    renderAppBar("/ru/cases");
+    renderAppBar("/ru/cases/");
 
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Решения" }).parentElement as Element);
 
@@ -159,7 +159,7 @@ describe("AppBar", () => {
   });
 
   it("закрывает прошлый раздел сразу при переключении на другой", () => {
-    renderAppBar("/ru/cases");
+    renderAppBar("/ru/cases/");
 
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Решения" }).parentElement as Element);
     expect(screen.getByRole("menuitem", { name: "Все решения" })).toBeInTheDocument();
@@ -171,7 +171,7 @@ describe("AppBar", () => {
   });
 
   it("раскрывает группы направления при наведении", () => {
-    renderAppBar("/ru/cases");
+    renderAppBar("/ru/cases/");
 
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Услуги" }).parentElement as Element);
     expect(screen.queryByRole("menuitem", { name: "ИИ-интеграции" })).not.toBeInTheDocument();
@@ -183,7 +183,7 @@ describe("AppBar", () => {
   });
 
   it("раскрывает услуги группы на десктопе", () => {
-    renderAppBar("/ru/cases");
+    renderAppBar("/ru/cases/");
 
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Услуги" }).parentElement as Element);
     fireEvent.mouseEnter(
@@ -195,12 +195,12 @@ describe("AppBar", () => {
 
     expect(screen.getByRole("menuitem", { name: "Интеграция ИИ с CRM" })).toHaveAttribute(
       "href",
-      "/ru/services/ai-crm-integration",
+      "/ru/services/ai-crm-integration/",
     );
   });
 
   it("раскрывает раздел решений в мобильном меню", () => {
-    openMobileDrawer("/ru/solutions");
+    openMobileDrawer("/ru/solutions/");
 
     const toggle = screen.getByRole("button", { name: "Решения" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -210,11 +210,11 @@ describe("AppBar", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     const sectionLinks = within(toggle.parentElement as HTMLElement).getAllByRole("link");
     expect(sectionLinks[0]).toHaveTextContent("Все решения");
-    expect(sectionLinks[0]).toHaveAttribute("href", "/ru/solutions");
+    expect(sectionLinks[0]).toHaveAttribute("href", "/ru/solutions/");
   });
 
   it("подсвечивает текущую страницу в раскрытом разделе мобильного меню", () => {
-    openMobileDrawer("/ru/solutions/customer-experience");
+    openMobileDrawer("/ru/solutions/customer-experience/");
 
     fireEvent.click(screen.getByRole("button", { name: "Решения" }));
 
@@ -226,7 +226,7 @@ describe("AppBar", () => {
   });
 
   it("оставляет мобильное меню на двух уровнях", () => {
-    openMobileDrawer("/ru/cases");
+    openMobileDrawer("/ru/cases/");
 
     fireEvent.click(screen.getByRole("button", { name: "Услуги" }));
     fireEvent.click(screen.getByRole("button", { name: "Инженерия и интеграции" }));
@@ -236,7 +236,7 @@ describe("AppBar", () => {
   });
 
   it("закрывает мобильное меню после перехода по ссылке", () => {
-    openMobileDrawer("/ru/cases");
+    openMobileDrawer("/ru/cases/");
 
     fireEvent.click(screen.getByRole("button", { name: "Компания" }));
     fireEvent.click(screen.getByRole("link", { name: "Кейсы" }));
@@ -290,7 +290,7 @@ describe("Посадка вложенного меню во вьюпорт", () 
   });
 
   it("поднимает третье вложенное меню над нижним краем экрана", () => {
-    renderAppBar("/ru/cases");
+    renderAppBar("/ru/cases/");
 
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Услуги" }).parentElement as Element);
     fireEvent.mouseEnter(

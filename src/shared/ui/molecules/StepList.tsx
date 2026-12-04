@@ -36,7 +36,7 @@ const styles = stylex.create({
     height: 32,
     borderRadius: "50%",
     backgroundColor: tokens.colorPrimarySoft,
-    color: tokens.colorPrimary,
+    color: tokens.colorPrimarySoftText,
     fontSize: tokens.sizeBody2,
     fontWeight: tokens.weightH6,
     lineHeight: 1,

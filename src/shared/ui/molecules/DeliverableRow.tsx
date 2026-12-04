@@ -30,10 +30,18 @@ const styles = stylex.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: tokens.colorPrimarySoft,
-    color: tokens.colorPrimary,
+    color: tokens.colorPrimarySoftText,
   },
   title: { gridColumn: "2", gridRow: "1", minWidth: 0 },
   text: { gridColumn: "2", gridRow: "2", minWidth: 0 },
+  dossier: {
+    height: "auto",
+    paddingBlock: tokens.spacing2,
+    paddingInline: 0,
+    border: 0,
+    borderBottom: `1px solid ${tokens.colorDivider}`,
+    borderRadius: 0,
+  },
 });
 
 /** Строка состава поставки: иконка-компонент, короткое имя и пояснение. */
@@ -42,11 +50,13 @@ export function DeliverableRow({
   text,
   lang,
   position,
+  presentation = "cards",
 }: {
   title: string;
   text: string;
   lang: AppLang;
   position: number;
+  presentation?: "cards" | "dossier";
 }) {
   const t = useT(lang);
   return (
@@ -54,7 +64,7 @@ export function DeliverableRow({
       itemScope
       itemProp="itemListElement"
       itemType={schemaIri(SCHEMA_TYPE.listItem)}
-      {...stylex.props(styles.root)}
+      {...stylex.props(styles.root, presentation === "dossier" && styles.dossier)}
     >
       <ListItemScope position={position} type={SCHEMA_TYPE.thing}>
         <span {...stylex.props(styles.mark)}>

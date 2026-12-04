@@ -21,13 +21,13 @@ const styles = stylex.create({
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
     gap: tokens.spacing4,
-    "@media (min-width: 700px)": {
+    "@media (min-width: 500px)": {
       gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
     },
   },
   figure: { margin: 0, minWidth: 0 },
   wide: { gridColumn: "1 / -1" },
-  portrait: { "@media (min-width: 700px)": { gridRow: "span 2" } },
+  portrait: { "@media (min-width: 500px)": { gridRow: "span 2" } },
   link: {
     display: "block",
     borderRadius: tokens.radiusBorder,
@@ -38,7 +38,7 @@ const styles = stylex.create({
   },
   image: { display: "block", width: "100%", height: "auto" },
   plan: {
-    height: { default: 520, "@media (max-width: 699px)": 480 },
+    height: { default: 520, "@media (max-width: 499px)": 480 },
     objectFit: "contain",
     padding: tokens.spacing3,
     boxSizing: "border-box",
@@ -87,7 +87,7 @@ export function ProjectExamplesSection({
                 sizes={
                   item.layout === "wide"
                     ? "(min-width: 1200px) 1120px, 100vw"
-                    : "(min-width: 700px) 550px, 100vw"
+                    : "(min-width: 500px) 550px, 100vw"
                 }
                 width={item.width}
                 height={item.height}

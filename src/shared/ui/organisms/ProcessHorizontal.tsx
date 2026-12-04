@@ -245,7 +245,9 @@ export function ProcessHorizontal({
                   <Typography variant="body2" color="primary" style={styles.step}>
                     {index + 1}
                   </Typography>
-                  <Typography variant="h6">{t(item.title)}</Typography>
+                  <Typography variant="h6" component="h3">
+                    {t(item.title)}
+                  </Typography>
                   <Typography variant="body2" color="textSecondary">
                     {t(item.text)}
                   </Typography>

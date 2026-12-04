@@ -5,8 +5,9 @@
  * legacy `localizePath` layout: `/` + `/ru/*` + `/en/*`.
  */
 export function routeUrl(path: string, lang: "ru" | "en", fragment?: string): string {
+  const route = path === "/" ? "/" : path.endsWith("/") ? path : `${path}/`;
   const base =
-    path === "/" ? (lang === "ru" ? "/" : "/en") : lang === "ru" ? `/ru${path}` : `/en${path}`;
+    route === "/" ? (lang === "ru" ? "/" : "/en") : lang === "ru" ? `/ru${route}` : `/en${route}`;
   return fragment ? `${base}#${fragment}` : base;
 }
 

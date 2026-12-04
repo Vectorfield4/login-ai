@@ -120,6 +120,7 @@ export default function NavChildrenList({
                 <NavLink
                   key={entry.slug}
                   href={routeUrl(path, lang)}
+                  target={entry.target}
                   variant={variant}
                   role={itemRole}
                   active={current || holds}
@@ -172,6 +173,7 @@ export default function NavChildrenList({
                         <NavLink
                           key={service.slug}
                           href={routeUrl(servicePath, lang)}
+                          target={service.target}
                           variant={variant}
                           role={itemRole}
                           active={serviceCurrent || serviceHolds}

@@ -2,16 +2,22 @@
 import { getNewsReferencing } from "../../../app/data/newsCollection";
 import { getSolutionImage } from "../../../app/data/solutionImages";
 import BaseLayout from "../../../app/layouts/BaseLayout.astro";
-import { getSolutionBySlug, getSolutions } from "../../../entities/solution";
+import {
+  getSolutionBySlug,
+  getSolutionContents,
+  getSolutions,
+  SolutionContentsIndex,
+  SolutionOfferSection,
+} from "../../../entities/solution";
 import { resolveBreadcrumbs } from "../../../shared/data/breadcrumbs";
 import { routeUrl } from "../../../shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "../../../shared/data/schema";
 import { resolvePageMeta } from "../../../shared/data/seo";
+import { YM_GOALS } from "../../../shared/data/ymGoals";
 import { astroDicts } from "../../../shared/i18n/dict";
 import { createT } from "../../../shared/i18n/t";
 import {
   Alert,
-  Button,
   Container,
   Grid,
   Section,
@@ -27,13 +33,13 @@ import { FaqSection } from "../../../shared/ui/organisms/FaqSection";
 import { FeatureCard } from "../../../shared/ui/organisms/FeatureCard";
 import { FitSection } from "../../../shared/ui/organisms/FitSection";
 import { PrecedentsSection } from "../../../shared/ui/organisms/PrecedentsSection";
-import { PricingSection } from "../../../shared/ui/organisms/PricingSection";
 import { ProcessHorizontal } from "../../../shared/ui/organisms/ProcessHorizontal";
 import { SectionsBlock } from "../../../shared/ui/organisms/SectionsBlock";
 import { VideoShowcase } from "../../../shared/ui/organisms/VideoShowcase";
 import { AppBar } from "../../../widgets/app-bar";
 import { CostCalculator } from "../../../widgets/cost-calculator";
 import { SolutionEcosystemSection } from "../../../widgets/solution-ecosystem";
+import "../../../app/styles/solution-pages.css";
 
 export function getStaticPaths() {
   const langs = ["ru", "en"] as const;
@@ -56,6 +62,7 @@ const meta = resolvePageMeta(currentLang, `/solutions/${slug}`);
 const t = createT(currentLang, astroDicts);
 const heroImage = getSolutionImage(solution.slug);
 const breadcrumbs = resolveBreadcrumbs(`/solutions/${slug}`, currentLang);
+const contentsGroups = getSolutionContents(solution);
 // Обратная связь: статьи, ссылающиеся на это решение в frontmatter.
 const relatedNews = await getNewsReferencing("solution", slug, currentLang);
 ---
@@ -72,72 +79,45 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
     videos: solution.showcase?.items,
   }}
 >
-  <div class="page">
+  <div class="page solution-dossier" id="solution-dossier">
     <AppBar lang={currentLang} client:visible />
     <main class="page-main" itemScope itemType={schemaIri(SCHEMA_TYPE.webPage)}>
       {breadcrumbs ? (
         <Breadcrumbs items={breadcrumbs.items} lang={currentLang} />
       ) : null}
 
-      <Section itemScope itemProp="mainEntity" itemType={schemaIri(SCHEMA_TYPE.product)}>
-        <Container>
-          <Grid container alignItems="center" spacing={3}>
-            <Grid item size={12} md={heroImage ? 7 : 12}>
-              <Stack gap={2}>
-                <Typography variant="h2" component="h1" itemProp="name">
-                  {t(solution.title)}
-                </Typography>
-                <Typography variant="h6" color="textSecondary">
-                  {t(solution.tagline)}
-                </Typography>
-                <Typography variant="body1" itemProp="description">
-                  {t(solution.description)}
-                </Typography>
-                <span
-                  itemProp="offers"
-                  itemScope
-                  itemType={schemaIri(SCHEMA_TYPE.offer)}
-                  style="display: none;"
-                >
-                  <meta itemProp="priceCurrency" content="RUB" />
-                  <meta
-                    itemProp="price"
-                    content={String(solution.price?.amount ?? 0)}
-                  />
-                </span>
-                <Stack direction="row" gap={1}>
-                  <Button
-                    href={routeUrl("/contacts", currentLang)}
-                    variant="contained"
-                    size="large"
-                  >
-                    {t("solutionPage.ctaButton")}
-                  </Button>
-                </Stack>
-              </Stack>
-            </Grid>
-            {heroImage ? (
-              <Grid item size={12} md={5}>
-                <img
-                  src={heroImage.src}
-                  alt=""
-                  role="presentation"
-                  style="width: 100%; display: block; border-radius: 12px; box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);"
-                />
-              </Grid>
-            ) : null}
-          </Grid>
-        </Container>
-      </Section>
+      <SolutionOfferSection
+        title={t(solution.title)}
+        tagline={t(solution.tagline)}
+        description={t(solution.description)}
+        image={heroImage?.src}
+        contactHref={routeUrl("/contacts", currentLang)}
+        contactLabel={t("solutionPage.ctaButton")}
+      />
 
-      {solution.price ? (
-        <PricingSection lang={currentLang} price={solution.price} packages={solution.packages} />
+      <SolutionContentsIndex
+        lang={currentLang}
+        title={t("solutionPage.contentsTitle")}
+        groups={contentsGroups}
+      />
+
+      {solution.deliverables?.length ? (
+        <div id="deliverables" data-folio-section>
+          <DeliverablesSection lang={currentLang} items={solution.deliverables} title="solutionPage.deliverablesTitle" presentation="dossier" />
+        </div>
       ) : null}
 
+      <div id="description" class="dossier-description" data-folio-section>
+      <Container>
+        <Typography variant="body1">
+          {t(solution.description)}
+        </Typography>
+      </Container>
+      </div>
+
       {solution.features?.length ? (
-        <BlockSection
+        <BlockSection id="features"
           alt
-          eyebrow={t("solutionPage.featuresEyebrow")}
           title={t("solutionPage.featuresTitle")}
         >
           <Grid container spacing={3}>
@@ -153,25 +133,16 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
         </BlockSection>
       ) : null}
 
-      {solution.deliverables?.length ? (
-        <DeliverablesSection
-          lang={currentLang}
-          items={solution.deliverables}
-          eyebrow="solutionPage.deliverablesEyebrow"
-          title="solutionPage.deliverablesTitle"
-        />
-      ) : null}
-
       {solution.processSteps?.length ? (
-        <ProcessHorizontal client:load lang={currentLang} eyebrow="solutionPage.processEyebrow" title="solutionPage.processTitle" items={solution.processSteps} />
+        <div id="process" data-folio-section><ProcessHorizontal client:load lang={currentLang} title="solutionPage.processTitle" items={solution.processSteps} /></div>
       ) : null}
 
       {solution.fitItems?.length ? (
-        <FitSection lang={currentLang} alt eyebrow="solutionPage.fitEyebrow" title="solutionPage.fitTitle" items={solution.fitItems} />
+        <div id="fit" data-folio-section><FitSection lang={currentLang} alt title="solutionPage.fitTitle" items={solution.fitItems} /></div>
       ) : null}
 
       {solution.niches?.length ? (
-        <BlockSection alt eyebrow={t("solutionPage.nichesEyebrow")} title={t("solutionPage.nichesTitle")}>
+        <BlockSection id="niches" alt title={t("solutionPage.nichesTitle")}>
           <Stack gap={1}>
             {solution.niches.map((niche) => (
               <Typography key={niche} variant="body1">
@@ -183,17 +154,17 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
       ) : null}
 
       {solution.precedents?.length ? (
-        <PrecedentsSection lang={currentLang} eyebrow="solutionPage.precedentsEyebrow" title="solutionPage.precedentsTitle" items={solution.precedents} />
+        <div id="precedents" data-folio-section><PrecedentsSection lang={currentLang} title="solutionPage.precedentsTitle" items={solution.precedents} /></div>
       ) : null}
 
       {solution.sections?.map((section, index) => (
-        <BlockSection key={section.title} alt={index % 2 === 1} title={t(section.title)}>
+        <BlockSection key={section.title} id={`solution-detail-${index}`} alt={index % 2 === 1} title={t(section.title)}>
           <SectionsBlock lang={currentLang} sections={[section]} />
         </BlockSection>
       ))}
 
       {solution.technologies?.length ? (
-        <BlockSection eyebrow={t("solutionPage.techEyebrow")} title={t("solutionPage.techTitle")}>
+        <BlockSection id="technologies" title={t("solutionPage.techTitle")}>
           <Grid container spacing={3}>
             {solution.technologies.map((tech) => (
               <Grid key={tech.title} item size={12} md={4}>
@@ -206,8 +177,8 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
 
       {solution.referencesNote ? (
         <BlockSection
+          id="references"
           alt
-          eyebrow={t("solutionPage.refsEyebrow")}
           title={t("solutionPage.refsTitle")}
         >
           <Alert severity="info">{t(solution.referencesNote)}</Alert>
@@ -215,7 +186,7 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
       ) : null}
 
       {solution.businessCategories?.length ? (
-        <BlockSection eyebrow={t("solutionPage.catsEyebrow")} title={t("solutionPage.catsTitle")}>
+        <BlockSection id="categories" title={t("solutionPage.catsTitle")}>
           <Grid container spacing={3}>
             {solution.businessCategories.map((category) => (
               <Grid key={category.title} item size={12} md={4}>
@@ -227,36 +198,59 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
       ) : null}
 
       {solution.showcase ? (
-        <Section alt>
+        <Section id="showcase" alt>
           <Container>
             <SectionHeader
-              eyebrow={t("solutionPage.portfolioEyebrow")}
               title={t(solution.showcase.title)}
               subtitle={t(solution.showcase.note)}
-              action={{ label: t("showcase.sectionCta"), href: routeUrl("/contacts", currentLang) }}
+              action={{ label: t("showcase.sectionCta"), href: routeUrl("/contacts", currentLang), ymGoal: YM_GOALS.solutionDetailShowcase }}
             />
             <VideoShowcase client:only="react" showcase={solution.showcase} lang={currentLang} />
           </Container>
         </Section>
       ) : null}
 
-      <SolutionEcosystemSection relevants={solution.relevants} lang={currentLang} />
+      <div id="related" data-folio-section><SolutionEcosystemSection relevants={solution.relevants} lang={currentLang} /></div>
 
       {solution.calculator ? (
-        <CostCalculator client:visible kind="solution" slug={solution.slug} lang={currentLang} />
+        <div id="calculator" data-folio-section><CostCalculator client:visible kind="solution" slug={solution.slug} lang={currentLang} /></div>
       ) : null}
 
       {solution.faqItems?.length ? (
-        <FaqSection lang={currentLang} alt eyebrow="solutionPage.faqEyebrow" title="solutionPage.faqTitle" items={solution.faqItems} />
+        <div id="faq" data-folio-section><FaqSection lang={currentLang} alt title="solutionPage.faqTitle" items={solution.faqItems} /></div>
       ) : null}
 
-      <CtaBlock
+      <div id="contact" data-folio-section><CtaBlock
         title={t("solutionPage.ctaTitle")}
         text={t("solutionPage.ctaText")}
         buttonLabel={t("solutionPage.ctaButton")}
         to="/contacts"
+        ymGoal={YM_GOALS.solutionDetailFooterCta}
         lang={currentLang}
-      />
+      /></div>
     </main>
   </div>
 </BaseLayout>
+
+<script>
+  const folioLinks = [...document.querySelectorAll<HTMLAnchorElement>(".dossier-index a[data-folio-link]")];
+  const dossierIndex = document.querySelector<HTMLDetailsElement>(".dossier-index");
+  const mobileIndex = window.matchMedia("(max-width: 640px)");
+  const syncIndex = () => dossierIndex?.toggleAttribute("open", !mobileIndex.matches);
+  syncIndex();
+  mobileIndex.addEventListener("change", syncIndex);
+  const folioTargets = folioLinks
+    .map((link) => document.querySelector<HTMLElement>(link.hash))
+    .filter((target): target is HTMLElement => Boolean(target));
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      for (const link of folioLinks) {
+        if (link.hash === `#${visible.target.id}`) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }, { rootMargin: "-18% 0px -65% 0px", threshold: [0, 0.2, 0.5] });
+    for (const target of folioTargets) observer.observe(target);
+  }
+</script>

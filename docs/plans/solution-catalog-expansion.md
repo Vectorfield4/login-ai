@@ -1,6 +1,9 @@
 # Solution catalog expansion
 
-Status: planned. Extracted from `service-catalog-expansion.md` on 2026-10-21.
+Status: future backlog; not approved for implementation. Extracted from
+`service-catalog-expansion.md` on 2026-10-21. The current published solution
+catalog is maintained in `src/entities/solution/model/fixtures.ts`; this
+backlog's slugs and pricing assumptions do not describe that catalog.
 Covers Waves 10–12: 11 industry and function solutions plus the final
 precedent and SEO pass. Waves 0–9 and all 36 services are complete in the
 service plan.
@@ -39,8 +42,10 @@ Each page ships with three packages, a calculator, one or more precedents, RU
 
 ## Packages
 
-Three packages per solution: Pilot, Implementation, Platform. The implementation
-amount is the advertised floor and the solution `price.amount`.
+Three packages per solution: Pilot, Implementation, Platform. The amounts below
+are unapproved planning estimates. They must not be rendered as public solution
+page prices; B2B estimates depend on the brief and are handled by the calculator
+and follow-up discussion.
 
 | Solution | Pilot | Implementation | Platform |
 |---|---:|---:|---:|

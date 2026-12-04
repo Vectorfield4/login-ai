@@ -19,7 +19,7 @@ export function PrecedentBlock({ items, lang }: { items: PrecedentItem[]; lang: 
         <Grid key={item.title} item size={12} md={4}>
           <Card style={styles.card}>
             <CardContent style={styles.content}>
-              <Typography variant="h6" color="primary">
+              <Typography variant="h6" component="p" color="primary">
                 {t(item.metricValue)}
               </Typography>
               <Typography variant="body2">{t(item.metricLabel)}</Typography>

@@ -1,5 +1,6 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
+import { ArrowRight } from "lucide-react";
 import { routeUrl } from "@/shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "@/shared/data/schema";
 import { tokens } from "@/shared/design/tokens.stylex.ts";
@@ -10,7 +11,7 @@ import { Typography } from "@/shared/ui/atoms/Typography";
 import type { Solution } from "../../model/solutions";
 
 interface SolutionCardProps {
-  solution: Pick<Solution, "slug" | "navTitle" | "tagline" | "image" | "price">;
+  solution: Pick<Solution, "slug" | "navTitle" | "tagline" | "image">;
   lang: AppLang;
   /** Ordinal in the enclosing `ItemList`, mirrored into microdata. */
   position: number;
@@ -35,6 +36,15 @@ const styles = stylex.create({
     borderTopRightRadius: tokens.radiusBorder,
   },
   content: { flexGrow: 1, display: "flex", flexDirection: "column", gap: tokens.spacing1 },
+  action: {
+    display: "flex",
+    alignItems: "center",
+    gap: tokens.spacing1,
+    marginTop: "auto",
+    paddingTop: tokens.spacing2,
+    color: tokens.colorPrimary,
+    fontWeight: 600,
+  },
 });
 
 export function SolutionCard({ solution, lang, position, style }: SolutionCardProps) {
@@ -60,14 +70,9 @@ export function SolutionCard({ solution, lang, position, style }: SolutionCardPr
             <Typography variant="body2" color="textSecondary" itemProp="description">
               {t(solution.tagline)}
             </Typography>
-            <span
-              itemProp="offers"
-              itemScope
-              itemType={schemaIri(SCHEMA_TYPE.offer)}
-              style={{ display: "none" }}
-            >
-              <meta itemProp="priceCurrency" content="RUB" />
-              <meta itemProp="price" content={String(solution.price?.amount ?? 0)} />
+            <span {...stylex.props(styles.action)}>
+              {t("solutionPage.openDetails")}
+              <ArrowRight size={18} aria-hidden="true" />
             </span>
           </CardContent>
         </Card>

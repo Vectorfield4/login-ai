@@ -92,9 +92,13 @@ describe("estimate", () => {
       ],
     };
     expect(estimate(specWithIncludedUnits, base, resolver).firstPeriod.low).toBe(1000);
-    expect(
-      estimate(specWithIncludedUnits, { ...base, volume: 5 }, resolver).firstPeriod.low,
-    ).toBe(1300);
+    const estimateWithExtraUnits = estimate(
+      specWithIncludedUnits,
+      { ...base, volume: 5 },
+      resolver,
+    );
+    expect(estimateWithExtraUnits.runPerPeriod.low).toBe(300);
+    expect(estimateWithExtraUnits.firstPeriod.low).toBe(4600);
   });
 
   it("детерминирован", () => {

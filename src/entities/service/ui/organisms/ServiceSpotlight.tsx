@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { resolveEntityIcon } from "@/shared/data/iconCatalog";
 import { routeUrl } from "@/shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "@/shared/data/schema";
+import { YM_GOALS } from "@/shared/data/ymGoals";
 import { tokens } from "@/shared/design/tokens.stylex.ts";
 import { type AppLang, useT } from "@/shared/hooks/useT";
 import type { ImageSource } from "@/shared/types/content";
@@ -44,18 +45,21 @@ const styles = stylex.create({
     flexDirection: "column",
     gap: tokens.spacing4,
     height: "100%",
+    minWidth: 0,
   },
   lead: {
     display: "flex",
     flexDirection: "column",
     gap: tokens.spacing1,
     // Pin the service name to the top of the screen on mobile.
-    "@media (max-width: 899px)": {
-      position: "sticky",
-      top: 0,
-      zIndex: 1,
-      backgroundColor: tokens.colorSurface,
-      paddingBlock: tokens.spacing1,
+    position: "sticky",
+    top: 0,
+    zIndex: 1,
+    backgroundColor: tokens.colorSurface,
+    paddingBlock: tokens.spacing1,
+    "@media (min-width: 900px)": {
+      position: "static",
+      paddingBlock: 0,
     },
   },
   visual: {
@@ -73,11 +77,9 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    minHeight: 240,
+    minHeight: 400,
     aspectRatio: "16 / 9",
-    // On phones the 16:9 frame is too short for the lower-half copy block; a
-    // taller frame keeps room for the title and the link.
-    "@media (max-width: 899px)": { minHeight: 400 },
+    "@media (min-width: 900px)": { minHeight: 240 },
   },
   img: {
     position: "absolute",
@@ -121,7 +123,8 @@ const styles = stylex.create({
   },
   overlayTitle: {
     flexShrink: 0,
-    "@media (max-width: 899px)": { fontSize: tokens.sizeH4 },
+    fontSize: tokens.sizeH4,
+    "@media (min-width: 900px)": { fontSize: tokens.sizeH3 },
   },
   // Fills whatever the title and the link leave behind, then clips: a long
   // description ends in a soft fade instead of a hard cut, and the corner where
@@ -284,7 +287,12 @@ export function ServiceSpotlight({
         <Button variant="contained" size="large" href={routeUrl(`/services/${service.slug}`, lang)}>
           {t("home.servicesDetailCta")}
         </Button>
-        <Button variant="outlined" size="large" href={routeUrl("/contacts", lang)}>
+        <Button
+          variant="outlined"
+          size="large"
+          href={routeUrl("/contacts", lang)}
+          ymGoal={YM_GOALS.serviceHomeOrder}
+        >
           {t("home.servicesOrderCta")}
         </Button>
       </div>

@@ -37,6 +37,7 @@ export const tokens = stylex.defineVars({
   colorActionHover: "rgba(0, 0, 0, 0.04)",
   colorPrimarySoft: "#D32F2F1A", // alpha 10% от primary
   colorPrimarySoftHover: "#D32F2F2E", // alpha 18% от primary
+  colorPrimarySoftText: "#9A0007",
   colorSuccessSoft: "#2E7D321A", // alpha 10% от success: подложка под положительный результат
   colorSuccessSoftHover: "#2E7D322E", // alpha 18% от success
   // Утопленная подложка: альфа-оверлей, а не сплошной цвет, поэтому читается и
@@ -179,6 +180,7 @@ export const darkTokens = {
   colorActionHover: "rgba(255, 255, 255, 0.08)",
   colorPrimarySoft: "#EF53501A",
   colorPrimarySoftHover: "#EF535033",
+  colorPrimarySoftText: "#FF8A80",
   colorSuccessSoft: "#66BB6A1A",
   colorSuccessSoftHover: "#66BB6A33",
   colorSurfaceSunken: "rgba(255, 255, 255, 0.06)",

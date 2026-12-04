@@ -24,8 +24,8 @@ const styles = stylex.create({
     outline: "none",
   },
   standard: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     padding: 0,
     border: "none",
     borderRadius: "50%",
@@ -37,6 +37,7 @@ const styles = stylex.create({
     },
   },
   header: {
+    minHeight: 44,
     gap: tokens.spacing05,
     padding: `${tokens.spacing1} ${tokens.spacing15}`,
     borderRadius: "0px",

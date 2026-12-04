@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T08:29:58+03:00",
+  "title": "Design System: Login AI",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Login AI Red",
+        "tonalRamp": ["#9A0007", "#D32F2F", "#FF6659"]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Slate",
+        "tonalRamp": ["#1C313A", "#455A64", "#718792"]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Page Background",
+        "tonalRamp": ["#121212", "#FAFAFA", "#FFFFFF"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "System UI Sans",
+        "purpose": "Page and section headings using the shared StyleX type scale."
+      },
+      "body": {
+        "displayName": "System UI Sans",
+        "purpose": "Descriptions, navigation, controls and supporting content."
+      }
+    },
+    "breakpoints": [
+      { "name": "mobile-index", "value": "640px" },
+      { "name": "wide-index-rail", "value": "1600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Contact Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Shared contained Button using the current theme tokens.",
+      "html": "<a class=\"ds-button-primary\" href=\"#\">Discuss the project</a>",
+      "css": ".ds-button-primary { display: inline-flex; padding: 12px 24px; background: var(--colorPrimary); color: #fff; border-radius: var(--radiusBorder); font: 600 15px/1.4 system-ui, sans-serif; text-decoration: none; } .ds-button-primary:focus-visible { outline: 2px solid var(--colorPrimary); outline-offset: 2px; }"
+    },
+    {
+      "name": "Solution Contents Index",
+      "kind": "nav",
+      "refersTo": "solution-contents-index",
+      "description": "Sticky section index using shared colors and native disclosure behavior on narrow screens.",
+      "html": "<details class=\"ds-contents\"><summary>Contents</summary><nav aria-label=\"Contents\"><a href=\"#deliverables\">Delivery scope</a><details><summary>More</summary><a href=\"#references\">References</a></details></nav></details>",
+      "css": ".ds-contents { position: sticky; top: 0; padding: 8px 16px; border-block: 1px solid var(--colorDivider); border-radius: var(--radiusBorder); background: var(--colorSurface); color: var(--colorText); } .ds-contents a { color: var(--colorText); padding: 8px 10px; } .ds-contents a[aria-current=location] { color: var(--colorPrimary); text-decoration: underline; } .ds-contents a:focus-visible, .ds-contents summary:focus-visible { outline: 2px solid var(--colorPrimary); outline-offset: 2px; }"
+    },
+    {
+      "name": "Delivery Row",
+      "kind": "custom",
+      "description": "Open ruled line for an item in the catalog delivery scope.",
+      "html": "<div class=\"ds-delivery\"><strong>Delivery item</strong><p>Catalog description</p></div>",
+      "css": ".ds-delivery { padding: 16px 0; border-bottom: 1px solid var(--colorDivider); color: var(--colorText); font-family: inherit; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "One Login AI Theme",
+    "overview": "The site uses one shared red and slate palette, common light and dark surfaces, the system sans-serif stack and StyleX controls. Solution pages retain a dossier-like reading order, open delivery rows and a section index within the existing site theme.",
+    "keyCharacteristics": [
+      "shared semantic colors that follow the light or dark theme",
+      "system sans-serif type on the shared size and weight scale",
+      "white or near-black surfaces with tokenized dividers",
+      "8px spacing base and 48px section rhythm",
+      "shared 8px and 12px radii",
+      "solution index uses the shared theme and native mobile disclosure"
+    ],
+    "rules": [
+      {
+        "name": "The Shared Tokens Rule",
+        "body": "Use StyleX theme tokens for page colors, surfaces, controls and focus states.",
+        "section": "colors"
+      },
+      {
+        "name": "The Common Type Rule",
+        "body": "Use the shared system sans-serif scale for all content routes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Reading Order Rule",
+        "body": "Keep the solution title and contact action before delivery scope, process, fit and evidence.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do use shared StyleX tokens for color, type, surface, radius and controls.",
+      "Do preserve light and dark theme behavior on every route.",
+      "Do keep solution prices in the calculator rather than page or card offers.",
+      "Do keep all buyer-facing labels bilingual."
+    ],
+    "donts": [
+      "Don't add a route-specific palette, font system or full-page texture.",
+      "Don't add unsupported metrics, promises, testimonials or decorative badges.",
+      "Don't turn the dossier delivery scope into a grid of equal rounded cards."
+    ]
+  }
+}

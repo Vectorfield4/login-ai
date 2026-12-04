@@ -30,25 +30,24 @@ const listInFromBottom = stylex.keyframes({
 const styles = stylex.create({
   list: {
     display: "flex",
-    flexDirection: "column",
+    flexDirection: "row",
+    overflowX: "auto",
+    justifyContent: "safe center",
     gap: tokens.spacing1,
-    "@media (min-width: 900px) and (prefers-reduced-motion: no-preference)": {
-      animationName: listInFromSide,
+    scrollSnapType: "x mandatory",
+    "@media (prefers-reduced-motion: no-preference)": {
+      animationName: listInFromBottom,
       animationDuration: tokens.durationStandard,
       animationTimingFunction: tokens.easingOut,
     },
-    // Mobile: a horizontal icon-only strip that reads as a slider. `safe center`
-    // centers the icons under the picture and falls back to start alignment when
-    // the strip overflows, so the first icon stays reachable.
-    "@media (max-width: 899px)": {
-      flexDirection: "row",
-      overflowX: "auto",
-      justifyContent: "safe center",
-      gap: tokens.spacing1,
-      scrollSnapType: "x mandatory",
+    "@media (min-width: 900px)": {
+      flexDirection: "column",
+      overflowX: "visible",
+      justifyContent: "flex-start",
+      scrollSnapType: "none",
     },
-    "@media (max-width: 899px) and (prefers-reduced-motion: no-preference)": {
-      animationName: listInFromBottom,
+    "@media (min-width: 900px) and (prefers-reduced-motion: no-preference)": {
+      animationName: listInFromSide,
       animationDuration: tokens.durationStandard,
       animationTimingFunction: tokens.easingOut,
     },
@@ -57,8 +56,11 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     gap: tokens.spacing2,
-    width: "100%",
-    padding: tokens.spacing2,
+    width: "auto",
+    flexShrink: 0,
+    scrollSnapAlign: "start",
+    justifyContent: "center",
+    padding: tokens.spacing1,
     textAlign: "left",
     cursor: "pointer",
     borderRadius: tokens.radiusBorder,
@@ -70,12 +72,12 @@ const styles = stylex.create({
     transitionProperty: "background-color, border-color, color, box-shadow",
     transitionDuration: tokens.durationShort,
     ":hover": { backgroundColor: tokens.colorActionHover },
-    "@media (max-width: 899px)": {
-      width: "auto",
-      flexShrink: 0,
-      scrollSnapAlign: "start",
-      justifyContent: "center",
-      padding: tokens.spacing1,
+    "@media (min-width: 900px)": {
+      width: "100%",
+      flexShrink: 1,
+      scrollSnapAlign: "none",
+      justifyContent: "flex-start",
+      padding: tokens.spacing2,
     },
   },
   // The current tab is unmistakable: the whole button is filled with primary,
@@ -96,9 +98,9 @@ const styles = stylex.create({
   },
   // Decorative dotted divider between icons; mobile strip only.
   separator: {
-    display: "none",
-    "@media (max-width: 899px)": {
-      display: "block",
+    display: "block",
+    "@media (min-width: 900px)": {
+      display: "none",
       flexShrink: 0,
       alignSelf: "center",
       height: 24,
@@ -109,10 +111,11 @@ const styles = stylex.create({
   },
   // Long Russian words ("высоконагруженные") must not overflow the column.
   label: {
+    display: "none",
     flexGrow: 1,
     overflowWrap: "anywhere",
     textAlign: "left",
-    "@media (max-width: 899px)": { display: "none" },
+    "@media (min-width: 900px)": { display: "block" },
   },
 });
 

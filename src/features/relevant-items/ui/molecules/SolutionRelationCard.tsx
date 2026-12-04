@@ -32,7 +32,7 @@ const styles = stylex.create({
   badge: {
     fontSize: tokens.sizeBody2,
     fontWeight: 500,
-    color: tokens.colorPrimary,
+    color: tokens.colorPrimarySoftText,
     backgroundColor: tokens.colorPrimarySoft,
     padding: `${tokens.spacing05} ${tokens.spacing2}`,
     borderRadius: tokens.radiusShape,

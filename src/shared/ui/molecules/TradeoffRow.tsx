@@ -17,7 +17,7 @@ const styles = stylex.create({
     transition: `background-color ${tokens.durationShortest} ${tokens.easingInOut}`,
     ":first-child": { borderTop: "none" },
     ":hover": { backgroundColor: tokens.colorSurfaceSunken },
-    "@media (min-width: 600px)": {
+    "@media (min-width: 500px)": {
       gridTemplateColumns: "2.25rem minmax(0, 1fr)",
       paddingBlock: tokens.spacing4,
     },

@@ -112,6 +112,18 @@ export const interior_3d_visualizationEn = {
         "Extra angles are priced separately",
       ],
     },
+    {
+      title: "How the set is assembled",
+      items: [
+        "Work starts with an accurate BTI plan and the selected layout. The team models walls, openings and plumbing, then checks the geometry against the source material. If dimensions or locations are unconfirmed, clarify them before visualisation: an attractive angle cannot fix an error in the base model. The set presents the agreed layout and does not claim to match a property that is missing from the source material.",
+        "The whitebox shows the apartment volume and zoning without finishes. A top view helps match rooms to the plan, while perspective shows how walls, doors and plumbing relate to each other. This stage helps review the layout before choosing interior materials. Wall colour and decoration are secondary here; the whitebox helps the buyer and sales team understand the geometry in the same way.",
+        "Interior frames are made for the agreed rooms and style. The base set includes three to five angles; the team chooses them at the brief to show the important areas of the layout rather than a random selection of attractive views. If the kitchen and living room need to appear together, record that in advance. Agree on extra angles separately so the frame count and workload remain clear.",
+        "The browser model lets a viewer inspect the apartment in 3D and switch between the plan and rooms. Before handover, the team checks that the model opens and that the main areas can be viewed in the agreed scenario. This view adds to static images, but it does not replace accurate plans or measure construction dimensions. For measurements, use the approved property documentation.",
+        "Files are prepared for the agreed channels: high-resolution images, PDF, catalogue and print materials, and a browser model. The brief records the format and purpose of each version. One image may not suit a property page, leaflet and presentation equally well because their proportions and caption space differ. Agree on the file set before rendering so the sales team knows where each asset belongs.",
+        "The pilot takes two weeks for one layout. It covers the brief, modelling, geometry approval, renders and handover. Additional layouts, a different style or extra angles change the scope and are agreed separately. The sales team can review the materials in a real presentation and collect notes for the next layout. This process does not guarantee a rise in sales; it provides an agreed visualisation set for the property.",
+        "The work needs current plans and an agreed style before rendering starts. Inaccurate plans require another geometry review; a late style change means reworking interior frames. The set covers the agreed layout and number of angles. For a single apartment without a catalogue or sales team, a full 3D presentation may be excessive: compare it with standard photographs and a plan first.",
+      ],
+    },
   ],
   technologies: [
     {
@@ -159,5 +171,5 @@ export const interior_3d_visualizationEn = {
       text: "Apartment viewing in the browser.",
     },
   ],
-  niches: ["audiences.businessOwners"],
+  niches: ["audiences.businessOwners"],
 };

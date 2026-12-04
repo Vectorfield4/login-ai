@@ -21,6 +21,7 @@ import {
 import { resolveBreadcrumbs } from "../../../shared/data/breadcrumbs";
 import { SCHEMA_TYPE, schemaIri } from "../../../shared/data/schema";
 import { resolvePageMeta } from "../../../shared/data/seo";
+import { YM_GOALS } from "../../../shared/data/ymGoals";
 import { astroDicts } from "../../../shared/i18n/dict";
 import { createT } from "../../../shared/i18n/t";
 import { Container, Section } from "../../../shared/ui/atoms";
@@ -174,6 +175,7 @@ const eventSalesAnalyticsSolution = [
         text={t("casePage.ctaText")}
         buttonLabel={t("casePage.ctaButton")}
         to="/contacts"
+        ymGoal={YM_GOALS.caseDetailCta}
         lang={currentLang}
       />
     </main>

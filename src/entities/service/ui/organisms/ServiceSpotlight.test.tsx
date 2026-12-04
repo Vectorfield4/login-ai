@@ -20,12 +20,12 @@ describe("ServiceSpotlight", () => {
     expect(screen.getByRole("heading", { level: 4, name: "Условия работы" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Подробнее" })).toHaveAttribute(
       "href",
-      "/ru/services/software-development",
+      "/ru/services/software-development/",
     );
     expect(screen.getByRole("link", { name: "Заказать" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Читать далее" })).toHaveAttribute(
       "href",
-      "/ru/services/software-development",
+      "/ru/services/software-development/",
     );
   });
 
@@ -47,7 +47,7 @@ describe("ServiceSpotlight", () => {
     expect(img).toHaveAttribute("alt", "Обложка услуги");
     expect(screen.getByRole("link", { name: "Читать далее" })).toHaveAttribute(
       "href",
-      "/ru/services/software-development",
+      "/ru/services/software-development/",
     );
   });
 });

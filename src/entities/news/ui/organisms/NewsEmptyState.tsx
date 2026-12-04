@@ -1,4 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
+import { YM_GOALS } from "@/shared/data/ymGoals";
 import { tokens } from "@/shared/design/tokens.stylex.ts";
 import { type AppLang, useT } from "@/shared/hooks/useT";
 import { Button, Typography } from "@/shared/ui/atoms";
@@ -34,7 +35,7 @@ export function NewsEmptyState({ lang, contactsHref }: NewsEmptyStateProps) {
       <Typography variant="body1" color="textSecondary">
         {t("newsPage.emptyText")}
       </Typography>
-      <Button href={contactsHref} variant="contained">
+      <Button href={contactsHref} variant="contained" ymGoal={YM_GOALS.newsEmptyState}>
         {t("newsPage.relatedButton")}
       </Button>
     </div>

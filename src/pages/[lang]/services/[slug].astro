@@ -11,6 +11,7 @@ import { resolveEntityIcon } from "../../../shared/data/iconCatalog";
 import { routeUrl } from "../../../shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "../../../shared/data/schema";
 import { resolvePageMeta } from "../../../shared/data/seo";
+import { YM_GOALS } from "../../../shared/data/ymGoals";
 import { astroDicts } from "../../../shared/i18n/dict";
 import { createT } from "../../../shared/i18n/t";
 import {
@@ -128,7 +129,7 @@ const mechanismItems = service.mechanism?.map((item) => {
               {t(service.tagline)}
             </Typography>
             <Stack direction="row" gap={1}>
-              <Button href={routeUrl("/contacts", currentLang)} variant="contained" size="large">
+              <Button href={routeUrl("/contacts", currentLang)} variant="contained" size="large" ymGoal={YM_GOALS.serviceDetailHero}>
                 {t("servicePage.ctaButton")}
               </Button>
             </Stack>
@@ -228,6 +229,7 @@ const mechanismItems = service.mechanism?.map((item) => {
         text={t("servicePage.ctaText")}
         buttonLabel={t("servicePage.ctaButton")}
         to="/contacts"
+        ymGoal={YM_GOALS.serviceDetailFooterCta}
         lang={currentLang}
       />
     </main>

@@ -1,7 +1,7 @@
 export const casesPage = {
   title: "Cases",
   subtitle: "Projects with measurable results, from agentic systems to video generation.",
-  text: "Seven shipped projects across four industries: online stores and marketplaces, production lines, private clinics, and ad agencies. Every metric below was measured on the clients' live systems before and after implementation.",
+  text: "The detailed write-ups cover project tasks, implementation approaches, and results.",
   indexTitle: "The cases in a nutshell",
   indexSubtitle: "Each row is a real project. Click to open the full write-up.",
   sectionEyebrow: "Portfolio",

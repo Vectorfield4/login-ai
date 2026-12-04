@@ -1,3 +1,4 @@
+import { Gamepad2 } from "lucide-react";
 import {
   getServices,
   groupServices,
@@ -19,6 +20,8 @@ export interface NavChild {
   titleKey: string;
   /** Optional entity icon, rendered inline without the circular background. */
   icon?: SvgIconComponent;
+  /** Optional link target for destinations that should open in a new tab. */
+  target?: "_blank" | "_self";
   /**
    * Services the entry covers without rendering them. The menu stops at the
    * group level, so active state still has to know that the current service
@@ -62,6 +65,21 @@ function serviceDirections(): NavChild[] {
     const groups = SERVICE_DIRECTION_GROUPS[direction].flatMap((group) => {
       const bucket = buckets.find((entry) => entry.group === group);
       if (!bucket) return [];
+      const children: NavChild[] = bucket.services.map((service) => ({
+        slug: service.slug,
+        path: `/services/${service.slug}`,
+        titleKey: service.navTitle,
+        icon: service.icon,
+      }));
+      if (group === "content") {
+        children.push({
+          slug: "games",
+          path: "/games",
+          titleKey: "ui.menu.games",
+          icon: Gamepad2,
+          target: "_blank",
+        });
+      }
       return [
         {
           slug: group,
@@ -69,12 +87,7 @@ function serviceDirections(): NavChild[] {
           titleKey: `servicesGroups.${group}.label`,
           icon: bucket.services[0]?.icon,
           serviceSlugs: bucket.services.map((service) => service.slug),
-          children: bucket.services.map((service) => ({
-            slug: service.slug,
-            path: `/services/${service.slug}`,
-            titleKey: service.navTitle,
-            icon: service.icon,
-          })),
+          children,
         },
       ];
     });
@@ -103,10 +116,6 @@ export const NAV_ITEMS: NavItem[] = [
     path: "/services",
     allKey: "ui.menu.allServices",
     children: serviceDirections(),
-  },
-  {
-    titleKey: "ui.menu.games",
-    path: "/games",
   },
   {
     titleKey: "ui.menu.company",

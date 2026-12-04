@@ -9,12 +9,14 @@ export function DeliverablesSection({
   eyebrow,
   items,
   lang,
+  presentation = "cards",
 }: {
   alt?: boolean;
   title?: string;
   eyebrow?: string;
   items: DeliverableItem[];
   lang: AppLang;
+  presentation?: "cards" | "dossier";
 }) {
   const t = useT(lang);
   return (
@@ -23,7 +25,7 @@ export function DeliverablesSection({
       title={title ? t(title) : undefined}
       eyebrow={eyebrow ? t(eyebrow) : undefined}
     >
-      <DeliverablesBlock lang={lang} items={items} />
+      <DeliverablesBlock lang={lang} items={items} presentation={presentation} />
     </BlockSection>
   );
 }

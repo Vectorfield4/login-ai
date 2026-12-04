@@ -59,11 +59,11 @@ describe("isNewsLang", () => {
 describe("toNewsItem", () => {
   it("собирает локализованную ссылку и чистый путь", () => {
     const ru1 = item("post.ru");
-    expect(ru1.href).toBe("/ru/news/post");
+    expect(ru1.href).toBe("/ru/news/post/");
     expect(ru1.path).toBe("/news/post");
 
     const en1 = item("post.en");
-    expect(en1.href).toBe("/en/news/post");
+    expect(en1.href).toBe("/en/news/post/");
     expect(en1.path).toBe("/news/post");
   });
 
@@ -202,7 +202,7 @@ describe("filterNewsForLang", () => {
   it("все ссылки результата ведут на существующую локаль", () => {
     for (const lang of ["ru", "en"] as const) {
       for (const entry of filterNewsForLang(collection, lang)) {
-        expect(entry.href).toBe(`${lang === "ru" ? "/ru" : "/en"}${newsArticlePath(entry.slug)}`);
+        expect(entry.href).toBe(`${lang === "ru" ? "/ru" : "/en"}${newsArticlePath(entry.slug)}/`);
       }
     }
   });

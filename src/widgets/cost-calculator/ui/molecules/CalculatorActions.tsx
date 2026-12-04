@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import { routeUrl } from "@/shared/data/routes";
+import { YM_GOALS } from "@/shared/data/ymGoals";
 import { tokens } from "@/shared/design/tokens.stylex.ts";
 import { type AppLang, useT } from "@/shared/hooks/useT";
 import { Button } from "@/shared/ui/atoms";
@@ -18,27 +19,23 @@ const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     gap: tokens.spacing2,
-    "@media (min-width: 600px)": { flexDirection: "row", flexWrap: "wrap" },
+    "@media (min-width: 500px)": { flexDirection: "row", flexWrap: "wrap" },
   },
 });
 
 /**
- * The calculator CTA: a `mailto:` carrying the configuration and a link to the
- * contacts page with the configuration in the query — the seam a future CRM
- * form reuses.
+ * Both calculator actions go to contacts; the encoded configuration stays in
+ * the URL for the future CRM form.
  */
 export function CalculatorActions({ config, lang }: CalculatorActionsProps) {
   const t = useT(lang);
   const contacts = `${routeUrl("/contacts", lang)}?config=${encodeURIComponent(config)}`;
-  const mailto = `mailto:?subject=${encodeURIComponent(
-    t("calculator.title"),
-  )}&body=${encodeURIComponent(config)}`;
   return (
     <div {...stylex.props(styles.actions)}>
-      <Button href={mailto} variant="contained" size="large">
+      <Button href={contacts} variant="contained" size="large" ymGoal={YM_GOALS.calculatorPrimary}>
         {t("calculator.cta")}
       </Button>
-      <Button href={contacts} variant="outlined" size="large">
+      <Button href={contacts} variant="outlined" size="large" ymGoal={YM_GOALS.calculatorSecondary}>
         {t("calculator.contacts")}
       </Button>
     </div>

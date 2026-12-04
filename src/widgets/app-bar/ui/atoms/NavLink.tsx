@@ -11,6 +11,7 @@ export type NavLinkVariant = "bar" | "barTrigger" | "item" | "drawer" | "subItem
 
 type NavLinkProps = {
   href: string;
+  target?: "_blank" | "_self";
   children: ReactNode;
   variant?: NavLinkVariant;
   /** Highlights the entry of the open section. */
@@ -92,7 +93,7 @@ const styles = stylex.create({
   },
   activeTint: {
     backgroundColor: tokens.colorPrimarySoft,
-    color: tokens.colorPrimary,
+    color: tokens.colorPrimarySoftText,
     fontWeight: 700,
   },
   activeUnderline: {
@@ -121,6 +122,7 @@ export const activeNavLink = [activeNavLinkTint, activeNavLinkUnderline] as cons
 /** A navigation link: the single element every menu entry of the app shell is built from. */
 export default function NavLink({
   href,
+  target,
   children,
   variant = "bar",
   active = false,
@@ -136,6 +138,8 @@ export default function NavLink({
   return (
     <a
       href={href}
+      target={target}
+      rel={target === "_blank" ? "noopener noreferrer" : undefined}
       onClick={onNavigate}
       onMouseEnter={onMouseEnter}
       role={role}

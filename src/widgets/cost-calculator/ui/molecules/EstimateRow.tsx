@@ -24,7 +24,7 @@ const styles = stylex.create({
     backgroundColor: tokens.colorSurfaceSunken,
     boxSizing: "border-box",
     minWidth: 0,
-    "@media (min-width: 600px)": { padding: tokens.spacing2 },
+    "@media (min-width: 500px)": { padding: tokens.spacing2 },
   },
   icon: {
     display: "flex",

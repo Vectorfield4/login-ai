@@ -27,9 +27,12 @@ export const calculator = {
     dedicated: "Year one: a dedicated engineer, a one-hour response and on-call.",
   },
   fieldHints: {
-    aiAmocrmDealAnalytics: "A brief analysis of deal stages and outcomes; deeper analytics are scoped separately.",
-    aiAmocrmDialogAnalytics: "Topic and objection classification on a prepared sample; labeling large datasets is scoped separately.",
-    aiAmocrmSalesScripts: "One basic sales script; additional segment versions are scoped separately.",
+    aiAmocrmDealAnalytics:
+      "A brief analysis of deal stages and outcomes; deeper analytics are scoped separately.",
+    aiAmocrmDialogAnalytics:
+      "Topic and objection classification on a prepared sample; labeling large datasets is scoped separately.",
+    aiAmocrmSalesScripts:
+      "One basic sales script; additional segment versions are scoped separately.",
   },
   hints: {
     "corporate-websites": {

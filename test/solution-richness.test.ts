@@ -17,6 +17,7 @@ interface Rule {
 
 const RULES: Rule[] = [
   { id: "features>=4", ok: (s) => n(s.features) >= 4 },
+  { id: "deliverables>=1", ok: (s) => n(s.deliverables) >= 1 },
   {
     id: "process>=4",
     ok: (s) => n(s.processSteps) >= 4 && (s.processSteps ?? []).every((p) => p.processType),

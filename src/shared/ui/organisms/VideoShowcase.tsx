@@ -2,6 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import gsap from "gsap";
 import { Play, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { YM_GOALS } from "@/shared/data/ymGoals";
 import type { SolutionShowcase } from "@/shared/types/content";
 import { routeUrl } from "../../data/routes";
 import { tokens } from "../../design/tokens.stylex.ts";
@@ -304,6 +305,7 @@ export function VideoShowcase({ showcase, lang }: VideoShowcaseProps) {
                     <Button
                       variant="contained"
                       href={routeUrl("/contacts", lang)}
+                      ymGoal={YM_GOALS.showcaseDemo}
                       onClick={() => close(false)}
                     >
                       {t("showcase.demoCta")}
@@ -332,7 +334,12 @@ export function VideoShowcase({ showcase, lang }: VideoShowcaseProps) {
             <Typography variant="body2" component="span">
               {t("showcase.bannerText")}
             </Typography>
-            <Button variant="soft" size="small" href={routeUrl("/contacts", lang)}>
+            <Button
+              variant="soft"
+              size="small"
+              href={routeUrl("/contacts", lang)}
+              ymGoal={YM_GOALS.showcaseBanner}
+            >
               {t("showcase.bannerAction")}
             </Button>
             <IconButton label={t("showcase.close")} onClick={() => setCtaBanner(false)}>

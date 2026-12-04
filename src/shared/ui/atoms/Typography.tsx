@@ -33,6 +33,7 @@ const styles = stylex.create({
     lineHeight: tokens.lineH1,
     letterSpacing: tokens.lsH1,
     margin: 0,
+    textWrap: "balance",
     // Cyrillic compounds ("детерминированного") and long latin terms outrun a
     // 360px column at these sizes. `anywhere` also lowers the min-content size,
     // so a heading cannot blow out a flex/grid track.
@@ -44,6 +45,7 @@ const styles = stylex.create({
     lineHeight: tokens.lineH2,
     letterSpacing: tokens.lsH2,
     margin: 0,
+    textWrap: "balance",
     overflowWrap: "anywhere",
   },
   h3: {
@@ -51,6 +53,7 @@ const styles = stylex.create({
     fontWeight: tokens.weightH3,
     lineHeight: tokens.lineH3,
     margin: 0,
+    textWrap: "balance",
     overflowWrap: "anywhere",
   },
   h4: {
@@ -58,6 +61,7 @@ const styles = stylex.create({
     fontWeight: tokens.weightH4,
     lineHeight: tokens.lineH4,
     margin: 0,
+    textWrap: "balance",
     overflowWrap: "anywhere",
   },
   h5: {
@@ -65,6 +69,7 @@ const styles = stylex.create({
     fontWeight: tokens.weightH5,
     lineHeight: tokens.lineH5,
     margin: 0,
+    textWrap: "balance",
     overflowWrap: "anywhere",
   },
   h6: {
@@ -72,10 +77,21 @@ const styles = stylex.create({
     fontWeight: tokens.weightH6,
     lineHeight: tokens.lineH6,
     margin: 0,
+    textWrap: "balance",
     overflowWrap: "anywhere",
   },
-  body1: { fontSize: tokens.sizeBody1, lineHeight: tokens.lineBody1, margin: 0 },
-  body2: { fontSize: tokens.sizeBody2, lineHeight: tokens.lineBody2, margin: 0 },
+  body1: {
+    fontSize: tokens.sizeBody1,
+    lineHeight: tokens.lineBody1,
+    margin: 0,
+    textWrap: "pretty",
+  },
+  body2: {
+    fontSize: tokens.sizeBody2,
+    lineHeight: tokens.lineBody2,
+    margin: 0,
+    textWrap: "pretty",
+  },
   overline: {
     fontSize: "0.75rem",
     fontWeight: 400,
@@ -84,7 +100,7 @@ const styles = stylex.create({
     letterSpacing: "0.08333em",
     margin: 0,
   },
-  caption: { fontSize: "0.75rem", lineHeight: 1.66, margin: 0 },
+  caption: { fontSize: "0.75rem", lineHeight: 1.66, margin: 0, textWrap: "pretty" },
   colorPrimary: { color: tokens.colorPrimary },
   colorText: { color: tokens.colorText },
   colorTextSecondary: { color: tokens.colorTextSecondary },

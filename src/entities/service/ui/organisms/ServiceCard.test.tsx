@@ -23,7 +23,7 @@ describe("ServiceCard", () => {
 
   it("рендерит ссылку на детальную страницу с заголовком и теглайном", () => {
     render(<ServiceCard service={service({ slug: "web-development" })} lang="ru" position={1} />);
-    expect(screen.getByRole("link")).toHaveAttribute("href", "/ru/services/web-development");
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/ru/services/web-development/");
     expect(screen.getByText(String(t(`services.web-development.navTitle`)))).toBeInTheDocument();
     expect(screen.getByText(String(t(`services.web-development.tagline`)))).toBeInTheDocument();
   });

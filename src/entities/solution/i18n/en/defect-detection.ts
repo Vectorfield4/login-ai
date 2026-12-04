@@ -114,6 +114,18 @@ export const defect_detectionEn = {
         "A pilot is needed to tune to defect types",
       ],
     },
+    {
+      title: "How the pilot works",
+      items: [
+        "Before launch, the team records which rooms and finish elements are part of acceptance. For each defect type, they agree on a name, the applicable standard and how it will be checked. This reduces disagreement between the foreman, quality control and subcontractor: everyone sees the same wording and location on the plan. If a requirement cannot be checked from video, it stays on the regular checklist instead of being assigned to the model.",
+        "The foreman follows a checklist and films the finish with a phone. A set route helps cover each room and connect footage to its location. Blur, an obstructed view or poor lighting can hide a defect; those cases need a new recording or a manual check. During the pilot, the team reviews disputed footage and adjusts filming instructions, so poor video does not become a confident automated decision.",
+        "A defect record contains a photo, room, coordinate on the digital plan and a comment with the acceptance criterion. These details go into the protocol and help the subcontractor find the right place without walking the whole apartment again. The wording should describe the visible mismatch and the check required. The model helps prepare the record, while a specialist remains responsible for a disputed acceptance decision.",
+        "After acceptance, the subcontractor receives a work order with a photo and a due date. The worker fixes the area and films it again using the agreed instructions. The system matches the new material to the open record; a specialist confirms cases where the footage is inconclusive. This keeps a history of what was found, who received it, when it was fixed and why the defect was closed.",
+        "The report groups information by building, property and contractor: recurring defect types, open work orders and repeat checks. A quality lead uses the summary to review the process, not to rank teams without context. Defect frequency should be read alongside acceptance volume and the criteria in use; otherwise a comparison between buildings or work stages can mislead.",
+        "The pilot runs for four weeks on one entrance or building. The team compares acceptance time, recognition accuracy and repeat visits with the existing process. They set the comparison conditions and defect types before launch. If the footage or plans are unsuitable, the pilot shows this before rollout: data requirements can be clarified first. Results from one property do not automatically apply to other buildings or subcontractors.",
+        "The workflow needs digital apartment plans and agreed finish criteria. Accuracy depends on what the camera captures, and the defect list is tuned to the property. One-off acceptance of individual apartments usually does not provide enough recurring work for this process. If plans are missing or acceptance rules change from apartment to apartment, standardise the source data first.",
+      ],
+    },
   ],
   technologies: [
     {
@@ -161,5 +173,5 @@ export const defect_detectionEn = {
       text: "Defect summary by property and contractor.",
     },
   ],
-  niches: ["audiences.businessOwners", "audiences.manufacturers"],
+  niches: ["audiences.businessOwners", "audiences.manufacturers"],
 };

@@ -20,7 +20,7 @@ describe("SolutionCard", () => {
     render(
       <SolutionCard solution={solution({ slug: "agentic-systems" })} lang="ru" position={1} />,
     );
-    expect(screen.getByRole("link")).toHaveAttribute("href", "/ru/solutions/agentic-systems");
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/ru/solutions/agentic-systems/");
   });
 
   it("рендерит обложку, только если у решения задан image", () => {

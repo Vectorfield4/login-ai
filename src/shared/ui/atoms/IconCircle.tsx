@@ -25,7 +25,7 @@ const styles = stylex.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "color-mix(in srgb, var(--colorPrimary) 12%, transparent)",
-    color: tokens.colorPrimary,
+    color: tokens.colorPrimarySoftText,
   },
   onImage: {
     backgroundColor: tokens.colorSurface,

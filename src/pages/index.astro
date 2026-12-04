@@ -10,6 +10,7 @@ import { HomeSolutions, toHomeSolution } from "../features/home-solutions";
 import { routeUrl } from "../shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "../shared/data/schema";
 import { resolvePageMeta } from "../shared/data/seo";
+import { YM_GOALS } from "../shared/data/ymGoals";
 import { astroDicts } from "../shared/i18n/dict";
 import { createT } from "../shared/i18n/t";
 import { Button, Container, Section, Typography } from "../shared/ui/atoms";
@@ -108,6 +109,7 @@ const meta = resolvePageMeta(lang, "/");
         text={t("home.ctaText")}
         buttonLabel={t("home.ctaButton")}
         to="/contacts"
+        ymGoal={YM_GOALS.homeFooterCta}
         lang={lang}
       />
     </main>

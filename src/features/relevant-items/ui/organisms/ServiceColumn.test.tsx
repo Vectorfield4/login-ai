@@ -24,7 +24,7 @@ describe("ServiceColumn", () => {
 
   it("ссылается на страницу услуги с префиксом языка", () => {
     render(<ServiceColumn titleKey="x" refs={[serviceRef]} limit={2} lang="ru" />);
-    expect(screen.getByRole("link")).toHaveAttribute("href", "/ru/services/software-development");
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/ru/services/software-development/");
   });
 
   it("показывает выход «все услуги», когда пунктов больше лимита строк", () => {

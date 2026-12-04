@@ -69,9 +69,11 @@ export function AppBar({ lang }: { lang: AppLang }) {
           </IconButton>
         ) : null}
         <Brand href={routeUrl("/", lang)} lang={lang} />
-        <a href={`mailto:${CONTACT_EMAIL}`} {...stylex.props(styles.email)}>
-          {CONTACT_EMAIL}
-        </a>
+        {isMobile ? null : (
+          <a href={`mailto:${CONTACT_EMAIL}`} {...stylex.props(styles.email)}>
+            {CONTACT_EMAIL}
+          </a>
+        )}
         <div {...stylex.props(styles.spacer)} />
         {isMobile ? null : <AppBarNav currentPath={currentPath} lang={lang} />}
         <LanguageToggle lang={lang} />

@@ -12,6 +12,7 @@ import { CaseNews, ServiceNews, SolutionNews } from "../../../features/relevant-
 import { resolveBreadcrumbs } from "../../../shared/data/breadcrumbs";
 import { SCHEMA_TYPE, schemaIri } from "../../../shared/data/schema";
 import { formatDocTitle } from "../../../shared/data/seo";
+import { YM_GOALS } from "../../../shared/data/ymGoals";
 import { astroDicts } from "../../../shared/i18n/dict";
 import { createT } from "../../../shared/i18n/t";
 import { Container, Section } from "../../../shared/ui/atoms";
@@ -124,6 +125,7 @@ const article = {
         text={t("newsPage.relatedText")}
         buttonLabel={t("newsPage.relatedButton")}
         to="/contacts"
+        ymGoal={YM_GOALS.newsDetailCta}
         lang={currentLang}
       />
     </main>

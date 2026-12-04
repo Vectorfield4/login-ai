@@ -7,7 +7,16 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!src/shared/assets/images/diagrams"]
+    "includes": [
+      "**",
+      "!src/shared/assets/images/diagrams",
+      "!**/.agents",
+      "!**/.codex",
+      "!**/.impeccable",
+      "!**/.github/skills",
+      "!**/.github/agents",
+      "!**/.github/hooks"
+    ]
   },
   "formatter": {
     "enabled": true,

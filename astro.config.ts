@@ -31,6 +31,9 @@ export default defineConfig({
   image: {
     dangerouslyProcessSVG: true,
   },
+  build: {
+    inlineStylesheets: "never",
+  },
   // Inline links to a not-yet-published entity are unwrapped to plain text by
   // this post-build pass; block relations are dropped by the entity getters.
   // See plan, section 7.

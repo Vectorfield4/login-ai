@@ -59,7 +59,9 @@ describe("RelevantCard", () => {
         item={{ type: "case", slug: "retail-support-bot", noteKey: "note-1" }}
       />,
     );
-    expect(container.querySelector("a")?.getAttribute("href")).toBe("/ru/cases/retail-support-bot");
+    expect(container.querySelector("a")?.getAttribute("href")).toBe(
+      "/ru/cases/retail-support-bot/",
+    );
     expect(screen.getByText(t("cases.retail-support-bot.title"))).toBeInTheDocument();
     expect(screen.getByText("note-1")).toBeInTheDocument();
   });
