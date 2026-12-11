@@ -101,6 +101,49 @@ const breadcrumbs = resolveBreadcrumbs("/contacts", currentLang);
           </Grid>
         </Container>
       </Section>
+
+      <Section>
+        <Container>
+          <SectionHeader
+            eyebrow={t("contactsPage.formEyebrow")}
+            title={t("contactsPage.formTitle")}
+            subtitle={t("contactsPage.formSubtitle")}
+          />
+          <div class="contact-form-embed">
+            <iframe
+              src="https://forms.yandex.ru/cloud/6b1c6ab2c45c07a1e9de1f7c?iframe=1"
+              frameborder="0"
+              name="ya-form-6b1c6ab2c45c07a1e9de1f7c"
+              data-form-src="https://forms.yandex.ru/cloud/6b1c6ab2c45c07a1e9de1f7c?iframe=1"
+              title={t("contactsPage.formTitle")}
+              width="650"
+            ></iframe>
+          </div>
+        </Container>
+      </Section>
+      <script is:inline>
+        const formConfig = new URLSearchParams(window.location.search).get("config");
+        const contactFrame = document.querySelector("iframe[data-form-src]");
+        if (formConfig && contactFrame) {
+          const formUrl = new URL(contactFrame.getAttribute("data-form-src"));
+          formUrl.searchParams.set("config", formConfig);
+          contactFrame.setAttribute("src", formUrl.href);
+        }
+      </script>
     </main>
   </div>
 </BaseLayout>
+
+<style>
+  .contact-form-embed {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .contact-form-embed iframe {
+    width: 100%;
+    max-width: 650px;
+    border: 0;
+  }
+</style>

@@ -16,6 +16,7 @@ type ButtonProps = {
   href?: string;
   target?: "_blank" | "_self";
   ymGoal?: YmGoal;
+  openContactForm?: boolean;
   onClick?: MouseEventHandler<HTMLElement>;
   style?: StyleXStyles;
   children: ReactNode;
@@ -101,6 +102,7 @@ export function Button({
   href,
   target,
   ymGoal,
+  openContactForm = false,
   onClick,
   style,
   children,
@@ -119,6 +121,7 @@ export function Button({
         href={href}
         target={target}
         data-ym-goal={ymGoal}
+        data-open-contact-form={openContactForm ? "true" : undefined}
         rel={target === "_blank" ? "noopener noreferrer" : undefined}
         aria-disabled={disabled}
         onClick={onClick}

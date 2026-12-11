@@ -11,7 +11,9 @@ import {
   type SchemaOrgOptions,
   type SeoTextOverrides,
 } from "../../shared/data/seo";
+import { YM_GOAL_TARGETS } from "../../shared/data/ymGoals";
 import { darkThemeClassName } from "../../shared/design/theme";
+import ContactFormDialog from "../../shared/ui/organisms/ContactFormDialog";
 
 interface Props {
   lang: "ru" | "en";
@@ -108,7 +110,7 @@ const ogType = path === "/" ? "website" : "article";
 ---
 
 <!doctype html>
-<html lang={lang} data-theme-class={darkThemeClassName}>
+<html lang={lang} data-theme-class={darkThemeClassName} data-ym-goal-targets={JSON.stringify(YM_GOAL_TARGETS)}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -182,8 +184,35 @@ const ogType = path === "/" ? "website" : "article";
       document.addEventListener("click", function(event) {
         var target = event.target;
         if (!(target instanceof Element)) return;
-        var link = target.closest("a[data-ym-goal]");
+        var link = target.closest("a[data-ym-goal], a[data-open-contact-form]");
         if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        var goalEvent = link.getAttribute("data-ym-goal");
+        var goalTargets;
+        try {
+          goalTargets = JSON.parse(document.documentElement.getAttribute("data-ym-goal-targets") || "{}");
+        } catch (_error) {
+          return;
+        }
+        var goalTarget = goalEvent ? goalTargets[goalEvent] : undefined;
+        var opensContactForm = link.hasAttribute("data-open-contact-form") ||
+          (goalTarget && goalTarget !== "ctf_game_completed");
+
+        if (opensContactForm && window.contactFormDialogReady) {
+          event.preventDefault();
+          var config = new URL(link.href, window.location.href).searchParams.get("config") || undefined;
+          window.dispatchEvent(new CustomEvent("contact-form:open", { detail: { config: config } }));
+          if (goalTarget && typeof window.ym === "function") {
+            window.ym(109615934, "reachGoal", goalTarget, {
+              page: window.location.pathname,
+              lang: document.documentElement.lang,
+              placement: goalEvent,
+            });
+          }
+          return;
+        }
+
+        if (!goalTarget) return;
 
         event.preventDefault();
         var destination = link.href;
@@ -198,8 +227,8 @@ const ogType = path === "/" ? "website" : "article";
           window.ym(
             109615934,
             "reachGoal",
-            link.getAttribute("data-ym-goal"),
-            { page: window.location.pathname, lang: document.documentElement.lang },
+            goalTarget,
+            { page: window.location.pathname, lang: document.documentElement.lang, placement: goalEvent },
             navigate,
           );
         } else {
@@ -222,10 +251,12 @@ const ogType = path === "/" ? "website" : "article";
       </div>
     </noscript>
     <slot />
+    <ContactFormDialog client:load lang={lang} />
     <script>
       import { revealHeadings } from "../scripts/revealHeadings";
 
       revealHeadings();
     </script>
+    <script is:inline src="https://forms.yandex.ru/_static/embed.js"></script>
   </body>
 </html>

@@ -24,8 +24,8 @@ const styles = stylex.create({
 });
 
 /**
- * Both calculator actions go to contacts; the encoded configuration stays in
- * the URL for the future CRM form.
+ * Both calculator actions go to contacts. Only the primary action is a
+ * conversion; the secondary link stays available without double-counting it.
  */
 export function CalculatorActions({ config, lang }: CalculatorActionsProps) {
   const t = useT(lang);
@@ -35,7 +35,7 @@ export function CalculatorActions({ config, lang }: CalculatorActionsProps) {
       <Button href={contacts} variant="contained" size="large" ymGoal={YM_GOALS.calculatorPrimary}>
         {t("calculator.cta")}
       </Button>
-      <Button href={contacts} variant="outlined" size="large" ymGoal={YM_GOALS.calculatorSecondary}>
+      <Button href={contacts} variant="outlined" size="large" openContactForm>
         {t("calculator.contacts")}
       </Button>
     </div>
