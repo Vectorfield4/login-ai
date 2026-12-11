@@ -6,10 +6,12 @@ import "../styles/prose.css";
 import { routeUrl } from "../../shared/data/routes";
 import {
   type ArticleSchemaInput,
+  resolveOgType,
   resolvePageMeta,
   resolveSchemaOrg,
   type SchemaOrgOptions,
   type SeoTextOverrides,
+  truncateMetaText,
 } from "../../shared/data/seo";
 import { YM_GOAL_TARGETS } from "../../shared/data/ymGoals";
 import { darkThemeClassName } from "../../shared/design/theme";
@@ -59,8 +61,9 @@ const {
 } = Astro.props;
 
 const base = Astro.site ?? new URL("https://loginai.ru");
-const canonical = Astro.url;
+const isNotFound = path === "/404";
 const ensureTrailingSlash = (urlStr: string) => (urlStr.endsWith("/") ? urlStr : `${urlStr}/`);
+const canonical = new URL(ensureTrailingSlash(routeUrl(path, lang)), base);
 
 // The own language always has a page; the other one only if it is published.
 // Without `alternates` both languages are assumed to exist, as before.
@@ -91,22 +94,24 @@ if (ogSource) {
   imageUrl = new URL(optimizedOgImage.src, base).href;
 }
 
-const finalDescription = meta.description.length > 155 
-  ? `${meta.description.slice(0, 152)}...` 
-  : meta.description;
+const finalDescription = truncateMetaText(meta.description, 155);
 
-const finalOgDescription = meta.ogDescription.length > 125 
-  ? `${meta.ogDescription.slice(0, 122)}...` 
-  : meta.ogDescription;
-
-const schemas = resolveSchemaOrg(lang, path, canonical.href, base.href, ogSource, {
-  entityTitle,
-  extraSchemas,
-  ...schemaOptions,
-  article,
-});
+const finalOgDescription = truncateMetaText(meta.ogDescription, 125);
+const schemas = resolveSchemaOrg(
+  lang,
+  path,
+  isNotFound ? Astro.url.href : canonical.href,
+  base.href,
+  ogSource,
+  {
+    entityTitle,
+    extraSchemas,
+    ...schemaOptions,
+    article,
+  },
+);
 const ogLocale = lang === "ru" ? "ru_RU" : "en_US";
-const ogType = path === "/" ? "website" : "article";
+const ogType = resolveOgType(path);
 ---
 
 <!doctype html>
@@ -121,13 +126,14 @@ const ogType = path === "/" ? "website" : "article";
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>{meta.title}</title>
     <meta name="description" content={finalDescription} />
-    <link rel="canonical" href={canonical.href} />
-    {ruUrl && <link rel="alternate" hreflang="ru" href={ruUrl} />}
-    {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
-    {defaultUrl && <link rel="alternate" hreflang="x-default" href={defaultUrl} />}
+    {!isNotFound && <link rel="canonical" href={canonical.href} />}
+    {!isNotFound && ruUrl && <link rel="alternate" hreflang="ru" href={ruUrl} />}
+    {!isNotFound && enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!isNotFound && defaultUrl && <link rel="alternate" hreflang="x-default" href={defaultUrl} />}
+    {isNotFound && <meta name="robots" content="noindex, follow" />}
     <meta property="og:title" content={meta.title} />
     <meta property="og:description" content={finalOgDescription} />
-    <meta property="og:url" content={canonical.href} />
+    {!isNotFound && <meta property="og:url" content={canonical.href} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content={lang === "ru" ? "Логин ИИ" : "Login AI"} />

@@ -73,6 +73,8 @@ export const servicesGroups = {
   governance: {
     label: "Governance и комплаенс",
     title: "AI governance и комплаенс",
+    metaTitle: "Раздел услуг по AI governance и комплаенсу",
+    serviceMetaTitle: "Услуга AI governance и комплаенса для компаний",
     subtitle: "Политики, реестр рисков, model cards и требования EU AI Act и ISO 42001.",
   },
   training: {

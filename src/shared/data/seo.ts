@@ -18,6 +18,15 @@ export function formatDocTitle(pageTitle: string): string {
   return `${pageTitle} | ${BRAND}`;
 }
 
+export function resolveOgType(path: string): "website" | "article" {
+  return /^\/(?:news|cases)\/[^/]+\/?$/.test(path) ? "article" : "website";
+}
+
+export function truncateMetaText(value: string, maxLength: number): string {
+  if (value.length <= maxLength) return value;
+  return `${value.slice(0, maxLength - 3)}...`;
+}
+
 export interface RouteMeta {
   titleKey: string;
   descriptionKey: string;
@@ -130,7 +139,10 @@ export function getRouteMeta(cleanPath: string): RouteMeta {
   const groupSlug = matchSlug(path, "/services/group/");
   if (groupSlug !== undefined) {
     return {
-      titleKey: `servicesGroups.${groupSlug}.title`,
+      titleKey:
+        groupSlug === "governance"
+          ? "servicesGroups.governance.metaTitle"
+          : `servicesGroups.${groupSlug}.title`,
       descriptionKey: `servicesGroups.${groupSlug}.subtitle`,
     };
   }
@@ -139,7 +151,13 @@ export function getRouteMeta(cleanPath: string): RouteMeta {
   if (serviceSlug !== undefined) {
     const service = getServiceBySlug(serviceSlug);
     return service
-      ? { titleKey: service.title, descriptionKey: service.description }
+      ? {
+          titleKey:
+            serviceSlug === "ai-governance-compliance"
+              ? "servicesGroups.governance.serviceMetaTitle"
+              : service.title,
+          descriptionKey: service.description,
+        }
       : SERVICES_FALLBACK;
   }
 

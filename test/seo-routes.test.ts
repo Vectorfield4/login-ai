@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { BRAND, getRouteMeta, resolvePageMeta } from "@/shared/data/seo";
+import { solutions } from "@/entities/solution/model/fixtures";
+import {
+  BRAND,
+  formatDocTitle,
+  getRouteMeta,
+  resolveOgType,
+  resolvePageMeta,
+  truncateMetaText,
+} from "@/shared/data/seo";
+import { astroDicts } from "@/shared/i18n/dict";
+import { createT } from "@/shared/i18n/t";
 
 /**
  * Route to head-text mapping. `test/schema.test.ts` covers schema type
@@ -73,5 +83,57 @@ describe("resolvePageMeta", () => {
     const ru = resolvePageMeta("ru", "/cases");
     const en = resolvePageMeta("en", "/cases");
     expect(ru.description).not.toBe(en.description);
+  });
+});
+
+describe("published solution metadata", () => {
+  const published = solutions.filter((solution) => solution.draft !== true);
+
+  it("RU и EN разрешают уникальные метаданные из полей каждого решения", () => {
+    for (const lang of ["ru", "en"] as const) {
+      const t = createT(lang, astroDicts);
+      const pages = published.map((solution) => {
+        const path = `/solutions/${solution.slug}`;
+        const route = getRouteMeta(path);
+        const meta = resolvePageMeta(lang, path);
+        expect(route.titleKey).toBe(solution.title);
+        expect(route.descriptionKey).toBe(solution.description);
+        expect(meta.title).toBe(formatDocTitle(t(solution.title)));
+        expect(meta.description).toBe(t(solution.description));
+        expect(truncateMetaText(meta.description, 155).length).toBeLessThanOrEqual(155);
+        expect(truncateMetaText(meta.ogDescription, 125).length).toBeLessThanOrEqual(125);
+        return meta;
+      });
+
+      expect(new Set(pages.map((meta) => meta.title)).size, `${lang}: уникальные title`).toBe(
+        pages.length,
+      );
+      expect(
+        new Set(pages.map((meta) => meta.description)).size,
+        `${lang}: уникальные description`,
+      ).toBe(pages.length);
+    }
+  });
+});
+
+describe("technical SEO routes", () => {
+  it("RU и EN различают услугу AI governance и обзорную страницу группы", () => {
+    for (const lang of ["ru", "en"] as const) {
+      const service = resolvePageMeta(lang, "/services/ai-governance-compliance");
+      const group = resolvePageMeta(lang, "/services/group/governance");
+
+      expect(service.title).not.toBe(group.title);
+      expect(service.title).toContain("Login AI");
+      expect(group.title).toContain("Login AI");
+    }
+  });
+
+  it("назначает article только публикациям и страницам кейсов", () => {
+    expect(resolveOgType("/")).toBe("website");
+    expect(resolveOgType("/services")).toBe("website");
+    expect(resolveOgType("/services/ai-governance-compliance")).toBe("website");
+    expect(resolveOgType("/solutions/computer-vision")).toBe("website");
+    expect(resolveOgType("/news/example")).toBe("article");
+    expect(resolveOgType("/cases/example")).toBe("article");
   });
 });

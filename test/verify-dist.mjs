@@ -66,11 +66,45 @@ const locs = sitemapFile
   ? [...readFileSync(sitemapFile, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
   : [];
 
+const sitemapPaths = locs.map((loc) => new URL(loc).pathname);
 check(
-  htmlFiles.length === locs.length + 1,
-  `в dist ${htmlFiles.length} html, в sitemap ${locs.length} url (+1 ожидается на /404.html)`,
+  sitemapPaths.filter((pathname) => pathname === "/").length === 1,
+  "sitemap должен содержать RU главную ровно один раз по адресу /",
+);
+for (const excludedPath of ["/ru/", "/ru/404/", "/en/404/"]) {
+  check(!sitemapPaths.includes(excludedPath), `sitemap не должен содержать ${excludedPath}`);
+}
+
+check(
+  htmlFiles.length === locs.length + 4,
+  `в dist ${htmlFiles.length} html, в sitemap ${locs.length} url (+4 ожидаются на aliases/404)`,
 );
 check(existsSync(join(dist, "404.html")), "нет dist/404.html");
+
+for (const errorPath of ["404.html", "ru/404/index.html", "en/404/index.html"]) {
+  const file = join(dist, errorPath);
+  check(existsSync(file), `нет dist/${errorPath}`);
+  if (!existsSync(file)) continue;
+  const html = readFileSync(file, "utf8");
+  check(
+    /<meta name="robots" content="noindex, follow"/.test(html),
+    `${errorPath}: страница ошибки должна быть noindex`,
+  );
+  check(
+    !/<link rel="canonical"/.test(html),
+    `${errorPath}: у страницы ошибки не должно быть canonical`,
+  );
+}
+
+const ruAlias = join(dist, "ru", "index.html");
+check(existsSync(ruAlias), "нет dist/ru/index.html для проверки canonical алиаса");
+if (existsSync(ruAlias)) {
+  const aliasHtml = readFileSync(ruAlias, "utf8");
+  check(
+    /<link rel="canonical" href="https:\/\/loginai\.ru\/"/.test(aliasHtml),
+    "/ru/ должен указывать canonical на https://loginai.ru/",
+  );
+}
 
 const calculatorPages = [];
 const plainEntityPages = [];
@@ -128,10 +162,9 @@ for (const loc of locs) {
 
   // hreflang: страница обязана объявить свой язык и x-default. Второй язык
   // асимметричных статей может отсутствовать — но если он объявлен, он обязан
-  // существовать в dist, иначе краулер получит 404 по hreflang. Свой язык
-  // сверяем на существование, а не на равенство canonical: RU-главная живёт
-  // сразу в двух адресах (`/` и `/ru/`) и hreflang=ru у неё ведёт в `/`.
-  const ownLang = /^\/ru\//.test(url.pathname) ? "ru" : "en";
+  // существовать в dist, иначе краулер получит 404 по hreflang. Русская
+  // главная использует корневой URL; /ru/ остаётся вне sitemap.
+  const ownLang = /^\/en\//.test(url.pathname) ? "en" : "ru";
   const ownHref = attr(
     html,
     new RegExp(`<link rel="alternate" hreflang="${ownLang}" href="([^"]*)"`),
@@ -183,6 +216,18 @@ for (const loc of locs) {
 
   const ogUrl = attr(html, /<meta property="og:url" content="([^"]*)"/);
   check(ogUrl === canonical, `${page}: og:url=${ogUrl} != canonical=${canonical}`);
+  const ogType = attr(html, /<meta property="og:type" content="([^"]*)"/);
+  const expectedOgType = /^\/(?:ru|en)\/(?:news|cases)\/[^/]+\/$/.test(url.pathname)
+    ? "article"
+    : "website";
+  check(ogType === expectedOgType, `${page}: og:type=${ogType} != ${expectedOgType}`);
+  if (url.pathname === "/") {
+    check(
+      canonical === "https://loginai.ru/",
+      `/: canonical должен быть https://loginai.ru/, получен ${canonical}`,
+    );
+    check(ownHref === canonical, `/: hreflang=ru должен совпадать с canonical ${canonical}`);
+  }
   check(
     Boolean(attr(html, /<meta property="og:title" content="([^"]*)"/)),
     `${page}: нет og:title`,

@@ -73,6 +73,8 @@ export const servicesGroups: RuDict["servicesGroups"] = {
   governance: {
     label: "Governance & compliance",
     title: "AI governance and compliance",
+    metaTitle: "AI governance and compliance services",
+    serviceMetaTitle: "AI governance and compliance for your company",
     subtitle: "Policies, risk register, model cards and EU AI Act and ISO 42001 requirements.",
   },
   training: {

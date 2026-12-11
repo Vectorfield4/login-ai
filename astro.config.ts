@@ -37,7 +37,14 @@ export default defineConfig({
   // Inline links to a not-yet-published entity are unwrapped to plain text by
   // this post-build pass; block relations are dropped by the entity getters.
   // See plan, section 7.
-  integrations: [react(), sitemap(), robotsIntegration(), dropDraftLinks()],
+  integrations: [
+    react(),
+    sitemap({
+      filter: (page) => !["/ru/", "/ru/404/", "/en/404/"].includes(new URL(page).pathname),
+    }),
+    robotsIntegration(),
+    dropDraftLinks(),
+  ],
   vite: {
     // StyleX-плагин: компилирует stylex.create/build в CSS на этапе сборки.
     // useCSSLayers держит вывод в @layer, чтобы не конфликтовать с легаси-CSS.
