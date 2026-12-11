@@ -397,10 +397,12 @@ function entitySchema(
     });
     if (imageUrl) schema.image = imageUrl;
     if (service.price) {
-      schema.offers = node(SCHEMA_TYPE.aggregateOffer, {
-        priceCurrency: "RUB",
-        lowPrice: service.price.amount,
-        offerCount: 1,
+      schema.offers = node(SCHEMA_TYPE.offer, {
+        url: canonicalUrl,
+        priceSpecification: node(SCHEMA_TYPE.priceSpecification, {
+          priceCurrency: "RUB",
+          minPrice: service.price.amount,
+        }),
       });
     }
     return schema;
@@ -410,25 +412,34 @@ function entitySchema(
   if (solutionSlug !== undefined) {
     const solution = getSolutionBySlug(solutionSlug);
     if (!solution) return undefined;
-    const schema = node(SCHEMA_TYPE.product, {
-      "@id": `${canonicalUrl}#product`,
+    const schema = node(SCHEMA_TYPE.service, {
+      "@id": `${canonicalUrl}#service`,
       name: t(solution.title),
       description: t(solution.description),
+      serviceType: t(solution.title),
       url: canonicalUrl,
-      brand: { "@id": orgId },
-      category: t(solution.navTitle),
+      provider: { "@id": orgId },
     });
     if (imageUrl) schema.image = imageUrl;
     if (solution.price) {
-      const amounts = solution.packages?.length
-        ? solution.packages.map((pkg) => pkg.amount)
-        : [solution.price.amount];
-      schema.offers = node(SCHEMA_TYPE.aggregateOffer, {
-        priceCurrency: "RUB",
-        lowPrice: Math.min(...amounts),
-        ...(amounts.length > 1 ? { highPrice: Math.max(...amounts) } : {}),
-        offerCount: amounts.length,
-      });
+      schema.offers = solution.packages?.length
+        ? solution.packages.map((pkg) =>
+            node(SCHEMA_TYPE.offer, {
+              name: t(pkg.name),
+              url: canonicalUrl,
+              priceSpecification: node(SCHEMA_TYPE.priceSpecification, {
+                priceCurrency: "RUB",
+                ...(pkg.from ? { minPrice: pkg.amount } : { price: pkg.amount }),
+              }),
+            }),
+          )
+        : node(SCHEMA_TYPE.offer, {
+            url: canonicalUrl,
+            priceSpecification: node(SCHEMA_TYPE.priceSpecification, {
+              priceCurrency: "RUB",
+              minPrice: solution.price.amount,
+            }),
+          });
     }
     return schema;
   }

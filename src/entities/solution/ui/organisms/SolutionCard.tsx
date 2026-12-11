@@ -58,7 +58,7 @@ export function SolutionCard({ solution, lang, position, style }: SolutionCardPr
       itemType={schemaIri(SCHEMA_TYPE.listItem)}
       {...stylex.props(styles.link, style)}
     >
-      <ListItemScope position={position} type={SCHEMA_TYPE.product}>
+      <ListItemScope position={position} type={SCHEMA_TYPE.service}>
         <Card style={styles.card}>
           {solution.image ? (
             <img src={solution.image} alt="" itemProp="image" {...stylex.props(styles.media)} />

@@ -59,6 +59,7 @@ if (!solution) {
 }
 
 const meta = resolvePageMeta(currentLang, `/solutions/${slug}`);
+const canonicalUrl = Astro.url.href;
 const t = createT(currentLang, astroDicts);
 const heroImage = getSolutionImage(solution.slug);
 const breadcrumbs = resolveBreadcrumbs(`/solutions/${slug}`, currentLang);
@@ -81,7 +82,12 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
 >
   <div class="page solution-dossier" id="solution-dossier">
     <AppBar lang={currentLang} client:visible />
-    <main class="page-main" itemScope itemType={schemaIri(SCHEMA_TYPE.webPage)}>
+    <main
+      class="page-main"
+      itemScope
+      itemType={schemaIri(SCHEMA_TYPE.webPage)}
+      itemID={`${canonicalUrl}#webpage`}
+    >
       {breadcrumbs ? (
         <Breadcrumbs items={breadcrumbs.items} lang={currentLang} />
       ) : null}
@@ -91,6 +97,7 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
         tagline={t(solution.tagline)}
         description={t(solution.description)}
         image={heroImage?.src}
+        serviceId={`${canonicalUrl}#service`}
         contactHref={routeUrl("/contacts", currentLang)}
         contactLabel={t("solutionPage.ctaButton")}
       />

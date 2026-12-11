@@ -50,6 +50,9 @@ Radix Dialog + GSAP + Vitest 3 + Testing Library + Biome 2 + Storybook 9.
    MSW, Three/R3F, i18next and TanStack Query without a job here.
 9. Doc comments and `//` explanations in English. Test names and UI/i18n text in
    Russian.
+10. Always commit completed, authorized changes before handing them back. Stage
+    only files and hunks for the current task; leave unrelated worktree changes
+    unstaged. Use a prefix accepted by `scripts/commit-convention.mjs`.
 
 ## Layout
 

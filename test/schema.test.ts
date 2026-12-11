@@ -84,7 +84,7 @@ describe("resolveSchemaOrg", () => {
     expect(serviceSchema?.provider).toMatchObject({ "@id": `${BASE}#organization` });
   });
 
-  it("страница решения получает Product и VideoObject", () => {
+  it("страница решения получает Service и VideoObject", () => {
     const solution = getSolutions()[0];
     const schemas = resolveSchemaOrg(
       "ru",
@@ -96,7 +96,8 @@ describe("resolveSchemaOrg", () => {
         videos: [{ title: "Демо", videoUrl: "https://example.com/demo.mp4" }],
       },
     );
-    expect(types(schemas)).toContain(SCHEMA_TYPE.product);
+    expect(types(schemas)).toContain(SCHEMA_TYPE.service);
+    expect(types(schemas)).not.toContain(SCHEMA_TYPE.product);
     expect(types(schemas)).toContain(SCHEMA_TYPE.videoObject);
   });
 

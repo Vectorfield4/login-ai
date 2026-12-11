@@ -14,6 +14,7 @@ interface SolutionOfferSectionProps {
   tagline: string;
   description: string;
   image?: string;
+  serviceId: string;
   contactHref: string;
   contactLabel: string;
 }
@@ -41,6 +42,7 @@ export function SolutionOfferSection({
   tagline,
   description,
   image,
+  serviceId,
   contactHref,
   contactLabel,
 }: SolutionOfferSectionProps) {
@@ -50,7 +52,8 @@ export function SolutionOfferSection({
       style={styles.section}
       itemScope
       itemProp="mainEntity"
-      itemType={schemaIri(SCHEMA_TYPE.product)}
+      itemType={schemaIri(SCHEMA_TYPE.service)}
+      itemID={serviceId}
     >
       <Container style={styles.container}>
         <Grid container alignItems="center" spacing={3}>

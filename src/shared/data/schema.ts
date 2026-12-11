@@ -30,6 +30,7 @@ export const SCHEMA_TYPE = {
   person: "Person",
   offer: "Offer",
   aggregateOffer: "AggregateOffer",
+  priceSpecification: "PriceSpecification",
   contactPoint: "ContactPoint",
   imageObject: "ImageObject",
   videoObject: "VideoObject",

@@ -32,16 +32,18 @@ tags and **mirrored in the `<body>`** as microdata (section 3.2). The vocabulary
 lives in `src/shared/data/schema.ts` (`SCHEMA_TYPE`, `schemaIri`,
 `MicrodataAttributes`); `resolveSchemaOrg` in `src/shared/data/seo.ts` builds the
 whole graph and cross-links it with `@id` (`#organization`, `#website`,
-`#webpage`, `#service`, `#product`, `#article`, `#faq`, `#process`, …).
+`#webpage`, `#service`, `#article`, `#faq`, `#process`, …).
 
 - **Every page**: `Organization` (`@id`, logo, email, `contactPoint`) + `WebSite`
   (`publisher`) + a page node whose type comes from `resolvePageSchemaType`:
   `WebPage`, or `CollectionPage` for section indexes, `AboutPage` for
   `/investors` and `/team`, `ContactPage` for `/contacts`. The page node carries
   `isPartOf`, `inLanguage`, `primaryImageOfPage` and `breadcrumb`.
-- **Services (`/services/[slug]`)**: `Service` (`provider`) plus `FAQPage` from
-  `faqItems` and `HowTo` from `processSteps`.
-- **Solutions (`/solutions/[slug]`)**: `Product` (`brand`) plus `FAQPage`,
+- **Services (`/services/[slug]`)**: `Service` (`provider`) and a minimum-price
+  `Offer` when the fixture has a price, plus `FAQPage` from `faqItems` and
+  `HowTo` from `processSteps`.
+- **Solutions (`/solutions/[slug]`)**: `Service` (`provider`) plus individual
+  `Offer` / `PriceSpecification` entries for published package prices, `FAQPage`,
   `HowTo` and `VideoObject` per showcase item that has a `videoUrl`.
 - **Cases (`/cases/[slug]`)**: `CreativeWork` (`creator`, `about`).
 - **Articles (`/news/[slug]`)**: `BlogPosting` (`author` as `Person` when
@@ -64,7 +66,7 @@ its root element, so a block marks up the real element instead of wrapping it.
 |---|---|
 | `Breadcrumbs` | `BreadcrumbList` → `ListItem` (`position`, `item`, `name`) |
 | `PageHero`, entity heroes | `itemProp="name"` / `"description"` inside the page or entity scope |
-| Service / solution / case / news cards | `ListItem` (`position` + `item`) inside an `ItemList` grid or list; the entity (`Service`, `Product`, `CreativeWork`, `BlogPosting`) is the `item` |
+| Service / solution / case / news cards | `ListItem` (`position` + `item`) inside an `ItemList` grid or list; the entity (`Service`, `CreativeWork`, `BlogPosting`) is the `item` |
 | `FaqBlock` | `FAQPage` → `Question` → `Answer` |
 | `MechanismSection` | `HowTo` → `HowToStep` |
 | `StatTile`, `CountersBlock`, `BarsBlock` | `PropertyValue` |

@@ -71,7 +71,7 @@ export function SolutionRelationCard({
       itemType={schemaIri(SCHEMA_TYPE.listItem)}
       {...stylex.props(styles.link)}
     >
-      <ListItemScope position={position} type={SCHEMA_TYPE.product}>
+      <ListItemScope position={position} type={SCHEMA_TYPE.service}>
         <Card style={styles.card}>
           <CardContent style={styles.content}>
             <Chip label={t("ui.ecosystem.badge.solution")} style={styles.badge} />

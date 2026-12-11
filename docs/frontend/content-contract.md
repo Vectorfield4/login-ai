@@ -258,9 +258,8 @@ Built in `src/shared/data/seo.ts` by `resolveSchemaOrg`.
 
 | Node | Source | Entity |
 |---|---|---|
-| `Service` | `title`, `description`, `url`, `image` | service |
-| `Product` | `title`, `description`, `navTitle`, `url`, `image` | solution |
-| `AggregateOffer` | `price.amount`; solution packages give the range | both |
+| `Service` | `title`, `description`, `url`, `image`, `provider` | service and solution |
+| `Offer` / `PriceSpecification` | starting price or each named solution package | both |
 | `FAQPage` / `Question` / `Answer` | `faqItems` | both |
 | `HowTo` / `HowToStep` | `processSteps` plus the page process title | both |
 | `VideoObject` | `showcase` item with `videoUrl` | solution |

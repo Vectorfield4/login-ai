@@ -4,6 +4,8 @@ import { getSolutions } from "@/entities/solution";
 import { estimate, initialState } from "@/features/calculator";
 import { SCHEMA_TYPE } from "@/shared/data/schema";
 import { resolveSchemaOrg } from "@/shared/data/seo";
+import { astroDicts } from "@/shared/i18n/dict";
+import { createT } from "@/shared/i18n/t";
 import type { PriceUnit } from "@/shared/types/content";
 
 const UNITS: PriceUnit[] = ["project", "program", "month", "language"];
@@ -26,15 +28,16 @@ describe("pricing: порог у каждой услуги", () => {
     }
   });
 
-  it("порог услуги отдаётся в JSON-LD как AggregateOffer в RUB", () => {
+  it("порог услуги отдаётся как минимальная цена предложения в RUB", () => {
     const service = getServices()[0];
     const canonical = `https://loginai.ru/ru/services/${service.slug}/`;
     const schemas = resolveSchemaOrg("ru", `/services/${service.slug}`, canonical);
     const entity = findByType(schemas, SCHEMA_TYPE.service);
     const offer = entity?.offers as Record<string, unknown> | undefined;
-    expect(offer?.["@type"]).toBe(SCHEMA_TYPE.aggregateOffer);
-    expect(offer?.priceCurrency).toBe("RUB");
-    expect(offer?.lowPrice).toBe(service.price?.amount);
+    const price = offer?.priceSpecification as Record<string, unknown> | undefined;
+    expect(offer?.["@type"]).toBe(SCHEMA_TYPE.offer);
+    expect(price?.priceCurrency).toBe("RUB");
+    expect(price?.minPrice).toBe(service.price?.amount);
   });
 });
 
@@ -91,17 +94,22 @@ describe("pricing: порог и пакеты у каждого решения",
     }
   });
 
-  it("диапазон пакетов отдаётся как AggregateOffer с lowPrice и highPrice", () => {
+  it("пакеты решения размечаются отдельными предложениями с честными ценами", () => {
     const solution = getSolutions()[0];
+    const t = createT("ru", astroDicts);
     const canonical = `https://loginai.ru/ru/solutions/${solution.slug}/`;
     const schemas = resolveSchemaOrg("ru", `/solutions/${solution.slug}`, canonical);
-    const entity = findByType(schemas, SCHEMA_TYPE.product);
-    const offer = entity?.offers as Record<string, unknown> | undefined;
-    const amounts = (solution.packages ?? []).map((pkg) => pkg.amount);
-    expect(offer?.["@type"]).toBe(SCHEMA_TYPE.aggregateOffer);
-    expect(offer?.lowPrice).toBe(Math.min(...amounts));
-    expect(offer?.highPrice).toBe(Math.max(...amounts));
-    expect(offer?.offerCount).toBe(3);
+    const entity = findByType(schemas, SCHEMA_TYPE.service);
+    const offers = entity?.offers as Record<string, unknown>[] | undefined;
+    expect(offers).toHaveLength(solution.packages?.length ?? 0);
+    for (const [index, pkg] of (solution.packages ?? []).entries()) {
+      const offer = offers?.[index];
+      const price = offer?.priceSpecification as Record<string, unknown> | undefined;
+      expect(offer?.["@type"]).toBe(SCHEMA_TYPE.offer);
+      expect(offer?.name).toBe(t(pkg.name));
+      expect(price?.priceCurrency).toBe("RUB");
+      expect(pkg.from ? price?.minPrice : price?.price).toBe(pkg.amount);
+    }
   });
 
   it("дефолтная смета совпадает с порогом «от»", () => {
