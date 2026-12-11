@@ -17,7 +17,10 @@ const EN_MAX_WORDS = 32;
 const ABBREVIATIONS = /(?:\bи т\.д\.|\bт\.е\.|\bт\.к\.|\bдр\.|\bнапр\.|etc\.|e\.g\.|i\.e\.)/i;
 
 function stripFrontmatter(text: string): string {
-  return text.replace(/^---\r?\n[\s\S]*?\r?\n---/, "").trim();
+  return text
+    .replace(/^\uFEFF/, "")
+    .replace(/^---\r?\n[\s\S]*?\r?\n---/, "")
+    .trim();
 }
 
 function cleanInline(fragment: string): string {

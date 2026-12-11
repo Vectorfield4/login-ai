@@ -61,7 +61,7 @@ interface ArticleFile {
 }
 
 function frontmatter(text: string): string {
-  return /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? "";
+  return /^---\r?\n([\s\S]*?)\r?\n---/.exec(text.replace(/^\uFEFF/, ""))?.[1] ?? "";
 }
 
 function readDraft(text: string): boolean {
