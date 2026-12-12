@@ -51,7 +51,7 @@ export type NewsPageItem = Omit<NewsItem, "ogImage"> & {
 const coverExtensions = ["png", "jpg", "jpeg", "webp"] as const;
 
 const coverModules = import.meta.glob<{ default: ImageMetadata }>(
-  "../../../assets/images/articles/*.{png,jpg,jpeg,webp}",
+  "../../../assets/images/articles/**/*.{png,jpg,jpeg,webp}",
   { eager: true },
 );
 

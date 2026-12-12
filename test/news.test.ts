@@ -44,6 +44,15 @@ describe("parseNewsId", () => {
     expect(parseNewsId("ai-agents.de")).toBeNull();
     expect(parseNewsId(".ru")).toBeNull();
     expect(parseNewsId("ai-agents")).toBeNull();
+    expect(parseNewsId("ai-finance/af-market-outlook.ru")).toEqual({
+      slug: "af-market-outlook",
+      lang: "ru",
+    });
+    expect(parseNewsId("ai-finance/af-market-outlook.en")).toEqual({
+      slug: "af-market-outlook",
+      lang: "en",
+    });
+    expect(parseNewsId("other-folder/af-market-outlook.ru")).toBeNull();
   });
 });
 

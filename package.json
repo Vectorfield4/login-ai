@@ -1,6 +1,6 @@
 {
   "name": "login-ai",
-  "version": "1.14.8",
+  "version": "1.14.9",
   "private": true,
   "type": "module",
   "engines": {
@@ -19,6 +19,8 @@
     "test:watch": "vitest",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "verify:dist": "node test/verify-dist.mjs",
+    "articles:import:ai-finance": "node scripts/import-ai-finance-bundle.mjs",
+    "articles:link:ai-finance": "node scripts/connect-ai-finance-articles.mjs",
     "metrika:goals": "node scripts/metrika-goals.mjs",
     "crawler:qa": "node scripts/crawler-site-qa.mjs",
     "verify": "npm run build && npm run verify:dist",

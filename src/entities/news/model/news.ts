@@ -49,6 +49,8 @@ export interface NewsData {
   category?: NewsCategory;
   author?: NewsAuthor;
   excerpt?: string;
+  canonicalUrl?: string;
+  source?: "ai-finance";
   featured?: boolean;
   /** Ссылка на запись для жанра `media`. */
   mediaUrl?: string;
@@ -87,6 +89,8 @@ export interface NewsItem {
   category?: NewsCategory;
   author?: NewsAuthor;
   excerpt?: string;
+  canonicalUrl?: string;
+  source?: "ai-finance";
   featured?: boolean;
   /** Ссылка на запись для жанра `media`. */
   mediaUrl?: string;
@@ -146,10 +150,12 @@ function formatDate(date: Date, lang: NewsLang): string {
  * запись страницу не порождает.
  */
 export function parseNewsId(id: string): { slug: string; lang: NewsLang } | null {
-  const dot = id.lastIndexOf(".");
+  const normalizedId = id.startsWith("ai-finance/") ? id.slice("ai-finance/".length) : id;
+  if (normalizedId.includes("/")) return null;
+  const dot = normalizedId.lastIndexOf(".");
   if (dot <= 0) return null;
-  const slug = id.slice(0, dot);
-  const lang = id.slice(dot + 1);
+  const slug = normalizedId.slice(0, dot);
+  const lang = normalizedId.slice(dot + 1);
   if (!slug || !isNewsLang(lang)) return null;
   return { slug, lang };
 }
@@ -184,6 +190,8 @@ export function toNewsItem(id: string, data: NewsData, body?: string): NewsItem 
     category: data.category,
     author: data.author ?? { name: DEFAULT_NEWS_AUTHOR[lang] },
     excerpt: data.excerpt,
+    canonicalUrl: data.canonicalUrl,
+    source: data.source,
     featured: data.featured,
     mediaUrl: data.mediaUrl,
   };

@@ -61,6 +61,14 @@ const news = defineCollection({
         .optional(),
       /** Короткий анонс карточки; пусто — берётся `description`. */
       excerpt: z.string().max(300).optional(),
+      /** Absolute external URLs and validated local AI Finance routes can override the page URL. */
+      canonicalUrl: z
+        .string()
+        .url()
+        .or(z.string().regex(/^\/(?:ru|en)\/news\/af-[a-z0-9]+(?:-[a-z0-9]+)*\/$/))
+        .optional(),
+      /** Marks articles shipped from the validated AI Finance publication bundle. */
+      source: z.literal("ai-finance").optional(),
       /** Приоритет на главной. */
       featured: z.boolean().default(false),
       /** Подпись автора; пусто — подставляется команда по локали. */

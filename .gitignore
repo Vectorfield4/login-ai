@@ -42,3 +42,13 @@ coverage
 
 # Local data (precedent questionnaires, tag registries, etc.)
 data/
+
+# Locally linked and CI-imported AI Finance article bundle files.
+/articles/ai-finance/
+/articles/af-*.ru.md
+/articles/af-*.en.md
+/assets/images/articles/ai-finance/
+/assets/images/articles/af-*
+/content/feeds/ai-finance-import.json
+/content/feeds/ai-finance-import.journal.json
+/content/feeds/.ai-finance-import-txn-*/
