@@ -5,6 +5,10 @@ export type SolutionContentsLabel =
   | "solutionPage.contentsDescription"
   | "solutionPage.contentsScope"
   | "solutionPage.contentsFeatures"
+  | "solutionPage.contentsAgenticCycle"
+  | "solutionPage.contentsAgenticScenarios"
+  | "solutionPage.contentsAgenticControl"
+  | "solutionPage.contentsAgenticTimeline"
   | "solutionPage.contentsProcess"
   | "solutionPage.contentsFit"
   | "solutionPage.contentsNiches"
@@ -14,6 +18,7 @@ export type SolutionContentsLabel =
   | "solutionPage.contentsShowcase"
   | "solutionPage.contentsReferences"
   | "solutionPage.contentsRelated"
+  | "solutionPage.contentsArticles"
   | "solutionPage.contentsCalculator"
   | "solutionPage.contentsFaq"
   | "solutionPage.contentsContact";
@@ -42,6 +47,48 @@ export interface SolutionContentsGroup {
 
 /** Build visible wayfinding from the same typed fields that compose the page. */
 export function getSolutionContents(solution: Solution): SolutionContentsGroup[] {
+  if (solution.slug === "agentic-systems") {
+    const groups: SolutionContentsGroup[] = [
+      {
+        label: "solutionPage.contentsGroupSolution",
+        entries: [
+          { type: "fixed", href: "#offer", label: "solutionPage.contentsOffer" },
+          { type: "fixed", href: "#agentic-cycle", label: "solutionPage.contentsAgenticCycle" },
+          {
+            type: "fixed",
+            href: "#agentic-scenarios",
+            label: "solutionPage.contentsAgenticScenarios",
+          },
+          { type: "fixed", href: "#agentic-control", label: "solutionPage.contentsAgenticControl" },
+          { type: "fixed", href: "#fit", label: "solutionPage.contentsFit" },
+          { type: "fixed", href: "#precedents", label: "solutionPage.contentsPrecedents" },
+        ],
+      },
+      {
+        label: "solutionPage.contentsGroupDelivery",
+        entries: [
+          {
+            type: "fixed",
+            href: "#agentic-timeline",
+            label: "solutionPage.contentsAgenticTimeline",
+          },
+          { type: "fixed", href: "#deliverables", label: "solutionPage.contentsScope" },
+        ],
+      },
+      {
+        label: "solutionPage.contentsGroupNext",
+        entries: [
+          { type: "fixed", href: "#related-articles", label: "solutionPage.contentsArticles" },
+          { type: "fixed", href: "#related", label: "solutionPage.contentsRelated" },
+          { type: "fixed", href: "#calculator", label: "solutionPage.contentsCalculator" },
+          { type: "fixed", href: "#faq", label: "solutionPage.contentsFaq" },
+          { type: "fixed", href: "#contact", label: "solutionPage.contentsContact" },
+        ],
+      },
+    ];
+    return groups;
+  }
+
   const groups: SolutionContentsGroup[] = [
     {
       label: "solutionPage.contentsGroupSolution",

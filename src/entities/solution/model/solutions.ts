@@ -22,6 +22,21 @@ import type { WithRelevants } from "@/shared/types/relevants";
 export interface SolutionFeature {
   title: string;
   text: string;
+  bullets?: string[];
+}
+
+export interface SolutionCycleStep {
+  title: string;
+  text: string;
+}
+
+export interface SolutionTimelineStage {
+  title: string;
+  duration: string;
+  scope: string;
+  limit: string;
+  start: string;
+  packageLabel?: string;
 }
 
 export interface SolutionSection {
@@ -57,7 +72,11 @@ export interface Solution extends WithRelevants, WithCalculator, Publishable {
    * в hero-секции страницы решения.
    */
   image?: string;
+  /** Curated, published articles that explain this solution in more depth. */
+  relatedArticles?: string[];
   features?: SolutionFeature[];
+  cycleSteps?: SolutionCycleStep[];
+  timelineStages?: SolutionTimelineStage[];
   sections?: SolutionSection[];
   /** Состав поставки: что клиент получает (карточки title+text). */
   deliverables?: DeliverableItem[];

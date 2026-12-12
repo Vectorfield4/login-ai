@@ -1,135 +1,241 @@
 export const agentic_systemsEn = {
   ctaBanner: {
     title: "We'll build an agent on your process",
-    text: "Pick an operation with clear rules, such as lead processing. We'll assemble an agent prototype and show the result on your data in two weeks.",
+    text: "Pick an operation with clear rules, such as lead processing. We'll check data access and agree on a plan for the prototype, pilot, and rollout.",
     buttonLabel: "Request a pilot",
   },
   navTitle: "Agentic Systems",
   title: "Business Process Modernization with Agentic Systems",
-  tagline: "Automate routine operations and speed up decision-making with AI agents.",
+  tagline: "AI agents for repeatable workflows, connected data, and controlled actions.",
   description:
-    "Agentic systems are AI assistants that plan, execute, and control tasks on their own. We deploy them into your business processes so your team focuses on strategy instead of routine.",
+    "An agentic system combines a model, workflow rules, and connected data sources. The agent gets approved context, proposes or takes the next step, and records the result. You can require employee approval for disputed or irreversible actions. During a pilot, the team checks examples, sets handoff criteria, and identifies data the agent must not use.",
+  cycle: {
+    title: "How an agentic system works",
+    subtitle:
+      "Autonomy depends on the process: the system can draft a response, take an approved action, or stop and request a review.",
+    feedback:
+      "The result is recorded in a log. The process owner reviews exceptions and can update the rules for the next run.",
+    steps: [
+      {
+        title: "Receive a goal and context",
+        text: "The system receives an event and only the information needed for the selected scenario.",
+      },
+      {
+        title: "Plan the next step",
+        text: "The agent chooses an action using the process rules and available data.",
+      },
+      {
+        title: "Use tools and data",
+        text: "The agent checks approved sources or prepares an action in a connected system.",
+      },
+      {
+        title: "Check the limits",
+        text: "If information is missing, rules conflict, or an action is sensitive, the system asks a person to review it.",
+      },
+      {
+        title: "Record the outcome",
+        text: "The result and any handoff remain in the activity log for review and monitoring.",
+      },
+    ],
+  },
+  scenarios: {
+    title: "Where teams use agentic systems",
+    subtitle:
+      "Start with one repeatable operation. Set the actions an agent may take and the cases where it must stop.",
+  },
+  control: {
+    title: "What an employee sees during review",
+    subtitle:
+      "The activity log records the action, the sources used, and why a task was handed to a person.",
+    demoLabel: "Demonstration mockup",
+    taskTitle: "Agent task",
+    taskLabel: "Document for review",
+    taskName: "Check payment document details",
+    pending: "Waiting for review",
+    events: [
+      { time: "10:14", actor: "Source system", label: "File received from an approved source." },
+      { time: "10:15", actor: "Agent", label: "Details matched against the counterparty record." },
+      { time: "10:15", actor: "Agent", label: "An account number mismatch was found." },
+      {
+        time: "10:16",
+        actor: "Workflow",
+        label: "No record was changed. The task was sent to an employee.",
+      },
+    ],
+    handoffTitle: "Employee review needed",
+    handoffReason: "The agent stopped before confirming details that could affect a payment.",
+    sources: ["Accounting system: counterparty record", "Document: payment request (sample)"],
+    assignee: "Assigned to: accountant",
+    nextStep: "Check the details, approve the action, or return the task for clarification.",
+    disclaimer:
+      "All data and labels in this mockup are illustrative. This is not a screen from a live product.",
+  },
+  fit: {
+    title: "Check one process before a pilot",
+    intro:
+      "A pilot depends on a repeatable operation, available examples, and clear action limits, not company-wide readiness.",
+    readyTitle: "Ready to assess a pilot",
+    prepareTitle: "Prepare the process first",
+    nextStep:
+      "Next, write down the rules and exceptions, name a data owner, and check the statuses in the source system.",
+    cta: "Discuss this process",
+  },
+  timeline: {
+    title: "Delivery ranges and formats",
+    intro:
+      "For one task, timing depends on the stage outcome and data access. A pilot and a production rollout are estimated separately.",
+    note: "Public offers show different ranges and define stages in different ways; they are not an industry standard. The 1–2 week prototype is a planning estimate for a test environment. The Login AI calculator estimates a typical one-process rollout at about 9 weeks, within the 6–10 week range. We agree on a start date after checking the process, examples, access, and system owners.",
+    cta: "Review the calculator estimate",
+    limitLabel: "Stage boundary:",
+    startLabel: "The clock starts:",
+    prototype: {
+      title: "Prototype in a test environment",
+      duration: "1–2 weeks",
+      scope: "One scenario using prepared examples; a demo without writes to production systems.",
+      limit:
+        "Excludes production integrations, production writes, and extended outcome monitoring.",
+      start:
+        "The clock starts after a process owner is named and examples and a test environment are available.",
+    },
+    pilotSimple: {
+      title: "Simple scenario pilot",
+      duration: "2–4 weeks",
+      scope:
+        "One process and a limited sample. The team checks quality against a measure chosen in advance.",
+      limit:
+        "One channel or a ready API; production writes and additional processes are out of scope.",
+      start: "After rules, examples, a success check, and read or draft access are agreed.",
+    },
+    pilotIntegrated: {
+      title: "Pilot with an integration",
+      duration: "4–8 weeks",
+      scope: "One process connected to a business system, with exception checks and human handoff.",
+      limit: "Complex APIs, poor data quality, and slow approvals require a revised estimate.",
+      start:
+        "After test access is granted, data formats are agreed, and integration owners are assigned.",
+    },
+    implementation: {
+      title: "Production rollout for one process",
+      duration: "6–10 weeks",
+      scope:
+        "Production integration, permissions, activity log, error handling, and monitoring for one agreed process.",
+      limit:
+        "A private environment, external licenses, and additional infrastructure are estimated separately.",
+      start: "After pilot acceptance, production access approval, and support owners are in place.",
+    },
+    platform: {
+      title: "Several processes or a closed environment",
+      duration: "From 2–3 months",
+      scope:
+        "Shared architecture, roles and permissions, several integrations, and a staged rollout.",
+      limit:
+        "Timing depends on process count, integrations, and infrastructure constraints; rollout is phased.",
+      start: "After infrastructure, security requirements, and the process backlog are reviewed.",
+    },
+  },
   features: [
     {
-      title: "Routine automation",
-      text: "Agents handle lead processing, document filling and approvals – 24/7 without errors.",
+      title: "Incoming requests",
+      text: "An agent classifies a request, retrieves the needed CRM details, and drafts a reply. Refunds, payment changes, and conflicting records go to an operator with their context attached.",
+      bullets: [
+        "Classify the request and choose its route.",
+        "Find the record and check permitted fields.",
+        "Draft a reply or send an exception to an operator.",
+      ],
     },
     {
-      title: "CRM and ERP integration",
-      text: "We connect agents to 1C, Bitrix24, amoCRM and other systems – data is always in one place.",
+      title: "Documents and approvals",
+      text: "An agent extracts document fields, checks them against a counterparty record, and flags mismatches. It prepares a draft; an employee confirms fields that affect accounting or payment.",
+      bullets: [
+        "Extract fields and check required values.",
+        "Match the details against an accounting record.",
+        "Send uncertain fields to an employee for review.",
+      ],
     },
     {
-      title: "Smart employee assistants",
-      text: "Internal assistants answer questions, prepare reports, and suggest next steps.",
-    },
-    {
-      title: "Control and transparency",
-      text: "Every agent action is logged: you always see what was done and why.",
+      title: "Operations monitoring",
+      text: "An agent checks events against process rules, flags an exception, and prepares a task for its owner. If the evidence is incomplete, it sends the signal to an employee instead of changing the record.",
+      bullets: [
+        "Check events against defined thresholds and statuses.",
+        "Collect context and show the detected exception.",
+        "Draft a task or send the signal to its owner.",
+      ],
     },
   ],
   processSteps: [
     {
       title: "Process audit",
-      text: "We find operations suitable for automation: repetitive, with clear rules. We estimate volume and impact.",
+      text: "We select a repeatable operation, record its rules and current measures, then set the pilot boundary. We also note exceptions, manual correction rates, and source-data availability.",
     },
     {
       title: "Blueprint and prototype",
-      text: "We show how an agent fits into your work: access rights, data, scenarios, and control points.",
+      text: "We show how an agent fits into your work: access rights, data, scenarios, and control points. A prototype checks the chosen path on prepared examples; it does not replace a production integration review.",
     },
     {
-      title: "Pilot in 2–4 weeks",
-      text: "We run agents on a narrow area and measure quality, speed, and errors before scaling.",
+      title: "Pilot one process",
+      text: "We start a limited pilot after checking the data and access. We measure quality, speed, and errors, then decide whether the process is ready for production. Before it starts, we set the sample, success criteria, and actions that stay with an employee.",
     },
     {
       title: "Scaling",
-      text: "We roll out to other processes and set up monitoring and ongoing support.",
+      text: "If the pilot meets agreed checks, we plan the next process and ongoing support. The plan covers monitoring, integration owners, and how workflow rules can change after launch.",
     },
   ],
   fitItems: [
     {
       title: "Repetitive operations",
-      text: "Requests, documents, approvals, and tickets that eat hours of your team's days.",
+      text: "Requests and documents are a fit when volume is steady, rules are clear, and past examples are available. Start with one operation whose result you can compare before and after the pilot.",
       positive: true,
     },
     {
-      title: "Growth without hiring",
-      text: "Workload grows, but a new role does not pay off. An agent covers the volume without expanding the team.",
+      title: "A growing queue",
+      text: "Before a pilot, compare inquiry volume, manual handling time, and the cost of exceptions. Use these figures to choose a scenario and a success measure. If rules vary by case, first collect decisions from the process owner.",
       positive: true,
     },
     {
       title: "Processes without clear rules",
-      text: "If decisions rely on gut feeling and employee experience, there is nothing to automate yet.",
+      text: "If a decision depends on employee context and experience, first write down the rules and examples for review. Some operations may stay with a person after the pilot.",
       positive: false,
     },
     {
       title: "Fragmented systems",
-      text: "Without proper CRM or ERP records, the base has to come first – otherwise the agent gets no data.",
+      text: "If CRM or ERP records do not identify the customer, request, and status, agree on the fields and access first. Check data ownership and how missing values are fixed before connecting the agent.",
       positive: false,
     },
   ],
   precedents: [
     {
-      title: "Store support without operators",
-      text: "An AI agent handled chat and email requests, clarified details, and placed orders. Operators stayed for edge cases only. Average response time dropped, and tickets no longer needed manual work.",
-      metricValue: "−38%",
-      metricLabel: "average client response time",
+      title: "Automating routine requests for an online store",
+      text: "In an online store project, an agent handled routine chat and email requests, clarified details, and placed orders; operators took the edge cases.",
+      metricValue: "−70%",
+      metricLabel: "request handling time",
     },
   ],
   faqItems: [
     {
       question: "How long does implementation take?",
       answer:
-        "A pilot runs in 2–4 weeks on one process. After the result is confirmed, we scale to the remaining areas.",
+        "Timing depends on the number of processes and integrations, data readiness, access, and security review. The calculator gives a preliminary estimate for the selected configuration. After we review the process, we agree on separate calendar plans for the prototype, limited pilot, and production rollout. We need a process owner, test examples, and a list of systems involved to estimate the work.",
     },
     {
       question: "Which systems do you connect?",
       answer:
-        "1C, Bitrix24, amoCRM, Telegram, email, and most systems with an API. If a system has no API, we discuss integration options separately.",
+        "1C, Bitrix24, amoCRM, Telegram, email, and most systems with an API. If a system has no API, we discuss integration options separately. Before work starts, we check access limits, data formats, and how to test changes safely.",
     },
     {
       question: "What if an agent makes a mistake?",
       answer:
-        "Every action is logged, and for financial or sensitive operations we add human approval. We catch errors in the pilot, before scaling.",
+        "Agent actions are recorded in an activity log. We add human approval for financial or sensitive operations. During the pilot, we check error scenarios and agree on how to respond before scaling. Disputed requests and integration failures should go to an employee queue with their context attached.",
     },
     {
       question: "Do we need to change processes for AI?",
       answer:
-        "No. The agent fits into your current processes and systems. Only the manual work your team no longer does changes.",
+        "An agent usually connects to an existing process. Before the pilot, we check access and agree which actions it can take on its own.",
     },
   ],
-  sections: [
+  deliverables: [
     {
-      title: "Measure agent rollout economics with real numbers",
-      items: [
-        "Count the cost of one operation before you start: the operator's salary, the time spent on each claim and the price of a mistake. For claim processing the figure usually lands between 120 and 450 rubles per unit depending on the industry. An agent cuts it three times over, while AI costs rarely exceed thirty rubles per operation.",
-        "Measure payback in time, not in the number of automated tasks. A pilot on a process with two hundred claims a day pays for itself within a month of work; every operation handed to the agent after that adds savings with almost no extra spend. Fix the break-even date in advance and do not move it without a reason.",
-        "Start with a process that has a steady volume and written rules: incoming claims, standard certificates and approvals. On such an area an agent reaches the quality of an experienced employee in two to three weeks of fine-tuning on your data. That is the shortest route to a first result and to the budget for the next areas.",
-        "Do not chase full automation: leave eighty percent of typical cases to the agent and pass the complicated ones to people. That way you keep quality at the edges and do not burn three quarters of the budget on rare cases. Half the success is an honest dividing line between automation and people, proven on pilot data.",
-        "Track the savings in numbers before and after: processing time, rework count, and the share of overdue approvals. Without measurements the effect feels like a gut feeling, while the owner decides on facts. Collect baseline metrics before the agent goes live, so you have something to compare and show later.",
-        "Budget for support from the start: models need retraining, processes change, integrations need fixes. Fifteen percent of the implementation cost per year keeps the agent working reliably. Skipping support leads to a quiet drop in quality that you notice late, only when work starts failing.",
-      ],
-    },
-    {
-      title: "Integration, data quality and access rights",
-      items: [
-        "An agent needs access to your systems through APIs: read 1C, write to amoCRM, pull attachments from email. Setup takes days, not months, when vendors keep their interfaces open. Without obvious gaps in the data the agent never works properly, no matter how good the model is.",
-        "Check that CRM records follow the rules: duplicate cards, empty fields, and free-form comments break an agent worse than no system at all. One week of cleaning directories and statuses saves months of future support, so start with order in the data instead of buying a new CRM.",
-        "Start with one accounting system, not the whole data bus: the claim agent takes a card from CRM and a status from ERP. Syncing two systems delivers eighty percent of the effect without complex architecture and extra vendor negotiations. That is enough for claims and documents.",
-        "Plan how the agent behaves when a system fails: timeout, retry, escalation to an operator. The queue must not hang unanswered, so failure scenarios matter more than speed on a normal day. Write them down before launch, not at the moment of the first error in production, when you have seconds to respond.",
-        "Assign roles and rights before the agent goes live: it must not see personal data unrelated to the task. Role-based access and an operation log answer most security questions already at the pilot stage. The lawyer signs off on the policy once, not after every failure.",
-        "Ask the vendor for an integration map and a data schema: who writes where, which fields are required, what happens on failure. With such a schema a two-week pilot becomes manageable instead of chaotic. Without it you collect the truth from logs, chats and calls, and that gets expensive.",
-      ],
-    },
-    {
-      title: "Control, logs and new roles for the team",
-      items: [
-        "Every agent action is logged, but logs on their own are useless: build a one-screen summary with the number of operations, errors and escalations. An operator reads such a report in five minutes a day. Show trends and deviations instead of raw records, and team meetings get shorter.",
-        "For money operations keep human approval: the agent prepares the decision, an employee checks and clicks approve. Claims get a third faster while the risk of an unauthorized payment stays near zero. The control point takes an employee a minute, and the decision clears by the evening.",
-        "An honest limit: an agent will not replace an expert in contentious cases where the decision depends on experience and context. The boundary between automatic and manual work is shown by accuracy numbers on your data, not by promises on a slide deck. You will see that boundary within a month on the pilot, and such a check does not cost much.",
-        "Give your team a new role: handle the cases the agent passes over, retrain it on results and edit the scenarios. People manage quality instead of doing the routine over again. The team grows stronger instead of smaller, and hiring for repetitive tasks is no longer needed. Write the responsibilities down so disputes do not eat the project.",
-        "Track the agent with standing metrics: the share of tasks solved without a person, the time from submission to closure, and the error share. The numbers from the first thirty days become the basis for the scaling decision. One leading indicator beats three in a report, and the team reviews it weekly.",
-        "Do not switch off control after launch: models drift, directories go stale, new cases do not look like old ones. A review every month and retraining every quarter keep quality at the pilot level. A missed quarter rolls you six months back, and getting the level back is harder than keeping it.",
-      ],
+      title: "Agent specification and integration map",
+      text: "Pilot scope, agent scenarios, access rights, data sources, approval points, and required system connections. It also names system owners, test examples, exceptions, and the measures the team will review.",
     },
   ],
 };

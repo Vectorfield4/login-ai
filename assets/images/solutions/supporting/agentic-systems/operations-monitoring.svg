@@ -1,0 +1,37 @@
+<!-- Operations monitoring and escalation scene; Login AI red and slate palette; no text by design (i18n). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" aria-hidden="true">
+  <rect width="800" height="500" rx="28" fill="#F5F7F9"/>
+  <rect x="28" y="28" width="744" height="444" rx="22" fill="#FFFFFF" stroke="#D9E0E5"/>
+  <rect x="56" y="58" width="688" height="66" rx="15" fill="#F1F4F6"/>
+  <rect x="82" y="82" width="112" height="9" rx="4.5" fill="#455A64" opacity=".8"/>
+  <rect x="266" y="76" width="96" height="28" rx="10" fill="#FFFFFF" stroke="#D9E0E5"/>
+  <circle cx="285" cy="90" r="6" fill="#2E7D32"/>
+  <rect x="300" y="86" width="46" height="7" rx="3.5" fill="#AAB5BC"/>
+  <rect x="380" y="76" width="96" height="28" rx="10" fill="#FFFFFF" stroke="#D9E0E5"/>
+  <circle cx="399" cy="90" r="6" fill="#D32F2F"/>
+  <rect x="414" y="86" width="46" height="7" rx="3.5" fill="#AAB5BC"/>
+  <rect x="494" y="76" width="96" height="28" rx="10" fill="#FFFFFF" stroke="#D9E0E5"/>
+  <circle cx="513" cy="90" r="6" fill="#8FA1AB"/>
+  <rect x="528" y="86" width="46" height="7" rx="3.5" fill="#AAB5BC"/>
+  <rect x="56" y="148" width="420" height="284" rx="17" fill="#FFFFFF" stroke="#D9E0E5"/>
+  <rect x="82" y="173" width="172" height="9" rx="4.5" fill="#455A64" opacity=".8"/>
+  <path d="M91 354 151 327 210 337 268 279 325 297 383 225 443 246" fill="none" stroke="#455A64" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M91 354 151 327 210 337 268 279 325 297 383 225 443 246V386H91Z" fill="#455A64" opacity=".07"/>
+  <path d="M91 381H443M91 347H443M91 313H443M91 279H443" stroke="#E2E7EA" stroke-width="1"/>
+  <circle cx="268" cy="279" r="8" fill="#D32F2F" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="498" y="148" width="246" height="284" rx="17" fill="#F1F4F6" stroke="#D9E0E5"/>
+  <rect x="524" y="173" width="142" height="9" rx="4.5" fill="#455A64" opacity=".8"/>
+  <rect x="524" y="203" width="194" height="54" rx="11" fill="#FFFFFF" stroke="#D9E0E5"/>
+  <circle cx="548" cy="230" r="8" fill="#D32F2F"/>
+  <rect x="568" y="222" width="124" height="7" rx="3.5" fill="#455A64" opacity=".65"/>
+  <rect x="568" y="235" width="94" height="6" rx="3" fill="#AAB5BC"/>
+  <rect x="524" y="270" width="194" height="54" rx="11" fill="#FFFFFF" stroke="#D9E0E5"/>
+  <circle cx="548" cy="297" r="8" fill="#8FA1AB"/>
+  <rect x="568" y="289" width="112" height="7" rx="3.5" fill="#455A64" opacity=".65"/>
+  <rect x="568" y="302" width="84" height="6" rx="3" fill="#AAB5BC"/>
+  <rect x="524" y="339" width="194" height="65" rx="12" fill="#FFFFFF" stroke="#D9E0E5"/>
+  <circle cx="552" cy="370" r="14" fill="#D32F2F" opacity=".12"/>
+  <path d="M552 363v9m0 5v.5" stroke="#D32F2F" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="578" y="359" width="112" height="7" rx="3.5" fill="#455A64" opacity=".75"/>
+  <rect x="578" y="374" width="88" height="6" rx="3" fill="#AAB5BC"/>
+</svg>

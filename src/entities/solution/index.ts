@@ -5,9 +5,11 @@ export { getSolutionBySlug, getSolutions } from "./model/getters";
 export type {
   BusinessCategory,
   Solution,
+  SolutionCycleStep,
   SolutionFeature,
   SolutionSection,
   SolutionTag,
+  SolutionTimelineStage,
   Technology,
 } from "./model/solutions";
 export { SolutionCard } from "./ui/organisms/SolutionCard";

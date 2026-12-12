@@ -93,6 +93,7 @@ const calculator: CalculatorSpec = {
 
 export const agenticSystems: Solution = {
   slug: "agentic-systems",
+  relatedArticles: ["ai-agents-support-autonomy", "conversational-bi-architecture"],
   navTitle: "solutions.agentic-systems.navTitle",
   title: "solutions.agentic-systems.title",
   tagline: "solutions.agentic-systems.tagline",
@@ -115,18 +116,92 @@ export const agenticSystems: Solution = {
     {
       title: "solutions.agentic-systems.features.0.title",
       text: "solutions.agentic-systems.features.0.text",
+      bullets: [
+        "solutions.agentic-systems.features.0.bullets.0",
+        "solutions.agentic-systems.features.0.bullets.1",
+        "solutions.agentic-systems.features.0.bullets.2",
+      ],
     },
     {
       title: "solutions.agentic-systems.features.1.title",
       text: "solutions.agentic-systems.features.1.text",
+      bullets: [
+        "solutions.agentic-systems.features.1.bullets.0",
+        "solutions.agentic-systems.features.1.bullets.1",
+        "solutions.agentic-systems.features.1.bullets.2",
+      ],
     },
     {
       title: "solutions.agentic-systems.features.2.title",
       text: "solutions.agentic-systems.features.2.text",
+      bullets: [
+        "solutions.agentic-systems.features.2.bullets.0",
+        "solutions.agentic-systems.features.2.bullets.1",
+        "solutions.agentic-systems.features.2.bullets.2",
+      ],
+    },
+  ],
+  cycleSteps: [
+    {
+      title: "solutions.agentic-systems.cycle.steps.0.title",
+      text: "solutions.agentic-systems.cycle.steps.0.text",
     },
     {
-      title: "solutions.agentic-systems.features.3.title",
-      text: "solutions.agentic-systems.features.3.text",
+      title: "solutions.agentic-systems.cycle.steps.1.title",
+      text: "solutions.agentic-systems.cycle.steps.1.text",
+    },
+    {
+      title: "solutions.agentic-systems.cycle.steps.2.title",
+      text: "solutions.agentic-systems.cycle.steps.2.text",
+    },
+    {
+      title: "solutions.agentic-systems.cycle.steps.3.title",
+      text: "solutions.agentic-systems.cycle.steps.3.text",
+    },
+    {
+      title: "solutions.agentic-systems.cycle.steps.4.title",
+      text: "solutions.agentic-systems.cycle.steps.4.text",
+    },
+  ],
+  timelineStages: [
+    {
+      title: "solutions.agentic-systems.timeline.prototype.title",
+      duration: "solutions.agentic-systems.timeline.prototype.duration",
+      scope: "solutions.agentic-systems.timeline.prototype.scope",
+      limit: "solutions.agentic-systems.timeline.prototype.limit",
+      start: "solutions.agentic-systems.timeline.prototype.start",
+    },
+    {
+      title: "solutions.agentic-systems.timeline.pilotSimple.title",
+      duration: "solutions.agentic-systems.timeline.pilotSimple.duration",
+      scope: "solutions.agentic-systems.timeline.pilotSimple.scope",
+      limit: "solutions.agentic-systems.timeline.pilotSimple.limit",
+      start: "solutions.agentic-systems.timeline.pilotSimple.start",
+      packageLabel: "pricing.packages.pilot",
+    },
+    {
+      title: "solutions.agentic-systems.timeline.pilotIntegrated.title",
+      duration: "solutions.agentic-systems.timeline.pilotIntegrated.duration",
+      scope: "solutions.agentic-systems.timeline.pilotIntegrated.scope",
+      limit: "solutions.agentic-systems.timeline.pilotIntegrated.limit",
+      start: "solutions.agentic-systems.timeline.pilotIntegrated.start",
+      packageLabel: "pricing.packages.pilot",
+    },
+    {
+      title: "solutions.agentic-systems.timeline.implementation.title",
+      duration: "solutions.agentic-systems.timeline.implementation.duration",
+      scope: "solutions.agentic-systems.timeline.implementation.scope",
+      limit: "solutions.agentic-systems.timeline.implementation.limit",
+      start: "solutions.agentic-systems.timeline.implementation.start",
+      packageLabel: "pricing.packages.implementation",
+    },
+    {
+      title: "solutions.agentic-systems.timeline.platform.title",
+      duration: "solutions.agentic-systems.timeline.platform.duration",
+      scope: "solutions.agentic-systems.timeline.platform.scope",
+      limit: "solutions.agentic-systems.timeline.platform.limit",
+      start: "solutions.agentic-systems.timeline.platform.start",
+      packageLabel: "pricing.packages.platform",
     },
   ],
   processSteps: [
@@ -199,39 +274,10 @@ export const agenticSystems: Solution = {
       answer: "solutions.agentic-systems.faqItems.3.answer",
     },
   ],
-  sections: [
+  deliverables: [
     {
-      title: "solutions.agentic-systems.sections.0.title",
-      items: [
-        "solutions.agentic-systems.sections.0.items.0",
-        "solutions.agentic-systems.sections.0.items.1",
-        "solutions.agentic-systems.sections.0.items.2",
-        "solutions.agentic-systems.sections.0.items.3",
-        "solutions.agentic-systems.sections.0.items.4",
-        "solutions.agentic-systems.sections.0.items.5",
-      ],
-    },
-    {
-      title: "solutions.agentic-systems.sections.1.title",
-      items: [
-        "solutions.agentic-systems.sections.1.items.0",
-        "solutions.agentic-systems.sections.1.items.1",
-        "solutions.agentic-systems.sections.1.items.2",
-        "solutions.agentic-systems.sections.1.items.3",
-        "solutions.agentic-systems.sections.1.items.4",
-        "solutions.agentic-systems.sections.1.items.5",
-      ],
-    },
-    {
-      title: "solutions.agentic-systems.sections.2.title",
-      items: [
-        "solutions.agentic-systems.sections.2.items.0",
-        "solutions.agentic-systems.sections.2.items.1",
-        "solutions.agentic-systems.sections.2.items.2",
-        "solutions.agentic-systems.sections.2.items.3",
-        "solutions.agentic-systems.sections.2.items.4",
-        "solutions.agentic-systems.sections.2.items.5",
-      ],
+      title: "solutions.agentic-systems.deliverables.0.title",
+      text: "solutions.agentic-systems.deliverables.0.text",
     },
   ],
   relevants: [

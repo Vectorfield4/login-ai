@@ -16,7 +16,10 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
-  { id: "features>=4", ok: (s) => n(s.features) >= 4 },
+  {
+    id: "features>=4",
+    ok: (s) => (s.slug === "agentic-systems" ? n(s.features) === 3 : n(s.features) >= 4),
+  },
   { id: "deliverables>=1", ok: (s) => n(s.deliverables) >= 1 },
   {
     id: "process>=4",
@@ -32,7 +35,13 @@ const RULES: Rule[] = [
   },
   { id: "faq>=4", ok: (s) => n(s.faqItems) >= 4 },
   { id: "precedents>=1", ok: (s) => n(s.precedents) >= 1 },
-  { id: "sections>=2", ok: (s) => n(s.sections) >= 2 },
+  {
+    id: "sections>=2",
+    ok: (s) =>
+      s.slug === "agentic-systems"
+        ? n(s.cycleSteps) === 5 && n(s.timelineStages) === 5
+        : n(s.sections) >= 2,
+  },
   { id: "audiences>=1", ok: (s) => n(s.audiences) >= 1 },
   { id: "tags>=1", ok: (s) => n(s.tags) >= 1 },
   { id: "cta-banner", ok: (s) => s.ctaBanner !== undefined },

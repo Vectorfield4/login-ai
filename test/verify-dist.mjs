@@ -122,6 +122,57 @@ for (const loc of locs) {
   const page = loc.replace(url.origin, "");
   const isSolutionPage = /^\/(ru|en)\/solutions\/[^/]+\/$/.test(url.pathname);
   const isServicePage = /^\/(ru|en)\/services\/[^/]+\/$/.test(url.pathname);
+  const isAgenticSystemsPage = /^\/(ru|en)\/solutions\/agentic-systems\/$/.test(url.pathname);
+
+  if (isAgenticSystemsPage) {
+    const lang = url.pathname.startsWith("/en/") ? "en" : "ru";
+    for (const id of [
+      "agentic-cycle",
+      "agentic-scenarios",
+      "agentic-control",
+      "fit",
+      "precedents",
+      "agentic-timeline",
+      "deliverables",
+      "related-articles",
+    ]) {
+      check(html.includes(`id="${id}"`), `${page}: нет статической секции #${id}`);
+    }
+    for (const slug of ["ai-agents-support-autonomy", "conversational-bi-architecture"]) {
+      check(
+        html.includes(`href="/${lang}/news/${slug}/"`),
+        `${page}: нет статьи ${slug} на ${lang}`,
+      );
+    }
+    for (const scene of ["incoming-requests", "documents-approval", "operations-monitoring"]) {
+      check(html.includes(`${scene}.`) && html.includes(".svg"), `${page}: нет SVG-сцены ${scene}`);
+    }
+    const requiredCopy =
+      lang === "ru"
+        ? [
+            "Как работает агентная система",
+            "Обработка входящих обращений",
+            "Документы и согласования",
+            "Мониторинг операций",
+            "Можно оценить пилот",
+            "Сначала подготовить процесс",
+            "Данные и названия в макете демонстрационные",
+            "6–10 недель",
+          ]
+        : [
+            "How an agentic system works",
+            "Incoming requests",
+            "Documents and approvals",
+            "Operations monitoring",
+            "Ready to assess a pilot",
+            "Prepare the process first",
+            "All data and labels in this mockup are illustrative",
+            "6–10 weeks",
+          ];
+    for (const text of requiredCopy) {
+      check(html.includes(text), `${page}: нет статического текста «${text}»`);
+    }
+  }
 
   check(!html.includes("[object Object]"), `${page}: в разметке [object Object]`);
 

@@ -1,4 +1,5 @@
 ---
+import { agenticSystemsScenes } from "../../../app/data/agenticSystemsScenes";
 import { getNewsReferencing } from "../../../app/data/newsCollection";
 import { getSolutionImage } from "../../../app/data/solutionImages";
 import BaseLayout from "../../../app/layouts/BaseLayout.astro";
@@ -9,6 +10,7 @@ import {
   SolutionContentsIndex,
   SolutionOfferSection,
 } from "../../../entities/solution";
+import { SolutionNews } from "../../../features/relevant-items";
 import { resolveBreadcrumbs } from "../../../shared/data/breadcrumbs";
 import { routeUrl } from "../../../shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "../../../shared/data/schema";
@@ -25,6 +27,11 @@ import {
   Typography,
 } from "../../../shared/ui/atoms";
 import { SectionHeader } from "../../../shared/ui/molecules";
+import { AgenticControlSection } from "../../../shared/ui/organisms/AgenticControlSection";
+import { AgenticCycleSection } from "../../../shared/ui/organisms/AgenticCycleSection";
+import { AgenticFitSection } from "../../../shared/ui/organisms/AgenticFitSection";
+import { AgenticScenariosSection } from "../../../shared/ui/organisms/AgenticScenariosSection";
+import { AgenticTimelineSection } from "../../../shared/ui/organisms/AgenticTimelineSection";
 import { BlockSection } from "../../../shared/ui/organisms/BlockSection";
 import { Breadcrumbs } from "../../../shared/ui/organisms/Breadcrumbs";
 import { CtaBlock } from "../../../shared/ui/organisms/CtaBlock";
@@ -64,9 +71,33 @@ const t = createT(currentLang, astroDicts);
 const heroImage = getSolutionImage(solution.slug);
 const breadcrumbs = resolveBreadcrumbs(`/solutions/${slug}`, currentLang);
 const contentsGroups = getSolutionContents(solution);
-// Обратная связь: статьи, ссылающиеся на это решение в frontmatter.
-const relatedNews = await getNewsReferencing("solution", slug, currentLang);
+const isAgenticSystems = solution.slug === "agentic-systems";
+const curatedArticleSlugs = new Set(solution.relatedArticles ?? []);
+const relatedNews = isAgenticSystems
+  ? (await getNewsReferencing("solution", solution.slug, currentLang)).filter((item) =>
+      curatedArticleSlugs.has(item.slug),
+    )
+  : [];
+const agenticSceneSources = agenticSystemsScenes.map((scene) => scene.src);
 ---
+
+<style>
+  .solution-dossier [data-agentic-anchor] {
+    scroll-margin-top: 17rem;
+  }
+
+  @media (min-width: 641px) and (max-width: 1023px) {
+    .solution-dossier [data-agentic-anchor] {
+      scroll-margin-top: 24rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .solution-dossier [data-agentic-anchor] {
+      scroll-margin-top: 9.5rem;
+    }
+  }
+</style>
 
 <BaseLayout
   lang={currentLang}
@@ -76,11 +107,15 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
   image={heroImage}
   schemaOptions={{
     faqItems: solution.faqItems,
-    processSteps: solution.processSteps,
+    processSteps: isAgenticSystems ? undefined : solution.processSteps,
     videos: solution.showcase?.items,
   }}
 >
-  <div class="page solution-dossier" id="solution-dossier">
+  <div
+    class="page solution-dossier"
+    id="solution-dossier"
+    data-agentic-page={isAgenticSystems ? "" : undefined}
+  >
     <AppBar lang={currentLang} client:visible />
     <main
       class="page-main"
@@ -108,6 +143,79 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
         groups={contentsGroups}
       />
 
+      {isAgenticSystems ? (
+        <>
+          {solution.cycleSteps?.length ? (
+            <div id="agentic-cycle" data-folio-section data-agentic-anchor>
+              <AgenticCycleSection
+                client:visible
+                lang={currentLang}
+                alt
+                title="solutions.agentic-systems.cycle.title"
+                subtitle="solutions.agentic-systems.cycle.subtitle"
+                steps={solution.cycleSteps}
+              />
+            </div>
+          ) : null}
+
+          {solution.features?.length ? (
+            <div id="agentic-scenarios" data-folio-section data-agentic-anchor>
+              <AgenticScenariosSection
+                client:visible
+                lang={currentLang}
+                title="solutions.agentic-systems.scenarios.title"
+                subtitle="solutions.agentic-systems.scenarios.subtitle"
+                items={solution.features}
+                imageSources={agenticSceneSources}
+              />
+            </div>
+          ) : null}
+
+          <div id="agentic-control" data-folio-section data-agentic-anchor>
+            <AgenticControlSection lang={currentLang} alt />
+          </div>
+
+          {solution.fitItems?.length ? (
+            <div id="fit" data-folio-section data-agentic-anchor>
+              <AgenticFitSection
+                lang={currentLang}
+                items={solution.fitItems}
+                contactHref={routeUrl("/contacts", currentLang)}
+              />
+            </div>
+          ) : null}
+
+          {solution.precedents?.length ? (
+            <div id="precedents" data-folio-section>
+              <PrecedentsSection
+                lang={currentLang}
+                title="solutionPage.precedentsTitle"
+                items={solution.precedents}
+              />
+            </div>
+          ) : null}
+
+          {solution.timelineStages?.length ? (
+            <div id="agentic-timeline" data-folio-section data-agentic-anchor>
+              <AgenticTimelineSection lang={currentLang} alt stages={solution.timelineStages} />
+            </div>
+          ) : null}
+
+          {solution.deliverables?.length ? (
+            <div id="deliverables" data-folio-section>
+              <DeliverablesSection
+                lang={currentLang}
+                items={solution.deliverables}
+                title="solutionPage.deliverablesTitle"
+                presentation="dossier"
+              />
+            </div>
+          ) : null}
+        </>
+      ) : null}
+
+      {!isAgenticSystems ? (
+        <>
       {solution.deliverables?.length ? (
         <div id="deliverables" data-folio-section>
           <DeliverablesSection lang={currentLang} items={solution.deliverables} title="solutionPage.deliverablesTitle" presentation="dossier" />
@@ -216,6 +324,14 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
           </Container>
         </Section>
       ) : null}
+        </>
+      ) : null}
+
+      {relatedNews.length ? (
+        <div id="related-articles" data-folio-section>
+          <SolutionNews lang={currentLang} items={relatedNews} />
+        </div>
+      ) : null}
 
       <div id="related" data-folio-section><SolutionEcosystemSection relevants={solution.relevants} lang={currentLang} /></div>
 
@@ -245,6 +361,13 @@ const relatedNews = await getNewsReferencing("solution", slug, currentLang);
   const mobileIndex = window.matchMedia("(max-width: 640px)");
   const syncIndex = () => dossierIndex?.toggleAttribute("open", !mobileIndex.matches);
   syncIndex();
+  if (document.querySelector("[data-agentic-page]")) {
+    folioLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        if (mobileIndex.matches) dossierIndex?.removeAttribute("open");
+      });
+    });
+  }
   mobileIndex.addEventListener("change", syncIndex);
   const folioTargets = folioLinks
     .map((link) => document.querySelector<HTMLElement>(link.hash))
