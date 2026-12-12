@@ -1,7 +1,6 @@
 # RFC: calculator add-ons
 
-Status: accepted — add-on coefficients, the Included block and the Add-ons UI are
-implemented. Coefficient sign-off is the only question left.
+Status: accepted — add-on coefficients, the Included block and the Add-ons UI are implemented. Add-on amounts remain provisional; add-ons do not change delivery weeks unless Product approves a future contract change.
 Related: `docs/plans/technology-software-type-enabler.md`
 
 ## Context
@@ -62,7 +61,6 @@ capabilities. Add-ons are **coefficients of that base**, not full service prices
 base = spec setup + perUnit/perOption/perSelection terms
 addon delta = base setup × setupFactor
             + base recurring × recurringFactor
-            + base timeline × weeksFactor
 ```
 
 - Coefficients live in `technology.pricing`, `capability.pricing` and
@@ -176,8 +174,9 @@ The coverage test fails when an `addon` ref has no catalog pricing or an
 
 1. **Coefficient tuning.** The starting factors live in the catalog fixtures and
    are a shape, not a price decision. Product must confirm them before the
-   numbers are treated as final. `weeksFactor` is defined in the contract but no
-   catalog entry uses it yet; decide whether timeline should scale with add-ons.
+   numbers are treated as final. LA-8 decision (2026-12-08): factors remain
+   provisional; add-ons change price only and never add delivery weeks. The
+   `weeksFactor` contract field and UI support have been removed.
 
 ## Collected while building the enabler
 

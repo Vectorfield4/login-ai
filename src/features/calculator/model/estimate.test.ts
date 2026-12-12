@@ -160,6 +160,7 @@ describe("estimate", () => {
     expect(off.addons[0]?.setup).toEqual({ low: 200, high: 200 });
 
     expect(on.setup).toEqual({ low: 1200, high: 1200 });
+    expect(on.timelineWeeks).toEqual(off.timelineWeeks);
     expect(on.addons[0]).toMatchObject({ ref: "text-to-video", active: true });
     expect(on.addons[0]?.setup).toEqual({ low: 200, high: 200 });
   });

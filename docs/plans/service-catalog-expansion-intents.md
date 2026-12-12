@@ -1,6 +1,6 @@
 # Service catalog expansion: intent map
 
-Status: draft, qualitative. No keyword or analytics tools are available.
+Status: approved qualitative planning backlog (LA-9, 2026-12-08). No keyword or analytics evidence is claimed; validate intent before each page is published.
 Priorities come from competitor coverage and our readiness. Companion to
 `docs/plans/service-catalog-expansion.md`. Started 2026-10-18.
 

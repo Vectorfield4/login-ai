@@ -1,30 +1,32 @@
 # Yandex Metrika contact goals
 
 The site uses counter `109615934`. Contact-oriented links carry a
-`data-ym-goal` identifier. The shared click handler calls `reachGoal` and waits
-for the counter callback before navigating to contacts, with a one-second
-fallback when the counter is unavailable. Goal parameters contain only the
-current pathname and document language. Calculator configuration is kept in
-the contacts URL but is never sent to Metrika.
+`data-ym-goal` event identifier. The shared click handler maps that identifier
+to one of eight grouped CTA targets, then calls `reachGoal` with the source
+event as `placement`, the current pathname as `page`, and the document language
+as `lang`. It waits for the counter callback before navigating to contacts,
+with a one-second fallback when the counter is unavailable. Calculator
+configuration is kept in the contacts URL but is never sent to Metrika.
 
-Create a JavaScript-event goal for each identifier below in the Metrika
-counter. Goal identifiers are intentionally distinct by CTA placement so the
-reports show which contact entry point was used. Locale is available in the
-event parameter; RU and EN do not need duplicate goals.
+The Metrika counter has eight grouped CTA goals, one email auto-goal, and one
+separate CTF completion goal. The source identifiers below remain distinct for
+placement-level reporting; RU and EN share a goal and are distinguished by the
+`lang` event parameter.
 
-The repository keeps these identifiers in `src/shared/data/ymGoals.ts` and
-checks that they are unique and documented. To inspect the API payloads without
-writing to the counter, run `npm run metrika:goals`. To create only missing
-goals, set `YANDEX_METRIKA_OAUTH_TOKEN` in the local environment and run
-`npm run metrika:goals -- --apply`. The script skips existing exact JavaScript
-event goals and stops on name or condition conflicts; it never deletes goals.
-The counter ID defaults to `109615934` and can be overridden with
+The repository keeps the event-to-goal mapping and grouped definitions in
+`src/shared/data/ymGoals.ts`. Run `npm run metrika:goals` to inspect the nine
+user-created action-goal definitions. To create only missing definitions, set
+`YANDEX_METRIKA_OAUTH_TOKEN` for the local process and run
+`npm run metrika:goals -- --apply`. The script skips matching existing action
+conditions and stops on name or condition conflicts; it never deletes goals.
+This local token is not required for MCP reads or goal listing. The counter ID
+defaults to `109615934` and can be overridden with
 `YANDEX_METRIKA_COUNTER_ID`. Never commit OAuth credentials.
 
 The script uses Yandex's [Management API goal creation method](https://yandex.com/dev/metrika/en/management/openapi/goal/addGoal)
 and [goal list method](https://yandex.com/dev/metrika/en/management/openapi/goal/goals).
 
-| Identifier | Placement |
+| Event identifier | Placement |
 | --- | --- |
 | `home_footer_cta` | Home page closing CTA |
 | `cases_hub_cta` | Cases index closing CTA |
@@ -44,12 +46,12 @@ and [goal list method](https://yandex.com/dev/metrika/en/management/openapi/goal
 | `news_empty_state` | Empty news state CTA |
 | `news_detail_cta` | News detail closing CTA |
 | `calculator_primary` | Calculator primary action |
-| `calculator_secondary` | Calculator secondary action |
 | `showcase_demo` | Showcase demo CTA |
 | `showcase_banner` | Showcase banner CTA |
 | `service_home_order` | Home service spotlight order CTA |
 | `ctf_game_completed` | CTF kids game completion (existing event) |
 
 The CTF goal is an existing non-contact conversion and stays separate from the
-contact goals. Navigation links, direct email links, and other non-contact
-actions are not tracked as contact conversions.
+eight grouped CTA goals. Its completion event is emitted by the game in
+`public/games/ctf-kids/index.html`. Navigation links, direct email links, and
+other non-contact actions are not tracked as CTA conversions.

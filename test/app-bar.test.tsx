@@ -59,6 +59,35 @@ afterEach(() => {
 });
 
 describe("AppBar", () => {
+  it("hides on downward scroll, returns on upward scroll, and stays visible while focused", () => {
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+    const { container } = renderAppBar("/ru/cases/");
+    const header = container.querySelector("header");
+    expect(header).not.toBeNull();
+    const visibleClassName = header?.className;
+
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 120 });
+    fireEvent.scroll(window);
+    expect(header?.className).not.toBe(visibleClassName);
+    const hiddenClassName = header?.className;
+
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 90 });
+    fireEvent.scroll(window);
+    expect(header?.className).toBe(visibleClassName);
+
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 130 });
+    fireEvent.scroll(window);
+    expect(header?.className).not.toBe(visibleClassName);
+    fireEvent.focus(screen.getByRole("link", { name: /loginai/i }));
+    expect(header?.className).toBe(visibleClassName);
+
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 180 });
+    fireEvent.scroll(window);
+    expect(header?.className).toBe(visibleClassName);
+    expect(hiddenClassName).not.toBe(visibleClassName);
+    Reflect.deleteProperty(window, "scrollY");
+  });
+
   it("логотип отдаётся строкой-путем, а не объектом ассета", () => {
     const { container } = renderAppBar("/ru/cases/");
 

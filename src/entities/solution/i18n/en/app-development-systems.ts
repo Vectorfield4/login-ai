@@ -98,6 +98,12 @@ export const app_development_systemsEn = {
         "Code passes automated checks, tests, and developer review. Every change is recorded and can be rolled back.",
     },
   ],
+  deliverables: [
+    {
+      title: "Release and integration plan",
+      text: "A component and interface map, data flows, target environments, and the sequence for validation and release.",
+    },
+  ],
   sections: [
     {
       title: "How the app factory works from the inside",

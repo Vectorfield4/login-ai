@@ -1,4 +1,4 @@
-import type { Solution } from "./solutions";
+import type { Solution, SolutionSectionType } from "./solutions";
 
 export type SolutionContentsLabel =
   | "solutionPage.contentsOffer"
@@ -44,6 +44,15 @@ export interface SolutionContentsGroup {
   label: SolutionContentsGroupLabel;
   entries: SolutionContentsEntry[];
 }
+
+const SECTION_GROUP: Record<SolutionSectionType, "solution" | "delivery"> = {
+  impact: "solution",
+  workflow: "delivery",
+  readiness: "delivery",
+  controls: "delivery",
+  scope: "solution",
+  capability: "solution",
+};
 
 /** Build visible wayfinding from the same typed fields that compose the page. */
 export function getSolutionContents(solution: Solution): SolutionContentsGroup[] {
@@ -144,7 +153,8 @@ export function getSolutionContents(solution: Solution): SolutionContentsGroup[]
     });
   }
   solution.sections?.forEach((section, index) => {
-    deliveryGroup.entries.push({
+    const group = SECTION_GROUP[section.type] === "solution" ? solutionGroup : deliveryGroup;
+    group.entries.push({
       type: "detail",
       href: `#solution-detail-${index}`,
       label: section.title,
@@ -184,6 +194,13 @@ export function getSolutionContents(solution: Solution): SolutionContentsGroup[]
       type: "fixed",
       href: "#related",
       label: "solutionPage.contentsRelated",
+    });
+  }
+  if (solution.relatedArticles?.length) {
+    nextGroup.entries.push({
+      type: "fixed",
+      href: "#related-articles",
+      label: "solutionPage.contentsArticles",
     });
   }
   if (solution.calculator) {

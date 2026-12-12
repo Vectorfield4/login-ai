@@ -160,9 +160,16 @@ export const computerVision: Solution = {
       answer: "solutions.computer-vision.faqItems.3.answer",
     },
   ],
+  deliverables: [
+    {
+      title: "solutions.computer-vision.deliverables.0.title",
+      text: "solutions.computer-vision.deliverables.0.text",
+    },
+  ],
   sections: [
     {
       title: "solutions.computer-vision.sections.0.title",
+      type: "controls",
       items: [
         "solutions.computer-vision.sections.0.items.0",
         "solutions.computer-vision.sections.0.items.1",
@@ -174,6 +181,7 @@ export const computerVision: Solution = {
     },
     {
       title: "solutions.computer-vision.sections.1.title",
+      type: "impact",
       items: [
         "solutions.computer-vision.sections.1.items.0",
         "solutions.computer-vision.sections.1.items.1",
@@ -185,6 +193,7 @@ export const computerVision: Solution = {
     },
     {
       title: "solutions.computer-vision.sections.2.title",
+      type: "readiness",
       items: [
         "solutions.computer-vision.sections.2.items.0",
         "solutions.computer-vision.sections.2.items.1",

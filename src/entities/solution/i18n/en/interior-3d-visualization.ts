@@ -95,6 +95,17 @@ export const interior_3d_visualizationEn = {
   ],
   sections: [
     {
+      title: "Review the model before publication",
+      items: [
+        "Before release, you compare the 3D scene with the floor plan and finish schedule. We record dimensions, assumptions, and mismatches in a separate list. If the source plan lacks a measurement, the visualisation does not replace a site survey. We send the question back to the designer before approving the view.",
+        "You approve the layout and partition positions first, then materials and lighting. This order avoids rebuilding finished views after a wall changes. Each comment names the room, camera view, and file version, so the designer and sales manager discuss the same part of the model.",
+        "During review, you check more than wall colour. Passages, doors, and furniture must remain clear from the chosen camera height. If a view hides a narrow spot, we move the camera or add another angle. The scene is judged by the buyer task, not by decoration.",
+        "After approval, we prepare images for the property card and check them on the page. On a phone, a buyer should be able to distinguish the plan, furniture, and room boundaries without zooming. The interactive scene loads separately, with a still image kept for devices that struggle with the model.",
+        "A layout change after approval affects the model and image set. Before the final export, you confirm the source plan and finish. If the property details change later, a list of affected views helps scope a revision without rebuilding materials that the change does not touch.",
+      ],
+    },
+
+    {
       title: "What's included",
       items: [
         "2D apartment plan",

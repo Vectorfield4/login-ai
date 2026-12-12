@@ -130,7 +130,13 @@ export default function NavChildrenList({
                   style={isDropdown ? undefined : styles.nestedItem}
                   onNavigate={onNavigate}
                 >
-                  {t(entry.titleKey)}
+                  {entry.emoji ? (
+                    <>
+                      <span aria-hidden="true">{entry.emoji}</span> {t(entry.titleKey)}
+                    </>
+                  ) : (
+                    t(entry.titleKey)
+                  )}
                 </NavLink>
               );
             }
@@ -268,7 +274,13 @@ export default function NavChildrenList({
         icon={Icon ? <Icon size={16} /> : undefined}
         onNavigate={onNavigate}
       >
-        {t(child.titleKey)}
+        {child.emoji ? (
+          <>
+            <span aria-hidden="true">{child.emoji}</span> {t(child.titleKey)}
+          </>
+        ) : (
+          t(child.titleKey)
+        )}
       </NavLink>
     );
   });

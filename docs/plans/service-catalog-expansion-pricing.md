@@ -1,6 +1,6 @@
 # Service catalog expansion: pricing and calculators
 
-Status: draft. Companion to `docs/plans/service-catalog-expansion.md`.
+Status: planning backlog approved (LA-9, 2026-12-08); price amounts remain draft estimates and need separate Product sign-off before public use. Companion to `docs/plans/service-catalog-expansion.md`.
 Started 2026-10-18. Prices are drafts for page generation and need final product
 sign-off.
 

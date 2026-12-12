@@ -111,6 +111,12 @@ export const manufacturersEn = {
         "The agent fits into the current processes and systems; only the manual work of employees changes.",
     },
   ],
+  deliverables: [
+    {
+      title: "Production line inspection plan",
+      text: "Monitoring points, inspected criteria, operator review for uncertain frames, and the process for setting inspection thresholds.",
+    },
+  ],
   sections: [
     {
       title: "What we count before the start",

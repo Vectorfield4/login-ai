@@ -8,6 +8,7 @@ export type {
   SolutionCycleStep,
   SolutionFeature,
   SolutionSection,
+  SolutionSectionType,
   SolutionTag,
   SolutionTimelineStage,
   Technology,

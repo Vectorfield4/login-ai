@@ -1,4 +1,5 @@
 import { agenticSystems } from "./fixtures/agentic-systems";
+import { aiTraining } from "./fixtures/ai-training";
 import { appDevelopmentSystems } from "./fixtures/app-development-systems";
 import { computerVision } from "./fixtures/computer-vision";
 import { contentGeneration } from "./fixtures/content-generation";
@@ -7,6 +8,7 @@ import { defectDetection } from "./fixtures/defect-detection";
 import { interior3dVisualization } from "./fixtures/interior-3d-visualization";
 import { manufacturers } from "./fixtures/manufacturers";
 import { medicalClinics } from "./fixtures/medical-clinics";
+import { peopleOperations } from "./fixtures/people-operations";
 import { realEstate } from "./fixtures/real-estate";
 import { reputationManagement } from "./fixtures/reputation-management";
 import type { Solution } from "./solutions";
@@ -17,6 +19,7 @@ import type { Solution } from "./solutions";
  */
 export const solutions: Solution[] = [
   agenticSystems,
+  aiTraining,
   computerVision,
   defectDetection,
   interior3dVisualization,
@@ -27,4 +30,5 @@ export const solutions: Solution[] = [
   manufacturers,
   realEstate,
   reputationManagement,
+  peopleOperations,
 ];

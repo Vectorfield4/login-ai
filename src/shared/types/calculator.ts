@@ -130,8 +130,6 @@ export interface AddonPricing {
   setupFactor: number;
   /** Share of the base recurring period added when selected. */
   recurringFactor?: number;
-  /** Share of the base timeline added when selected. */
-  weeksFactor?: number;
 }
 
 /** A base item shown in the calculator's "Included" block; display only. */

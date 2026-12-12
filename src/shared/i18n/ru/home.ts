@@ -26,6 +26,11 @@ export const home = {
   newsTitle: "Последние новости",
   newsSubtitle: "Аналитика, кейсы и продуктовые обновления.",
   newsAll: "Все новости",
+  newsEmpty: "Пока нет опубликованных статей.",
+  newsSourceLangRu: "Статья на русском",
+  newsSourceLangEn: "Статья на английском",
+  newsRead: "Читать статью",
+  newsSnapshot: "Данные ленты могут быть устаревшими.",
   filters: {
     audienceLabel: "Для кого",
     technologyLabel: "Технология",

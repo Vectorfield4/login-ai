@@ -106,6 +106,7 @@ export const defectDetection: Solution = {
   sections: [
     {
       title: "solutions.defect-detection.sections.0.title",
+      type: "controls",
       items: [
         "solutions.defect-detection.sections.0.items.0",
         "solutions.defect-detection.sections.0.items.1",
@@ -115,6 +116,7 @@ export const defectDetection: Solution = {
     },
     {
       title: "solutions.defect-detection.sections.1.title",
+      type: "scope",
       items: [
         "solutions.defect-detection.sections.1.items.0",
         "solutions.defect-detection.sections.1.items.1",

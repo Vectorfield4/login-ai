@@ -48,6 +48,20 @@ export const relevants = {
     "retail-support-bot": "Case: AI-agent support for an online store",
     "software-development": "Development and integration of agent infrastructure",
   },
+  "ai-training": {
+    "corporate-ai-training": "Service: training employees to use AI",
+    "ai-center-of-excellence": "Developing internal AI practices and capabilities",
+    "ai-consulting": "Advice on applying AI to work scenarios",
+    "agentic-systems": "Tools and agent scenarios the team can learn to use",
+  },
+  "people-operations": {
+    "speech-analytics": "Signals from conversations for service-quality review",
+    "predictive-analytics-systems": "Analytical models for process planning",
+    "data-engineering": "Preparing and aligning data from business systems",
+    "agentic-systems": "Agent scenarios with access controls and human handoff",
+    "event-sales-analytics":
+      "Related precedent: sales conversation analysis and team scripts; this does not establish workforce monitoring or queue analytics",
+  },
   "app-development-systems": {
     "agentic-systems": "Agentic systems as an application layer on top of the agent pipeline",
     "reputation-monitoring-platform": "Case: Chasovoy platform – built in-house",

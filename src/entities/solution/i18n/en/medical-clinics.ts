@@ -104,6 +104,12 @@ export const medical_clinicsEn = {
         "We integrate with mainstream MIS via API and exchange formats. The specific system is verified during the audit.",
     },
   ],
+  deliverables: [
+    {
+      title: "Medical data handling map",
+      text: "Data sources and fields, access roles, clinician review steps, and an agreed path for handling errors.",
+    },
+  ],
   sections: [
     {
       title: "Patient flow from the call to the visit",

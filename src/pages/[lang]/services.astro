@@ -1,6 +1,8 @@
 ---
+import { getServiceCover } from "../../app/data/serviceImages";
 import BaseLayout from "../../app/layouts/BaseLayout.astro";
 import {
+  getFeaturedServices,
   getServices,
   groupServices,
   SERVICE_DIRECTION_GROUPS,
@@ -21,6 +23,7 @@ import { Breadcrumbs } from "../../shared/ui/organisms/Breadcrumbs";
 import { CtaBlock } from "../../shared/ui/organisms/CtaBlock";
 import { PageHero } from "../../shared/ui/organisms/PageHero";
 import { AppBar } from "../../widgets/app-bar";
+import { ServiceTabsSection } from "../../widgets/service-ecosystem";
 
 export function getStaticPaths() {
   return [{ params: { lang: "ru" } }, { params: { lang: "en" } }];
@@ -31,6 +34,13 @@ const currentLang = lang as "ru" | "en";
 const meta = resolvePageMeta(currentLang, "/services");
 const t = createT(currentLang, astroDicts);
 const services = getServices();
+const featuredServices = getFeaturedServices();
+const coverEntries = await Promise.all(
+  featuredServices.map(async (service) => [service.slug, await getServiceCover(service.slug)] as const),
+);
+const serviceCovers = Object.fromEntries(
+  coverEntries.flatMap(([slug, cover]) => (cover ? [[slug, cover] as const] : [])),
+);
 const servicesByGroup = new Map(
   groupServices(services).map((bucket) => [bucket.group, bucket.services]),
 );
@@ -57,6 +67,15 @@ const breadcrumbs = resolveBreadcrumbs("/services", currentLang);
         title={t("servicesPage.title")}
         subtitle={t("servicesPage.subtitle")}
         text={t("servicesPage.text")}
+      />
+
+      <ServiceTabsSection
+        services={featuredServices}
+        lang={currentLang}
+        images={serviceCovers}
+        alt
+        id="featured-services"
+        client:visible
       />
 
       {SERVICE_DIRECTION_ORDER.map((direction, index) => (

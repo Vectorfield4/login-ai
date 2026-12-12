@@ -1,13 +1,16 @@
 ---
 import { getSolutionImage } from "../../../app/data/solutionImages";
 import BaseLayout from "../../../app/layouts/BaseLayout.astro";
-import { getSolutions, SolutionsCatalog } from "../../../entities/solution";
+import { getSolutions } from "../../../entities/solution";
+import { HomeSolutions, toHomeSolution } from "../../../features/home-solutions";
 import { resolveBreadcrumbs } from "../../../shared/data/breadcrumbs";
 import { SCHEMA_TYPE, schemaIri } from "../../../shared/data/schema";
 import { resolvePageMeta } from "../../../shared/data/seo";
 import { YM_GOALS } from "../../../shared/data/ymGoals";
 import { astroDicts } from "../../../shared/i18n/dict";
 import { createT } from "../../../shared/i18n/t";
+import { Container, Section } from "../../../shared/ui/atoms";
+import { SectionHeader } from "../../../shared/ui/molecules";
 import { Breadcrumbs } from "../../../shared/ui/organisms/Breadcrumbs";
 import { CtaBlock } from "../../../shared/ui/organisms/CtaBlock";
 import { PageHero } from "../../../shared/ui/organisms/PageHero";
@@ -24,7 +27,9 @@ const meta = resolvePageMeta(currentLang, "/solutions");
 const t = createT(currentLang, astroDicts);
 const breadcrumbs = resolveBreadcrumbs("/solutions", currentLang);
 
-const solutions = getSolutions().map((s) => ({ ...s, image: getSolutionImage(s.slug)?.src }));
+const solutions = getSolutions().map((solution) =>
+  toHomeSolution(solution, getSolutionImage(solution.slug)?.src),
+);
 ---
 
 <BaseLayout lang={currentLang} title={meta.title} description={meta.description} path="/solutions">
@@ -43,12 +48,16 @@ const solutions = getSolutions().map((s) => ({ ...s, image: getSolutionImage(s.s
         text={t("solutionsPage.text")}
       />
 
-      <SolutionsCatalog
-        lang={currentLang}
-        title={t("solutionsPage.sectionTitle")}
-        subtitle={t("solutionsPage.sectionSubtitle")}
-        solutions={solutions}
-      />
+      <Section alt>
+        <Container>
+          <SectionHeader
+            title={t("solutionsPage.sectionTitle")}
+            subtitle={t("solutionsPage.sectionSubtitle")}
+            align="start"
+          />
+          <HomeSolutions solutions={solutions} lang={currentLang} client:visible />
+        </Container>
+      </Section>
 
       <CtaBlock
         title={t("solutionsPage.ctaTitle")}

@@ -182,9 +182,16 @@ export const medicalClinics: Solution = {
       answer: "solutions.medical-clinics.faqItems.3.answer",
     },
   ],
+  deliverables: [
+    {
+      title: "solutions.medical-clinics.deliverables.0.title",
+      text: "solutions.medical-clinics.deliverables.0.text",
+    },
+  ],
   sections: [
     {
       title: "solutions.medical-clinics.sections.0.title",
+      type: "workflow",
       items: [
         "solutions.medical-clinics.sections.0.items.0",
         "solutions.medical-clinics.sections.0.items.1",
@@ -196,6 +203,7 @@ export const medicalClinics: Solution = {
     },
     {
       title: "solutions.medical-clinics.sections.1.title",
+      type: "capability",
       items: [
         "solutions.medical-clinics.sections.1.items.0",
         "solutions.medical-clinics.sections.1.items.1",
@@ -207,6 +215,7 @@ export const medicalClinics: Solution = {
     },
     {
       title: "solutions.medical-clinics.sections.2.title",
+      type: "impact",
       items: [
         "solutions.medical-clinics.sections.2.items.0",
         "solutions.medical-clinics.sections.2.items.1",

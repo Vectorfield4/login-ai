@@ -159,9 +159,16 @@ export const reputationManagement: Solution = {
       answer: "solutions.reputation-management.faqItems.3.answer",
     },
   ],
+  deliverables: [
+    {
+      title: "solutions.reputation-management.deliverables.0.title",
+      text: "solutions.reputation-management.deliverables.0.text",
+    },
+  ],
   sections: [
     {
       title: "solutions.reputation-management.sections.0.title",
+      type: "impact",
       items: [
         "solutions.reputation-management.sections.0.items.0",
         "solutions.reputation-management.sections.0.items.1",
@@ -173,6 +180,7 @@ export const reputationManagement: Solution = {
     },
     {
       title: "solutions.reputation-management.sections.1.title",
+      type: "readiness",
       items: [
         "solutions.reputation-management.sections.1.items.0",
         "solutions.reputation-management.sections.1.items.1",
@@ -184,6 +192,7 @@ export const reputationManagement: Solution = {
     },
     {
       title: "solutions.reputation-management.sections.2.title",
+      type: "workflow",
       items: [
         "solutions.reputation-management.sections.2.items.0",
         "solutions.reputation-management.sections.2.items.1",

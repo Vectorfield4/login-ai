@@ -7,25 +7,34 @@ const registryPath = resolve(scriptDir, "../src/shared/data/ymGoals.ts");
 const counterId = process.env.YANDEX_METRIKA_COUNTER_ID ?? "109615934";
 const apply = process.argv.includes("--apply");
 
-/** Read the canonical string values without duplicating the goal registry. */
-async function readGoalIds() {
+/** Read the shared grouped goal definitions without duplicating their schema. */
+async function readGoalDefinitions() {
   const source = await readFile(registryPath, "utf8");
-  const ids = [...source.matchAll(/^\s+[A-Za-z][A-Za-z0-9]*:\s+"([a-z][a-z0-9_]+)",?$/gm)].map(
-    (match) => match[1],
+  const start = source.indexOf("export const YM_GOAL_DEFINITIONS = [");
+  const end = source.indexOf("] as const;", start);
+  if (start < 0 || end < 0) throw new Error("The grouped Metrica goal definitions are missing.");
+  const definitionSource = source.slice(start, end);
+  const definitionPattern =
+    /\{\s*name:\s*"([a-z][a-z0-9_]+)",\s*target:\s*"([a-z][a-z0-9_]+)",\s*type:\s*"(exact|contain)",\s*url:\s*"([a-z][a-z0-9_]*)",?\s*\}/g;
+  const definitions = [...definitionSource.matchAll(definitionPattern)].map(
+    ([, name, target, conditionType, url]) => ({
+      name,
+      target,
+      type: "action",
+      conditions: [{ type: conditionType, url }],
+    }),
   );
 
-  if (ids.length === 0 || new Set(ids).size !== ids.length) {
-    throw new Error("The Yandex Metrika goal registry is empty or contains duplicate IDs.");
+  if (
+    definitions.length !== 9 ||
+    new Set(definitions.map(({ name }) => name)).size !== definitions.length
+  ) {
+    throw new Error(
+      "The grouped Yandex Metrica goal definitions are incomplete or contain duplicate names.",
+    );
   }
 
-  return ids;
-}
-
-function isMatchingActionGoal(goal, id) {
-  return (
-    goal.type === "action" &&
-    goal.conditions?.some((condition) => condition.type === "exact" && condition.url === id)
-  );
+  return definitions;
 }
 
 async function requestMetrika(path, options = {}) {
@@ -54,12 +63,7 @@ async function main() {
     throw new Error("YANDEX_METRIKA_COUNTER_ID must contain digits only.");
   }
 
-  const ids = await readGoalIds();
-  const definitions = ids.map((id) => ({
-    name: id,
-    type: "action",
-    conditions: [{ type: "exact", url: id }],
-  }));
+  const definitions = await readGoalDefinitions();
 
   if (!apply) {
     console.log(
@@ -81,14 +85,23 @@ async function main() {
   const skipped = [];
 
   for (const definition of definitions) {
-    const matchingGoals = existingGoals.filter((goal) =>
-      isMatchingActionGoal(goal, definition.name),
+    const condition = definition.conditions[0];
+    const matchingGoals = existingGoals.filter(
+      (goal) =>
+        goal.type === "action" &&
+        goal.conditions?.some(
+          (existing) => existing.type === condition.type && existing.url === condition.url,
+        ),
     );
     if (matchingGoals.length > 1) {
       throw new Error(`More than one action goal already matches ${definition.name}.`);
     }
     if (matchingGoals.length === 1) {
-      skipped.push(definition.name);
+      skipped.push({
+        name: definition.name,
+        id: matchingGoals[0].id,
+        existingName: matchingGoals[0].name,
+      });
       continue;
     }
 
@@ -97,14 +110,21 @@ async function main() {
       throw new Error(`Goal name ${definition.name} already exists with a different condition.`);
     }
 
+    const { name, type, conditions } = definition;
     const result = await requestMetrika("/goals", {
       method: "POST",
-      body: JSON.stringify({ goal: definition }),
+      body: JSON.stringify({ goal: { name, type, conditions } }),
     });
-    created.push({ name: definition.name, id: result.goal?.id });
+    created.push({ name, id: result.goal?.id });
   }
 
-  console.log(JSON.stringify({ mode: "apply", counterId, created, skipped }, null, 2));
+  console.log(
+    JSON.stringify(
+      { mode: "apply", counterId, created, skipped, autoEmailGoal: "retained by Metrica" },
+      null,
+      2,
+    ),
+  );
 }
 
 main().catch((error) => {

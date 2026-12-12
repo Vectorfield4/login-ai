@@ -32,7 +32,7 @@ Define permitted use narrowly. Approval for one product, script, and campaign do
 
 A signed release does not prove that the performer used a product or holds the opinion voiced in the ad. If a synthetic voice says "I use this every day," the advertiser needs evidence that the statement is accurate and authorized. If the performer never used the product, present the scene as a dramatization instead of a personal recommendation.
 
-The Federal Trade Commission's Consumer Reviews and Testimonials Rule does not ban AI avatars across the board. It prohibits certain fake or false reviews and testimonials, including invented testimonials from people who do not exist. FTC guidance says an avatar can still create a deceptive endorsement; using a celebrity's likeness without permission to deliver a testimonial can violate the rule if viewers would think the celebrity endorsed the product. Review the impression and the evidence, not just how the image was made.
+The Federal Trade Commission's Consumer Reviews and Testimonials Rule does not ban AI avatars across the board. It prohibits certain fake or false reviews and testimonials, including invented testimonials from people who do not exist. FTC guidance says an avatar can still create a deceptive endorsement. Using a celebrity's likeness without permission to deliver a testimonial can violate the rule if viewers would think the celebrity endorsed the product. Review the impression and the evidence, not just how the image was made.
 
 Approve the final words and edit before release. Store the script, approval, and evidence for product claims with the talent release. An "AI-generated" label explains the production method; it does not validate the ad's claims.
 

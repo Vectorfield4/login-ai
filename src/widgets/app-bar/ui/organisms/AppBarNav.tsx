@@ -11,6 +11,7 @@ import NavDropdown from "../molecules/NavDropdown";
 type AppBarNavProps = {
   currentPath: string;
   lang: AppLang;
+  onOpenChange: (open: boolean) => void;
 };
 
 /**
@@ -41,7 +42,7 @@ const styles = stylex.create({
  * otherwise. The open section lives here, so opening one section — or hovering
  * a plain link — closes the others without the old delay lingering.
  */
-export default function AppBarNav({ currentPath, lang }: AppBarNavProps) {
+export default function AppBarNav({ currentPath, lang, onOpenChange }: AppBarNavProps) {
   const t = useT(lang);
   const [openKey, setOpenKey] = useState<string | null>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -56,16 +57,21 @@ export default function AppBarNav({ currentPath, lang }: AppBarNavProps) {
   const openSection = (key: string) => {
     cancelClose();
     setOpenKey(key);
+    onOpenChange(true);
   };
 
   const closeNow = () => {
     cancelClose();
     setOpenKey(null);
+    onOpenChange(false);
   };
 
   const scheduleClose = () => {
     cancelClose();
-    closeTimerRef.current = window.setTimeout(() => setOpenKey(null), CLOSE_DELAY_MS);
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenKey(null);
+      onOpenChange(false);
+    }, CLOSE_DELAY_MS);
   };
 
   useEffect(

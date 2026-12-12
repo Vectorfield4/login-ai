@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { getSolutionImage, solutionImages } from "../src/app/data/solutionImages";
-import { solutions } from "../src/entities/solution";
+import { getSolutions } from "../src/entities/solution";
 import { toHomeSolution } from "../src/features/home-solutions";
 import { resolveOgUrl } from "../src/shared/data/seo";
 
 describe("solutionImages", () => {
+  const publishedSolutions = getSolutions();
+
   it("отдаёт ассет по slug решения", () => {
-    for (const solution of solutions) {
+    for (const solution of publishedSolutions) {
       expect(getSolutionImage(solution.slug), `нет обложки для "${solution.slug}"`).toBeDefined();
     }
   });
@@ -18,12 +20,17 @@ describe("solutionImages", () => {
   });
 
   it("ключи карты совпадают со слагами решений", () => {
-    expect(Object.keys(solutionImages).sort()).toEqual(solutions.map((s) => s.slug).sort());
+    const publishedSlugs = new Set(publishedSolutions.map((solution) => solution.slug));
+    expect(
+      Object.keys(solutionImages)
+        .filter((slug) => publishedSlugs.has(slug))
+        .sort(),
+    ).toEqual([...publishedSlugs].sort());
   });
 });
 
 describe("toHomeSolution", () => {
-  const [solution] = solutions;
+  const [solution] = getSolutions();
 
   it("подставляет переданный src обложки", () => {
     const home = toHomeSolution(solution, "/_astro/agentic-systems.svg");

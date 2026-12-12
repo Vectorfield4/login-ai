@@ -160,9 +160,16 @@ export const manufacturers: Solution = {
       answer: "solutions.manufacturers.faqItems.3.answer",
     },
   ],
+  deliverables: [
+    {
+      title: "solutions.manufacturers.deliverables.0.title",
+      text: "solutions.manufacturers.deliverables.0.text",
+    },
+  ],
   sections: [
     {
       title: "solutions.manufacturers.sections.0.title",
+      type: "impact",
       items: [
         "solutions.manufacturers.sections.0.items.0",
         "solutions.manufacturers.sections.0.items.1",
@@ -174,6 +181,7 @@ export const manufacturers: Solution = {
     },
     {
       title: "solutions.manufacturers.sections.1.title",
+      type: "readiness",
       items: [
         "solutions.manufacturers.sections.1.items.0",
         "solutions.manufacturers.sections.1.items.1",
@@ -185,6 +193,7 @@ export const manufacturers: Solution = {
     },
     {
       title: "solutions.manufacturers.sections.2.title",
+      type: "controls",
       items: [
         "solutions.manufacturers.sections.2.items.0",
         "solutions.manufacturers.sections.2.items.1",
@@ -196,6 +205,7 @@ export const manufacturers: Solution = {
     },
     {
       title: "solutions.manufacturers.sections.3.title",
+      type: "workflow",
       items: [
         "solutions.manufacturers.sections.3.items.0",
         "solutions.manufacturers.sections.3.items.1",

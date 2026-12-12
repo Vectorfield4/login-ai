@@ -106,6 +106,7 @@ export const interior3dVisualization: Solution = {
   sections: [
     {
       title: "solutions.interior-3d-visualization.sections.0.title",
+      type: "controls",
       items: [
         "solutions.interior-3d-visualization.sections.0.items.0",
         "solutions.interior-3d-visualization.sections.0.items.1",
@@ -115,6 +116,7 @@ export const interior3dVisualization: Solution = {
     },
     {
       title: "solutions.interior-3d-visualization.sections.1.title",
+      type: "scope",
       items: [
         "solutions.interior-3d-visualization.sections.1.items.0",
         "solutions.interior-3d-visualization.sections.1.items.1",

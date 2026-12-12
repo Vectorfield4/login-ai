@@ -3,11 +3,13 @@ import { Image } from "astro:assets";
 import { getTeamPhoto } from "../../app/data/teamImages";
 import BaseLayout from "../../app/layouts/BaseLayout.astro";
 import { resolveBreadcrumbs } from "../../shared/data/breadcrumbs";
+import { routeUrl } from "../../shared/data/routes";
 import { SCHEMA_CONTEXT, SCHEMA_TYPE, schemaIri } from "../../shared/data/schema";
 import { resolvePageMeta } from "../../shared/data/seo";
 import { astroDicts } from "../../shared/i18n/dict";
 import { createT } from "../../shared/i18n/t";
 import {
+  Button,
   Card,
   CardContent,
   Container,
@@ -18,7 +20,6 @@ import {
 } from "../../shared/ui/atoms";
 import { SectionHeader } from "../../shared/ui/molecules";
 import { Breadcrumbs } from "../../shared/ui/organisms/Breadcrumbs";
-import { PageHero } from "../../shared/ui/organisms/PageHero";
 import { AppBar } from "../../widgets/app-bar";
 
 export function getStaticPaths() {
@@ -78,11 +79,35 @@ const roles = [
         <Breadcrumbs items={breadcrumbs.items} lang={currentLang} />
       ) : null}
 
-      <PageHero
-        title={t("teamPage.title")}
-        subtitle={t("teamPage.subtitle")}
-        text={t("teamPage.text")}
-      />
+      <Section>
+        <Container>
+          <div
+            style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-block: 32px 48px;"
+          >
+            <Typography variant="h1" component="h1">
+              {currentLang === "ru" ? "Логин ИИ" : "Login AI"}
+            </Typography>
+            <Typography variant="h5" color="textSecondary">
+              {t("home.heroSubtitle")}
+            </Typography>
+            <Typography variant="body1" color="textSecondary">
+              <span style="display: block; max-width: 720px; margin-inline: auto;">
+                {t("home.heroText")}
+              </span>
+            </Typography>
+            <div
+              style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 16px;"
+            >
+              <Button href={routeUrl("/solutions", currentLang)} variant="contained" size="large">
+                {t("home.heroSolutionsCta")}
+              </Button>
+              <Button href={routeUrl("/services", currentLang)} variant="outlined" size="large">
+                {t("home.heroCta")}
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </Section>
 
       <Section>
         <Container>

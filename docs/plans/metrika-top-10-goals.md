@@ -27,7 +27,7 @@
 | 7 | `content_contact` | Переход к контактам из редакционного блока | Лента новостей, статья и CTA пустого состояния |
 | 8 | `Автоцель: клик по email` (ID `565294184`) | Клик по адресу `mailto:`; уже есть в счётчике, отдельную цель не создавать | Страница контактов |
 | 9 | `showcase_contact` | Переход к контактам из CTA после демо или баннера | Демо и баннеры `VideoShowcase` |
-| 10 | `ctf_game_completed` | Фактическое завершение CTF-игры | Игровой сценарий; цель есть в счётчике, но событие завершения в текущем репозитории не найдено |
+| 10 | `ctf_game_completed` | Фактическое завершение CTF-игры | `public/games/ctf-kids/index.html` отправляет событие после завершения всех уроков; цель отдельна от B2B-конверсий |
 
 `ru` и `en` используют одинаковые ID. Язык и исходный маршрут следует
 передавать параметрами события; для объединённых целей также передавать
@@ -51,18 +51,18 @@
 
 ## Правила реализации
 
-1. Свести существующие 22 CTA-ID к восьми группам CTA из таблицы; сохранить
+1. Свести существующие CTA-ID к восьми группам CTA из таблицы; сохранить
    `page`, `lang` и добавить `placement` в параметры `reachGoal`.
 2. Для калькулятора считать основной клик отдельной целью; вторичную кнопку
-   «контакты» не считать второй конверсией. Оставить переход на `/contacts`.
+   «контакты» не отправлять как событие конверсии. Оставить переход на `/contacts`.
 3. Добавить событие на фактический клик по `mailto:`. Не дублировать его
    автоцелью Метрики в бизнес-отчёте.
 4. Переименовать смысл `showcase_demo` в `showcase_contact`: сейчас цель
    срабатывает на CTA к контактам из демо-блока или баннера, а не на открытии
    или запуске демо.
 5. Сохранить CTF как отдельную продуктовую цель, не включать её в B2B-конверсию;
-   проверить интеграцию приложения CTF, поскольку в текущем репозитории найден
-   ID цели, но не вызов `reachGoal` при завершении игры.
+   игра в `public/games/ctf-kids/index.html` отправляет событие после завершения
+   всех уроков.
 6. Не заводить цели на просмотры страниц, прокрутку, переходы по меню и
    открытие карточек: это поведенческие события, доступные в отчётах, и они
    размывают список бизнес-конверсий.
@@ -106,3 +106,11 @@
 | `CTF игра пройдена` | 691733248 | точное событие `ctf_game_completed` (условие счётчика: содержит) |
 
 Список проверен повторным чтением через MCP Метрики. Групповые условия покрывают существующие event ID, а детали по конкретной странице и языку остаются в параметрах события. Это цели кликов по CTA и переходов; они не означают подтверждённую отправку заявки. Для измерения заявки нужна отдельная фиксация успешной отправки.
+
+## Verification update (2026-12-08)
+
+Read-only inspection of counter `109615934` confirms the configured ten-goal plan is already present: eight grouped CTA action goals, the automatic email-click goal, and the CTF completion goal. Their conditions match the grouped definitions below, including the exact `home_footer_cta` target. The site has 21 tracked CTA event identifiers plus the separate CTF event; those event identifiers are placement detail, not separate Metrica goals. The earlier comparison against 23 exact registered conditions was the wrong acceptance check for this grouped plan. No goal was created during this inspection.
+
+For 2026-11-08 through 2026-12-08, filtered to non-robot visits, the counter reports 67 visits. All 10 registered goals had zero reaches in that period. The result is exact (not sampled), but this small sample does not prove that the click handler fails or that there is no contact intent; it only means no registered goal was observed in those visits.
+
+The connected Yandex Metrica MCP is authenticated for reads and goal listing. The local process environment lacks `YANDEX_METRIKA_OAUTH_TOKEN`, which is needed only if the repository apply script must perform a write. No write is needed for the current counter because its ten active goals already match this plan. Login AI now maps its 21 tracked CTA event identifiers to the eight grouped goals and sends the source event identifier as `placement`, with the current `page` and `lang` parameters. The calculator's secondary contacts link no longer emits a conversion event. The CTF completion emitter already exists in `public/games/ctf-kids/index.html`; its target remains separate. Remaining verification: run one controlled CTA event through the deployed or test site and confirm the intended goal reach and event parameters.

@@ -97,6 +97,12 @@ export const customer_experienceEn = {
         "Customer data never leaves your perimeter or a protected cloud. We configure retention and access policies.",
     },
   ],
+  deliverables: [
+    {
+      title: "Support scenarios and escalation rules",
+      text: "An intent map, answer sources, handoff conditions, and a review path for uncertain responses.",
+    },
+  ],
   sections: [
     {
       title: "Analytics and Quality Control",

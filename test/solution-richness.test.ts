@@ -71,3 +71,35 @@ describe("solution richness", () => {
     expect(drafts.every((solution) => solution.draft === true)).toBe(true);
   });
 });
+
+describe("solution deliverables coverage", () => {
+  const requiredSlugs = [
+    "agentic-systems",
+    "computer-vision",
+    "customer-experience",
+    "content-generation",
+    "app-development-systems",
+    "medical-clinics",
+    "manufacturers",
+    "reputation-management",
+  ];
+
+  it("восемь целевых решений содержат deliverables", () => {
+    for (const slug of requiredSlugs) {
+      const solution = published.find((item) => item.slug === slug);
+      expect(solution, `${slug}: опубликованное решение`).toBeDefined();
+      expect(n(solution?.deliverables), `${slug}: deliverables`).toBeGreaterThan(0);
+    }
+  });
+
+  it("проверка отклоняет решение без обязательного deliverable", () => {
+    for (const slug of requiredSlugs) {
+      const solution = published.find((item) => item.slug === slug);
+      expect(solution, `${slug}: опубликованное решение`).toBeDefined();
+      if (!solution) continue;
+      expect(violations({ ...solution, deliverables: undefined }), slug).toContain(
+        "deliverables>=1",
+      );
+    }
+  });
+});

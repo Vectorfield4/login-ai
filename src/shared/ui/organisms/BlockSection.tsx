@@ -11,6 +11,7 @@ type BlockSectionProps = {
   title?: string;
   eyebrow?: string;
   subtitle?: string;
+  semanticType?: string;
   children: ReactNode;
 };
 
@@ -19,9 +20,17 @@ type BlockSectionProps = {
  * an optional header + the block body. Page sections (cases, investors) use
  * it as a common frame.
  */
-export function BlockSection({ alt, id, title, eyebrow, subtitle, children }: BlockSectionProps) {
+export function BlockSection({
+  alt,
+  id,
+  title,
+  eyebrow,
+  subtitle,
+  semanticType,
+  children,
+}: BlockSectionProps) {
   return (
-    <Section alt={alt} id={id}>
+    <Section alt={alt} id={id} semanticType={semanticType}>
       <Container>
         {title ? <SectionHeader eyebrow={eyebrow} title={title} subtitle={subtitle} /> : null}
         {children}

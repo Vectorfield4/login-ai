@@ -25,6 +25,11 @@ export const home = {
   newsTitle: "Latest news",
   newsSubtitle: "Insights, case studies, and product updates.",
   newsAll: "All news",
+  newsEmpty: "No published articles yet.",
+  newsSourceLangRu: "Article in Russian",
+  newsSourceLangEn: "Article in English",
+  newsRead: "Read article",
+  newsSnapshot: "The source feed may be out of date.",
   filters: {
     audienceLabel: "For whom",
     technologyLabel: "Technology",

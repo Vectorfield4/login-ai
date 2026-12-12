@@ -97,6 +97,16 @@ export const defect_detectionEn = {
   ],
   sections: [
     {
+      title: "Validate cameras and inspection thresholds",
+      items: [
+        "Before launch, you select typical and difficult frames: a normal item, a known defect, glare, a dirty lens, and a stopped line. The team agrees which cases the system flags and which stay with the operator. Without that boundary, accuracy on a demo clip says little about a production shift.",
+        "Next we check the camera angle, exposure, and lighting at the real line speed. Motion blur or new packaging changes how an item looks, so those conditions belong in the evaluation. If the camera cannot move, we design for the available angle and document its blind spots.",
+        "You set the alert threshold with the process engineer. A low threshold sends more good items for another look; a high one can miss a subtle defect. For uncertain frames, the system stores the image and alert reason, while a staff member confirms the result under the agreed procedure.",
+        "After the pilot, you receive the list of defect classes and camera conditions that were checked. A new product model, material, or line speed calls for another sample evaluation. We do not promise recognition of signals that were absent from the agreed data.",
+      ],
+    },
+
+    {
       title: "What's included",
       items: [
         "Mobile app for the foreman with a checklist",

@@ -179,6 +179,7 @@ export const realEstate: Solution = {
   sections: [
     {
       title: "solutions.real-estate.sections.0.title",
+      type: "workflow",
       items: [
         "solutions.real-estate.sections.0.items.0",
         "solutions.real-estate.sections.0.items.1",
@@ -189,6 +190,7 @@ export const realEstate: Solution = {
     },
     {
       title: "solutions.real-estate.sections.1.title",
+      type: "workflow",
       items: [
         "solutions.real-estate.sections.1.items.0",
         "solutions.real-estate.sections.1.items.1",

@@ -163,9 +163,16 @@ export const appDevelopmentSystems: Solution = {
       answer: "solutions.app-development-systems.faqItems.3.answer",
     },
   ],
+  deliverables: [
+    {
+      title: "solutions.app-development-systems.deliverables.0.title",
+      text: "solutions.app-development-systems.deliverables.0.text",
+    },
+  ],
   sections: [
     {
       title: "solutions.app-development-systems.sections.0.title",
+      type: "workflow",
       items: [
         "solutions.app-development-systems.sections.0.items.0",
         "solutions.app-development-systems.sections.0.items.1",
@@ -177,6 +184,7 @@ export const appDevelopmentSystems: Solution = {
     },
     {
       title: "solutions.app-development-systems.sections.1.title",
+      type: "impact",
       items: [
         "solutions.app-development-systems.sections.1.items.0",
         "solutions.app-development-systems.sections.1.items.1",
@@ -188,6 +196,7 @@ export const appDevelopmentSystems: Solution = {
     },
     {
       title: "solutions.app-development-systems.sections.2.title",
+      type: "controls",
       items: [
         "solutions.app-development-systems.sections.2.items.0",
         "solutions.app-development-systems.sections.2.items.1",

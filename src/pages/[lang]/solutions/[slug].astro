@@ -273,7 +273,7 @@ const agenticSceneSources = agenticSystemsScenes.map((scene) => scene.src);
       ) : null}
 
       {solution.sections?.map((section, index) => (
-        <BlockSection key={section.title} id={`solution-detail-${index}`} alt={index % 2 === 1} title={t(section.title)}>
+        <BlockSection key={section.title} id={`solution-detail-${index}`} alt={index % 2 === 1} title={t(section.title)} semanticType={section.type}>
           <SectionsBlock lang={currentLang} sections={[section]} />
         </BlockSection>
       ))}

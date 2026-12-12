@@ -20,6 +20,8 @@ export interface NavChild {
   titleKey: string;
   /** Optional entity icon, rendered inline without the circular background. */
   icon?: SvgIconComponent;
+  /** Decorative marker for the requested new solution entries; hidden from assistive tech. */
+  emoji?: string;
   /** Optional link target for destinations that should open in a new tab. */
   target?: "_blank" | "_self";
   /**
@@ -45,12 +47,13 @@ export interface NavItem {
 }
 
 function toChildren(
-  entries: { slug: string; navTitle: string; icon?: SvgIconComponent }[],
+  entries: { slug: string; navTitle: string; icon?: SvgIconComponent; emoji?: string }[],
 ): NavChild[] {
   return entries.map((entry) => ({
     slug: entry.slug,
     titleKey: entry.navTitle,
     icon: entry.icon,
+    emoji: entry.emoji,
   }));
 }
 
@@ -109,7 +112,17 @@ export const NAV_ITEMS: NavItem[] = [
     titleKey: "ui.menu.solutions",
     path: "/solutions",
     allKey: "ui.menu.allSolutions",
-    children: toChildren(getSolutions()),
+    children: toChildren(
+      getSolutions().map((solution) => ({
+        ...solution,
+        emoji:
+          solution.slug === "ai-training"
+            ? "🎓"
+            : solution.slug === "people-operations"
+              ? "🤝"
+              : undefined,
+      })),
+    ),
   },
   {
     titleKey: "ui.menu.services",

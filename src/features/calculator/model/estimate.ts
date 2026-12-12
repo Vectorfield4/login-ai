@@ -191,7 +191,6 @@ export function estimate(
 
   const addonSetup: Range = { low: 0, high: 0 };
   const addonPeriod: Range = { low: 0, high: 0 };
-  const addonWeeks: Range = { low: 0, high: 0 };
   const addons: AddonEstimate[] = [];
 
   for (const term of spec.terms) {
@@ -202,9 +201,6 @@ export function estimate(
       pricing?.recurringFactor != null
         ? scale(basePeriod, pricing.recurringFactor)
         : { low: 0, high: 0 };
-    const weeksDelta =
-      pricing?.weeksFactor != null ? scale(baseTimeline, pricing.weeksFactor) : { low: 0, high: 0 };
-
     addons.push({
       ref: term.ref,
       active: addonActive(term, state),
@@ -214,20 +210,17 @@ export function estimate(
         low: setupDelta.low + periodDelta.low * spec.horizon,
         high: setupDelta.high + periodDelta.high * spec.horizon,
       }),
-      weeks: roundRange(weeksDelta),
     });
 
     if (!addonActive(term, state)) continue;
     add(addonSetup, setupDelta);
     add(addonPeriod, periodDelta);
-    add(addonWeeks, weeksDelta);
   }
 
   add(setup, addonSetup);
   const period = basePeriod;
   add(period, addonPeriod);
   const timeline = baseTimeline;
-  add(timeline, addonWeeks);
   const unitCount = volume > 0 ? volume : 1;
 
   return {

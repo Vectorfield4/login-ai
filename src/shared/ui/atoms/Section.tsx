@@ -10,6 +10,7 @@ type SectionProps = {
   id?: string;
   /** Accessible name of the region landmark (announced by screen readers). */
   label?: string;
+  semanticType?: string;
   style?: StyleXStyles;
   children?: ReactNode;
 } & MicrodataAttributes;
@@ -22,12 +23,21 @@ const styles = stylex.create({
   alt: { backgroundColor: tokens.colorBg },
 });
 
-export function Section({ alt = false, id, label, style, children, ...microdata }: SectionProps) {
+export function Section({
+  alt = false,
+  id,
+  label,
+  semanticType,
+  style,
+  children,
+  ...microdata
+}: SectionProps) {
   return (
     <section
       {...stylex.props(styles.root, alt && styles.alt, style)}
       id={id}
       aria-label={label}
+      data-section-type={semanticType}
       {...microdata}
     >
       {children}

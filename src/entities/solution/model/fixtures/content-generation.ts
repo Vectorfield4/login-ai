@@ -332,9 +332,16 @@ export const contentGeneration: Solution = {
       answer: "solutions.content-generation.faqItems.5.answer",
     },
   ],
+  deliverables: [
+    {
+      title: "solutions.content-generation.deliverables.0.title",
+      text: "solutions.content-generation.deliverables.0.text",
+    },
+  ],
   sections: [
     {
       title: "solutions.content-generation.sections.0.title",
+      type: "capability",
       items: [
         "solutions.content-generation.sections.0.items.0",
         "solutions.content-generation.sections.0.items.1",
@@ -345,6 +352,7 @@ export const contentGeneration: Solution = {
     },
     {
       title: "solutions.content-generation.sections.1.title",
+      type: "capability",
       items: [
         "solutions.content-generation.sections.1.items.0",
         "solutions.content-generation.sections.1.items.1",
@@ -355,6 +363,7 @@ export const contentGeneration: Solution = {
     },
     {
       title: "solutions.content-generation.sections.2.title",
+      type: "capability",
       items: [
         "solutions.content-generation.sections.2.items.0",
         "solutions.content-generation.sections.2.items.1",
@@ -365,6 +374,7 @@ export const contentGeneration: Solution = {
     },
     {
       title: "solutions.content-generation.sections.3.title",
+      type: "capability",
       items: [
         "solutions.content-generation.sections.3.items.0",
         "solutions.content-generation.sections.3.items.1",
@@ -375,6 +385,7 @@ export const contentGeneration: Solution = {
     },
     {
       title: "solutions.content-generation.sections.4.title",
+      type: "capability",
       items: [
         "solutions.content-generation.sections.4.items.0",
         "solutions.content-generation.sections.4.items.1",
@@ -385,6 +396,7 @@ export const contentGeneration: Solution = {
     },
     {
       title: "solutions.content-generation.sections.5.title",
+      type: "capability",
       items: [
         "solutions.content-generation.sections.5.items.0",
         "solutions.content-generation.sections.5.items.1",

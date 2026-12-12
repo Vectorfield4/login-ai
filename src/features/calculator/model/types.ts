@@ -19,8 +19,6 @@ export interface AddonEstimate {
   recurring: Range;
   /** `setup + recurring × horizon`. */
   firstPeriod: Range;
-  /** Timeline delta. */
-  weeks: Range;
 }
 
 /** The full estimate: money and timeline, each as a range. */

@@ -1,0 +1,62 @@
+[
+  {
+    "solution": "ai-training",
+    "file": "ai-training/workshop.png",
+    "sourceAsset": "assets/images/services/corporate-ai-training.png",
+    "provenance": "Reused from an existing Login AI repository asset; no external URL or hotlink.",
+    "alt": {
+      "ru": "Команда на практическом занятии по применению ИИ",
+      "en": "A team in a practical session on using AI"
+    }
+  },
+  {
+    "solution": "ai-training",
+    "file": "ai-training/text-workflow.png",
+    "sourceAsset": "assets/images/services/ai-text-training.png",
+    "provenance": "Reused from an existing Login AI repository asset; no external URL or hotlink.",
+    "alt": {
+      "ru": "Рабочий поток подготовки и проверки текста с ИИ",
+      "en": "A workflow for drafting and reviewing text with AI"
+    }
+  },
+  {
+    "solution": "computer-vision",
+    "file": "computer-vision/inspection-system.png",
+    "sourceAsset": "assets/images/services/computer-vision-systems.png",
+    "provenance": "Reused from an existing Login AI repository asset; no external URL or hotlink.",
+    "alt": {
+      "ru": "Камера отмечает дефект на производственной линии",
+      "en": "A camera flags a defect on a production line"
+    }
+  },
+  {
+    "solution": "computer-vision",
+    "file": "computer-vision/defect-detection.png",
+    "sourceAsset": "assets/images/solutions/defect-detection.png",
+    "provenance": "Reused from an existing Login AI repository asset; no external URL or hotlink.",
+    "alt": {
+      "ru": "Система визуальной проверки анализирует поверхность детали",
+      "en": "A computer vision system inspects a component surface"
+    }
+  },
+  {
+    "solution": "people-operations",
+    "file": "people-operations/dialogue-analytics.png",
+    "sourceAsset": "assets/images/services/conversational-bi.png",
+    "provenance": "Reused from an existing Login AI repository asset; no external URL or hotlink.",
+    "alt": {
+      "ru": "Диалоговые карточки, интерфейс данных и аналитический график",
+      "en": "Dialogue cards, a data interface, and an analytics chart"
+    }
+  },
+  {
+    "solution": "people-operations",
+    "file": "people-operations/data-review.png",
+    "sourceAsset": "assets/images/articles/conversational-bi-architecture.png",
+    "provenance": "Reused from an existing Login AI repository asset; no external URL or hotlink.",
+    "alt": {
+      "ru": "Человек проверяет результат анализа данных и графики",
+      "en": "A person reviews data analysis results and charts"
+    }
+  }
+]

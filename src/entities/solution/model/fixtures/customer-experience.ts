@@ -160,9 +160,16 @@ export const customerExperience: Solution = {
       answer: "solutions.customer-experience.faqItems.3.answer",
     },
   ],
+  deliverables: [
+    {
+      title: "solutions.customer-experience.deliverables.0.title",
+      text: "solutions.customer-experience.deliverables.0.text",
+    },
+  ],
   sections: [
     {
       title: "solutions.customer-experience.sections.0.title",
+      type: "controls",
       items: [
         "solutions.customer-experience.sections.0.items.0",
         "solutions.customer-experience.sections.0.items.1",
@@ -174,6 +181,7 @@ export const customerExperience: Solution = {
     },
     {
       title: "solutions.customer-experience.sections.1.title",
+      type: "workflow",
       items: [
         "solutions.customer-experience.sections.1.items.0",
         "solutions.customer-experience.sections.1.items.1",
@@ -185,6 +193,7 @@ export const customerExperience: Solution = {
     },
     {
       title: "solutions.customer-experience.sections.2.title",
+      type: "impact",
       items: [
         "solutions.customer-experience.sections.2.items.0",
         "solutions.customer-experience.sections.2.items.1",

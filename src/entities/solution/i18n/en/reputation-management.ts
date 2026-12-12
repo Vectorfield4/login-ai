@@ -102,6 +102,12 @@ export const reputation_managementEn = {
         "Rating dynamics, response speed, share of negative, and complaint topics. Reports are built on these metrics for management.",
     },
   ],
+  deliverables: [
+    {
+      title: "Review source and handling map",
+      text: "Connected platforms, request classification rules, escalation thresholds, and the step where a staff member approves a response.",
+    },
+  ],
   sections: [
     {
       title: "How a rating turns into sales",

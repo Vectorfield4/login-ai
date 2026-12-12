@@ -130,6 +130,12 @@ export const content_generationEn = {
         "Yes, we build the pipeline on your models or on cloud ones. A closed perimeter fits when company data must stay out of public services.",
     },
   ],
+  deliverables: [
+    {
+      title: "Content workflow and editorial rules",
+      text: "Approved sources, content templates, editorial review steps, and handoff points to the working systems.",
+    },
+  ],
   sections: [
     {
       title: "Text",

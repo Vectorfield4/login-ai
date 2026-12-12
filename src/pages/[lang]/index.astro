@@ -1,23 +1,17 @@
 ---
-import { getNewsForLang } from "../../app/data/newsCollection";
-import { getServiceCover } from "../../app/data/serviceImages";
-import { getSolutionImage } from "../../app/data/solutionImages";
 import BaseLayout from "../../app/layouts/BaseLayout.astro";
-import { getFeaturedServices } from "../../entities/service";
-import { getSolutions } from "../../entities/solution";
-import { HomeNews, toHomeNewsItem } from "../../features/home-news";
-import { HomeSolutions, toHomeSolution } from "../../features/home-solutions";
+import { HomeNews } from "../../features/home-news";
+import { getHomeNewsColumns } from "../../features/home-news/model/newsFeed";
 import { routeUrl } from "../../shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "../../shared/data/schema";
 import { resolvePageMeta } from "../../shared/data/seo";
 import { YM_GOALS } from "../../shared/data/ymGoals";
 import { astroDicts } from "../../shared/i18n/dict";
 import { createT } from "../../shared/i18n/t";
-import { Button, Container, Section, Typography } from "../../shared/ui/atoms";
+import { Container, Section } from "../../shared/ui/atoms";
 import { SectionHeader } from "../../shared/ui/molecules";
 import { CtaBlock } from "../../shared/ui/organisms/CtaBlock";
 import { AppBar } from "../../widgets/app-bar";
-import { ServiceTabsSection } from "../../widgets/service-ecosystem";
 
 export function getStaticPaths() {
   return [{ params: { lang: "ru" } }, { params: { lang: "en" } }];
@@ -26,18 +20,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const currentLang = lang as "ru" | "en";
 const t = createT(currentLang, astroDicts);
-const services = getFeaturedServices();
-const coverEntries = await Promise.all(
-  services.map(async (service) => {
-    const cover = await getServiceCover(service.slug);
-    return [service.slug, cover] as const;
-  }),
-);
-const serviceCovers = Object.fromEntries(
-  coverEntries.flatMap(([slug, cover]) => (cover ? [[slug, cover] as const] : [])),
-);
-const solutions = getSolutions().map((s) => toHomeSolution(s, getSolutionImage(s.slug)?.src));
-const news = (await getNewsForLang(currentLang)).slice(0, 3).map(toHomeNewsItem);
+const newsColumns = await getHomeNewsColumns(currentLang);
 const meta = resolvePageMeta(currentLang, "/");
 ---
 
@@ -45,54 +28,6 @@ const meta = resolvePageMeta(currentLang, "/");
   <div class="page">
     <AppBar lang={currentLang} client:visible />
     <main class="page-main" itemScope itemType={schemaIri(SCHEMA_TYPE.webPage)}>
-      <Section>
-        <Container>
-          <div
-            style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-block: 32px 48px;"
-          >
-            <Typography variant="h1" component="h1">{currentLang === "ru" ? "Логин ИИ" : "Login AI"}</Typography>
-            <Typography variant="h5" color="textSecondary">
-              {t("home.heroSubtitle")}
-            </Typography>
-            <Typography variant="body1" color="textSecondary">
-              <span style="display: block; max-width: 720px; margin-inline: auto;">
-                {t("home.heroText")}
-              </span>
-            </Typography>
-            <div
-              style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 16px;"
-            >
-              <Button href="#solutions" variant="contained" size="large">
-                {t("home.heroSolutionsCta")}
-              </Button>
-              <Button href="#services" variant="outlined" size="large">
-                {t("home.heroCta")}
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      <ServiceTabsSection
-        services={services}
-        lang={currentLang}
-        images={serviceCovers}
-        alt
-        id="services"
-        client:visible
-      />
-
-      <Section id="solutions">
-        <Container>
-          <SectionHeader
-            eyebrow={t("home.solutionsEyebrow")}
-            title={t("home.solutionsTitle")}
-            subtitle={t("home.solutionsSubtitle")}
-          />
-          <HomeSolutions solutions={solutions} lang={currentLang} client:visible />
-        </Container>
-      </Section>
-
       <Section alt>
         <Container>
           <SectionHeader
@@ -105,7 +40,7 @@ const meta = resolvePageMeta(currentLang, "/");
               variant: "soft",
             }}
           />
-          <HomeNews items={news} lang={currentLang} client:visible />
+          <HomeNews columns={newsColumns} lang={currentLang} />
         </Container>
       </Section>
 

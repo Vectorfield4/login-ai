@@ -97,6 +97,12 @@ export const computer_visionEn = {
         "Yes, inference takes tens of milliseconds per frame. Latency suits conveyors, checkpoints, and checkouts.",
     },
   ],
+  deliverables: [
+    {
+      title: "Evaluation report on the agreed sample",
+      text: "The sample scope, agreed object or defect classes, evaluation results, and cases that require an operator decision.",
+    },
+  ],
   sections: [
     {
       title: "First, decide what counts as a defect",

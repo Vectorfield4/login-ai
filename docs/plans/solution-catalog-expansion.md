@@ -1,6 +1,6 @@
 # Solution catalog expansion
 
-Status: future backlog; not approved for implementation. Extracted from
+Status: Wave 10 approved as planning backlog (LA-10, 2026-12-08), gated by verified precedents. Waves 11–12 remain unapproved. No solution is approved for publication without its precedent and content gates.
 `service-catalog-expansion.md` on 2026-10-21. The current published solution
 catalog is maintained in `src/entities/solution/model/fixtures.ts`; this
 backlog's slugs and pricing assumptions do not describe that catalog.

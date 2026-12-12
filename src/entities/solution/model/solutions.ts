@@ -42,7 +42,16 @@ export interface SolutionTimelineStage {
 export interface SolutionSection {
   title: string;
   items: string[];
+  type: SolutionSectionType;
 }
+
+export type SolutionSectionType =
+  | "impact"
+  | "workflow"
+  | "readiness"
+  | "controls"
+  | "scope"
+  | "capability";
 
 export interface Technology {
   title: string;

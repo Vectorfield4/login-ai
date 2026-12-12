@@ -42,6 +42,10 @@ coverage
 
 # Local data (precedent questionnaires, tag registries, etc.)
 data/
+!src/shared/data/
+!src/shared/data/**
+!src/app/data/
+!src/app/data/**
 
 # Locally linked and CI-imported AI Finance article bundle files.
 /articles/ai-finance/

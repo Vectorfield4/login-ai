@@ -1,6 +1,6 @@
 # Service catalog expansion: linear execution
 
-Status: draft. Companion to `docs/plans/service-catalog-expansion.md`.
+Status: approved planning backlog (LA-9, 2026-12-08). This approves scope and sequencing for planning; each wave retains its gates, and implementation work is created wave by wave.
 Started 2026-10-18.
 
 ## Verdict

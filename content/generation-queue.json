@@ -1582,5 +1582,67 @@
       "display_elements": ["waveform_plate", "text_layout", "timeline_tracks"],
       "composition": "before_after_split"
     }
+  },
+  {
+    "kind": "solution",
+    "slug": "ai-training",
+    "title": "Обучение ИИ для сотрудников",
+    "keywords": [
+      "training",
+      "education",
+      "team",
+      "program",
+      "productivity",
+      "workshop",
+      "planning",
+      "toolkit",
+      "security",
+      "customer"
+    ],
+    "story": "",
+    "topic": "Практическое обучение сотрудников применению ИИ в повседневных рабочих задачах с безопасной проверкой результатов",
+    "object": "команда, учебные сценарии, практические материалы и инструменты ИИ",
+    "visual_config": {
+      "focal_element": "open_training_manual",
+      "environment_glow": "soft_crimson_lesson_glow",
+      "control_layer": [],
+      "display_elements": [
+        "text_layout",
+        "timeline_tracks",
+        "checkmark_dashboard"
+      ],
+      "composition": "review_process"
+    }
+  },
+  {
+    "kind": "solution",
+    "slug": "people-operations",
+    "title": "Аналитика диалогов отдела продаж",
+    "keywords": [
+      "crm",
+      "dataset",
+      "analytics",
+      "text",
+      "team",
+      "feedback",
+      "quality",
+      "customer",
+      "case",
+      "review"
+    ],
+    "story": "",
+    "topic": "Опубликованный кейс LoginAI по анализу диалогов отдела продаж: выгрузки amoCRM, классификация типов диалогов и качества сообщений, темы и возражения по сегментам, 22 сценария продаж",
+    "object": "Выгрузки amoCRM и диалоги отдела продаж, карточки сегментов с темами и возражениями, разметка типов и качества сообщений, подготовленные сценарии продаж",
+    "visual_config": {
+      "focal_element": "linked stack of CRM dialogue cards",
+      "environment_glow": "crimson_dialogue_review_glow",
+      "control_layer": [],
+      "display_elements": [
+        "chat_threads",
+        "text_layout",
+        "data_nodes"
+      ],
+      "composition": "review_process"
+    }
   }
 ]
