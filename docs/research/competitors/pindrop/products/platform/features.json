@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "synthetic-identity-detection",
+                      "name":  "Synthetic identity detection",
+                      "description":  "Выявляет дипфейки, синтетические голоса, ботов и AI-агентов в реальном времени.",
+                      "sourceUrl":  "https://www.pindrop.com/platform"
+                  },
+                  {
+                      "id":  "live-risk-assessment",
+                      "name":  "Live risk assessment",
+                      "description":  "Оценивает риск мошенничества по множеству сигналов во время взаимодействия.",
+                      "sourceUrl":  "https://www.pindrop.com/platform"
+                  },
+                  {
+                      "id":  "continuous-authentication",
+                      "name":  "Continuous authentication",
+                      "description":  "Сопоставляет человека с ранее зарегистрированной идентичностью в ходе взаимодействия.",
+                      "sourceUrl":  "https://www.pindrop.com/platform"
+                  },
+                  {
+                      "id":  "enterprise-governance",
+                      "name":  "Enterprise governance",
+                      "description":  "Поддерживает управление доступом, политиками, данными, отчётами и расследованиями.",
+                      "sourceUrl":  "https://www.pindrop.com/platform"
+                  }
+              ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "passive-caller-authentication",
+      "name": "Passive caller authentication",
+      "description": "Passport проверяет звонящего в фоне на протяжении телефонного взаимодействия, не требуя отдельного действия от клиента.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/multifactor-authentication"
+    },
+    {
+      "id": "continuous-call-verification",
+      "name": "Continuous call verification",
+      "description": "Проверка начинается при подключении звонка и может продолжаться в IVR и на этапе общения с оператором.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/multifactor-authentication"
+    },
+    {
+      "id": "reduced-static-checks",
+      "name": "Reduced reliance on static checks",
+      "description": "Многосигнальная проверка снижает зависимость от одноразовых кодов и контрольных вопросов.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/multifactor-authentication"
+    }
+  ]
+}

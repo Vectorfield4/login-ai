@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "account-takeover-detection",
+      "name": "Account takeover detection",
+      "description": "Выявляет рискованные обращения к уязвимым аккаунтам на протяжении телефонного звонка.",
+      "sourceUrl": "https://www.pindrop.com/industry/insurance"
+    },
+    {
+      "id": "claim-fraud-detection",
+      "name": "False-claim fraud detection",
+      "description": "Помогает обнаруживать мошеннические страховые обращения до того, как они приведут к потерям.",
+      "sourceUrl": "https://www.pindrop.com/industry/insurance"
+    },
+    {
+      "id": "caller-authentication",
+      "name": "Caller authentication",
+      "description": "Пассивно проверяет звонящих до соединения с оператором и помогает сократить время обработки звонка.",
+      "sourceUrl": "https://www.pindrop.com/industry/insurance"
+    },
+    {
+      "id": "deepfake-voice-detection",
+      "name": "Deepfake voice detection",
+      "description": "Обнаруживает синтетический голос в контакт-центре и добавляет сигнал риска к проверке личности.",
+      "sourceUrl": "https://www.pindrop.com/industry/insurance"
+    }
+  ]
+}

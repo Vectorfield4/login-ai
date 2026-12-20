@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "pindrop.industry.insurance",
+  "kind": "industry-solution",
+  "slug": "insurance",
+  "category": "insurance",
+  "name": "Insurance",
+  "description": "Помогает страховым компаниям выявлять риск захвата аккаунтов и мошеннических обращений, пассивно проверять звонящих и обнаруживать дипфейки в контакт-центре.",
+  "url": "https://www.pindrop.com/industry/insurance",
+  "sourceCheckedAt": "2026-12-21",
+  "relatedEntityIds": [
+    "pindrop.product.protect",
+    "pindrop.product.passport",
+    "pindrop.product.pulse-calls",
+    "pindrop.product.pulse-meetings"
+  ]
+}

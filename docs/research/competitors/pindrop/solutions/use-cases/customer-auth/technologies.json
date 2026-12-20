@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "multifactor-authentication",
+      "name": "Multifactor authentication",
+      "category": "authentication",
+      "description": "Проверяет идентичность по нескольким сигналам, доступным во время живого звонка.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/multifactor-authentication"
+    },
+    {
+      "id": "passive-voice-authentication",
+      "name": "Passive voice authentication",
+      "category": "voice-identity",
+      "description": "Сопоставляет голос звонящего с ранее созданным голосовым профилем без отдельной парольной фразы.",
+      "sourceUrl": "https://www.pindrop.com/passport"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "meeting-deepfake-detection",
+                      "name":  "Meeting deepfake detection",
+                      "description":  "Ищет синтетический голос, подменённое видео и другие признаки манипуляции во время встречи.",
+                      "sourceUrl":  "https://www.pindrop.com/pulse-for-meetings"
+                  },
+                  {
+                      "id":  "participant-identity-check",
+                      "name":  "Participant identity check",
+                      "description":  "Сопоставляет голос участника с ожидаемой личностью без отдельного действия пользователя.",
+                      "sourceUrl":  "https://www.pindrop.com/pulse-for-meetings"
+                  },
+                  {
+                      "id":  "location-risk-signals",
+                      "name":  "Location risk signals",
+                      "description":  "Подсвечивает необычное местоположение и возможное использование VPN как контекст риска.",
+                      "sourceUrl":  "https://www.pindrop.com/pulse-for-meetings"
+                  }
+              ]
+}

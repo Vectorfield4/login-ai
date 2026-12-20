@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "pindrop.industry.finance",
+  "kind": "industry-solution",
+  "slug": "finance",
+  "category": "financial-services",
+  "name": "Financial services",
+  "description": "Защищает голосовые звонки и виртуальные встречи финансовых организаций: выявляет мошеннический риск и дипфейки, пассивно проверяет клиентов и сотрудников.",
+  "url": "https://www.pindrop.com/industry/banking-and-finance",
+  "sourceCheckedAt": "2026-12-21",
+  "relatedEntityIds": [
+    "pindrop.product.protect",
+    "pindrop.product.passport",
+    "pindrop.product.pulse-calls",
+    "pindrop.product.pulse-meetings"
+  ]
+}

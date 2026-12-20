@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "patient-member-authentication",
+      "name": "Patient and member authentication",
+      "description": "Проверяет личность звонящего, сохраняя быстрый доступ пациентов и участников программ к обслуживанию.",
+      "sourceUrl": "https://www.pindrop.com/industry/healthcare"
+    },
+    {
+      "id": "ivr-bot-detection",
+      "name": "IVR bot detection",
+      "description": "Выявляет автоматизированные звонки, которые проверяют аккаунты и пытаются пройти IVR-сценарии.",
+      "sourceUrl": "https://www.pindrop.com/industry/healthcare"
+    },
+    {
+      "id": "synthetic-media-detection",
+      "name": "Synthetic voice and video detection",
+      "description": "Обнаруживает синтетические голоса и видео, используемые для имитации пациентов, поставщиков услуг и сотрудников.",
+      "sourceUrl": "https://www.pindrop.com/industry/healthcare"
+    }
+  ]
+}

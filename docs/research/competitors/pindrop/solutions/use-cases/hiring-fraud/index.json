@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "pindrop.use-case.hiring-fraud",
+  "kind": "use-case-solution",
+  "slug": "hiring-fraud",
+  "category": "workforce-security",
+  "name": "Detect hiring fraud",
+  "description": "Pindrop for Hiring связывает проверку сигналов риска кандидата на этапе заявки с верификацией личности и обнаружением дипфейков во время виртуального интервью.",
+  "url": "https://www.pindrop.com/use-cases/catch-fake-job-candidates",
+  "sourceCheckedAt": "2026-12-21",
+  "relatedEntityIds": ["pindrop.product.pulse-meetings"]
+}

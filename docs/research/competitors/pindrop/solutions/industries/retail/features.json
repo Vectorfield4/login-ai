@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "refund-and-loyalty-fraud-detection",
+      "name": "Refund and loyalty fraud detection",
+      "description": "Помогает выявлять попытки получить возвраты и бонусы с использованием украденных данных.",
+      "sourceUrl": "https://www.pindrop.com/industry/retail"
+    },
+    {
+      "id": "automated-caller-detection",
+      "name": "Automated caller detection",
+      "description": "Находит автоматизированных или AI-звонящих и помогает решать, пропустить, заблокировать или перенаправить такой вызов.",
+      "sourceUrl": "https://www.pindrop.com/industry/retail"
+    },
+    {
+      "id": "passive-customer-authentication",
+      "name": "Passive customer authentication",
+      "description": "Проверяет клиента в фоне, чтобы сократить время разговора и нагрузку на операторов.",
+      "sourceUrl": "https://www.pindrop.com/industry/retail"
+    }
+  ]
+}

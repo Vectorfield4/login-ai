@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "pindrop.use-case.fraud-risk",
+  "kind": "use-case-solution",
+  "slug": "fraud-risk",
+  "category": "customer-security",
+  "name": "Detect fraud and risk",
+  "description": "Выявляет риск мошенничества в звонках контакт-центра по голосовым, устройственным, поведенческим и сетевым сигналам; поддерживает повторную оценку прошлых звонков.",
+  "url": "https://www.pindrop.com/use-cases/risk-detection",
+  "sourceCheckedAt": "2026-12-21",
+  "relatedEntityIds": [
+    "pindrop.product.protect",
+    "pindrop.product.fraud-assist"
+  ]
+}

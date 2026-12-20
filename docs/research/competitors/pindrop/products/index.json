@@ -1,0 +1,15 @@
+{
+    "schemaVersion":  1,
+    "kind":  "products",
+    "count":  8,
+    "entities":  [
+                     "platform/index.json",
+                     "pulse-meetings/index.json",
+                     "pulse-calls/index.json",
+                     "botstopper/index.json",
+                     "protect/index.json",
+                     "fraud-assist/index.json",
+                     "passport/index.json",
+                     "vericall/index.json"
+                 ]
+}

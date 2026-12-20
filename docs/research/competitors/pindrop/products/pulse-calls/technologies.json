@@ -1,0 +1,19 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "synthetic-speech-analysis",
+                      "name":  "Synthetic speech analysis",
+                      "category":  "audio-analysis",
+                      "description":  "Анализирует аудио в реальном времени на признаки речи, созданной или изменённой ИИ.",
+                      "sourceUrl":  "https://www.pindrop.com/pulse-for-contact-centers"
+                  },
+                  {
+                      "id":  "liveness-detection",
+                      "name":  "Liveness detection",
+                      "category":  "identity-analysis",
+                      "description":  "Помогает оценить, говорит ли в звонке живой человек или синтетический голос.",
+                      "sourceUrl":  "https://www.pindrop.com/pulse-for-contact-centers"
+                  }
+              ]
+}

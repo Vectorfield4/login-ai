@@ -1,0 +1,19 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "ai-investigation-agent",
+                      "name":  "AI investigation agent",
+                      "category":  "investigation-automation",
+                      "description":  "Автоматизирует подготовительные действия при разборе телефонного fraud-case.",
+                      "sourceUrl":  "https://www.pindrop.com/pindrop-protect/fraud-assist"
+                  },
+                  {
+                      "id":  "automatic-speech-recognition",
+                      "name":  "Automatic Speech Recognition",
+                      "category":  "speech-processing",
+                      "description":  "Использует ASR для обработки речи и поддержки многоязычных сводок.",
+                      "sourceUrl":  "https://www.pindrop.com/pindrop-protect/fraud-assist"
+                  }
+              ]
+}

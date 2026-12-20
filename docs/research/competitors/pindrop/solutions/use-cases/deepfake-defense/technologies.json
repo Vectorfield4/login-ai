@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "audio-deepfake-analysis",
+      "name": "Audio deepfake analysis",
+      "category": "synthetic-media-detection",
+      "description": "Анализирует живую речь на признаки синтетического, клонированного или изменённого аудио.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/audio-deepfake-detection"
+    },
+    {
+      "id": "multimodal-deepfake-analysis",
+      "name": "Multimodal deepfake analysis",
+      "category": "synthetic-media-detection",
+      "description": "Проверяет аудио и видео виртуальной встречи на признаки синтетической речи, сгенерированных лиц и подмены изображения.",
+      "sourceUrl": "https://www.pindrop.com/pulse-for-meetings"
+    },
+    {
+      "id": "liveness-detection",
+      "name": "Liveness detection",
+      "category": "identity-verification",
+      "description": "Помогает определить, участвует ли в звонке или встрече живой человек, а не синтетическая запись или голос.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/audio-deepfake-detection"
+    }
+  ]
+}

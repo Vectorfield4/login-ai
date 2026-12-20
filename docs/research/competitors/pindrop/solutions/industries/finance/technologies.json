@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "voice-device-behavior-metadata-analysis",
+      "name": "Voice, device, behavior, and metadata analysis",
+      "category": "signal-analysis",
+      "description": "Совмещает голосовые, устройственные, поведенческие и метаданные сигналы для оценки риска взаимодействия.",
+      "sourceUrl": "https://www.pindrop.com/industry/banking-and-finance"
+    },
+    {
+      "id": "audio-video-deepfake-analysis",
+      "name": "Audio and video deepfake analysis",
+      "category": "deepfake-detection",
+      "description": "Анализирует звук и видео встречи для выявления синтетических медиа.",
+      "sourceUrl": "https://www.pindrop.com/industry/banking-and-finance"
+    }
+  ]
+}

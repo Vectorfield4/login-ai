@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "kind": "industry-solutions",
+  "count": 4,
+  "entities": [
+    "finance/index.json",
+    "healthcare/index.json",
+    "insurance/index.json",
+    "retail/index.json"
+  ]
+}

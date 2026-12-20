@@ -1,0 +1,15 @@
+{
+    "schemaVersion":  1,
+    "id":  "pindrop.product.pulse-meetings",
+    "kind":  "product",
+    "slug":  "pulse-meetings",
+    "category":  "synthetic-engine",
+    "name":  "Pindrop Pulse® for Meetings",
+    "description":  "Защищает виртуальные встречи от дипфейков и подмены участников, анализируя аудио, видео, голосовую идентичность и сигналы местоположения.",
+    "url":  "https://www.pindrop.com/pulse-for-meetings",
+    "sourceCheckedAt":  "2026-12-21",
+    "availability":  "standard",
+    "relatedEntityIds":  [
+                             "pindrop.product.pulse-calls"
+                         ]
+}

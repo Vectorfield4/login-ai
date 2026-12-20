@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "multimodal-audio-video-analysis",
+      "name": "Multimodal audio and video analysis",
+      "category": "synthetic-media-detection",
+      "description": "Оценивает аудио и видео встречи на признаки клонированной речи, сгенерированного аватара, подмены лица и других манипуляций.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/multimodal-deepfake-detection"
+    },
+    {
+      "id": "passive-voice-authentication",
+      "name": "Passive voice authentication",
+      "category": "voice-identity",
+      "description": "Проверяет соответствие голоса ожидаемому участнику во время обычного разговора.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/multimodal-deepfake-detection"
+    },
+    {
+      "id": "location-intelligence",
+      "name": "Location intelligence",
+      "category": "location-risk",
+      "description": "Выявляет неожиданное местоположение и возможное использование VPN как контекст для оценки встречи.",
+      "sourceUrl": "https://www.pindrop.com/pulse-for-meetings"
+    }
+  ]
+}

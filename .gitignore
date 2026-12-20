@@ -43,6 +43,7 @@ public/stylex.css
 
 # Local data (precedent questionnaires, tag registries, etc.)
 data/
+/.worktrees/
 !src/shared/data/
 !src/shared/data/**
 !src/app/data/

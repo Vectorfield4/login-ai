@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "resume-risk-review",
+      "name": "AI resume risk review",
+      "description": "Анализирует резюме и выделяет возможные аномалии или признаки риска до интервью.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/catch-fake-job-candidates"
+    },
+    {
+      "id": "candidate-meeting-verification",
+      "name": "Candidate meeting verification",
+      "description": "Pulse for Meetings проверяет участника интервью в реальном времени и помогает выявлять прокси-кандидатов и подмену личности.",
+      "sourceUrl": "https://www.pindrop.com/pulse-for-meetings"
+    },
+    {
+      "id": "hiring-platform-workflow",
+      "name": "Hiring platform workflow integration",
+      "description": "Страница решения описывает интеграцию сигналов проверки в рабочий процесс найма и ATS.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/catch-fake-job-candidates"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "human-machine-classification",
+                      "name":  "Human-machine classification",
+                      "category":  "caller-detection",
+                      "description":  "Классифицирует звонящего как человека или автоматизированную систему по сигналам звонка.",
+                      "sourceUrl":  "https://www.pindrop.com/botstopper"
+                  },
+                  {
+                      "id":  "ai-voice-matching",
+                      "name":  "AI voice matching",
+                      "category":  "voice-intelligence",
+                      "description":  "Сопоставляет обнаруженные AI-голоса с зарегистрированными голосами консорциума.",
+                      "sourceUrl":  "https://www.pindrop.com/botstopper"
+                  }
+              ]
+}

@@ -1,0 +1,33 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "voice-analysis",
+                      "name":  "Voice analysis",
+                      "category":  "authentication",
+                      "description":  "Создаёт и сопоставляет голосовой профиль звонящего.",
+                      "sourceUrl":  "https://www.pindrop.com/passport"
+                  },
+                  {
+                      "id":  "phoneprinting",
+                      "name":  "Phoneprinting® technology",
+                      "category":  "device-and-call-analysis",
+                      "description":  "Анализирует не голосовые аудиосигнатуры и аномалии звонка.",
+                      "sourceUrl":  "https://www.pindrop.com/passport"
+                  },
+                  {
+                      "id":  "toneprinting",
+                      "name":  "Toneprinting® technology",
+                      "category":  "device-and-call-analysis",
+                      "description":  "Учитывает сигналы нажатия клавиш и устройства при проверке звонка.",
+                      "sourceUrl":  "https://www.pindrop.com/passport"
+                  },
+                  {
+                      "id":  "behavior-and-risk-analysis",
+                      "name":  "Behavior and risk analysis",
+                      "category":  "risk-analysis",
+                      "description":  "Добавляет поведенческие и риск-сигналы к непрерывной проверке звонящего.",
+                      "sourceUrl":  "https://www.pindrop.com/passport"
+                  }
+              ]
+}

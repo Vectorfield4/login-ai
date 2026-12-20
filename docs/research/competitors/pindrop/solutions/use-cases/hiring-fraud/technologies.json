@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "ai-resume-analysis",
+      "name": "AI resume analysis",
+      "category": "candidate-risk-analysis",
+      "description": "Проверяет материалы кандидата на сигналы риска до проведения интервью.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/catch-fake-job-candidates"
+    },
+    {
+      "id": "meeting-deepfake-detection",
+      "name": "Meeting deepfake detection",
+      "category": "synthetic-media-detection",
+      "description": "Анализирует звук и видео виртуального интервью на признаки дипфейка и подмены участника.",
+      "sourceUrl": "https://www.pindrop.com/pulse-for-meetings"
+    }
+  ]
+}

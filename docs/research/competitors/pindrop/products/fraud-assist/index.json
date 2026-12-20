@@ -1,0 +1,15 @@
+{
+    "schemaVersion":  1,
+    "id":  "pindrop.product.fraud-assist",
+    "kind":  "product",
+    "slug":  "fraud-assist",
+    "category":  "risk-engine",
+    "name":  "Fraud Assist",
+    "description":  "Дополнение к Pindrop Protect для расследования телефонного мошенничества: собирает материалы по делу, суммирует звонки и формирует заметки для аналитика.",
+    "url":  "https://www.pindrop.com/pindrop-protect/fraud-assist",
+    "sourceCheckedAt":  "2026-12-21",
+    "availability":  "optional-add-on",
+    "relatedEntityIds":  [
+                             "pindrop.product.protect"
+                         ]
+}

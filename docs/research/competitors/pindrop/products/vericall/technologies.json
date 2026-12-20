@@ -1,0 +1,26 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "ani-analysis",
+                      "name":  "ANI analysis",
+                      "category":  "call-metadata",
+                      "description":  "Оценивает номер и метаданные входящего вызова для проверки идентификатора звонящего.",
+                      "sourceUrl":  "https://www.pindrop.com/passport/vericall-technology"
+                  },
+                  {
+                      "id":  "stir-shaken",
+                      "name":  "STIR/SHAKEN",
+                      "category":  "call-authentication",
+                      "description":  "Использует данные STIR/SHAKEN как один из сигналов проверки звонка.",
+                      "sourceUrl":  "https://www.pindrop.com/passport/vericall-technology"
+                  },
+                  {
+                      "id":  "carrier-metadata",
+                      "name":  "Carrier metadata",
+                      "category":  "call-metadata",
+                      "description":  "Учитывает данные оператора и IXC при оценке ANI и риска подмены номера.",
+                      "sourceUrl":  "https://www.pindrop.com/passport/vericall-technology"
+                  }
+              ]
+}

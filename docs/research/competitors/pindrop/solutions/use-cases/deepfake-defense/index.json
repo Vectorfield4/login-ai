@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "pindrop.use-case.deepfake-defense",
+  "kind": "use-case-solution",
+  "slug": "deepfake-defense",
+  "category": "customer-security",
+  "name": "Defend against deepfakes",
+  "description": "Выявляет синтетические и клонированные голоса в звонках и признаки аудио- и видеодипфейков во время виртуальных встреч.",
+  "url": "https://www.pindrop.com/use-cases/audio-deepfake-detection",
+  "sourceCheckedAt": "2026-12-21",
+  "relatedEntityIds": [
+    "pindrop.product.pulse-calls",
+    "pindrop.product.pulse-meetings"
+  ]
+}

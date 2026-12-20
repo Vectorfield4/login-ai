@@ -1,0 +1,21 @@
+{
+    "schemaVersion":  1,
+    "id":  "pindrop.platform",
+    "kind":  "platform",
+    "slug":  "platform",
+    "category":  "identity-trust-platform",
+    "name":  "The Pindrop Platform",
+    "description":  "Платформа для проверки идентичности в реальном времени: помогает определить синтетическую, рискованную или ранее известную личность в голосовых, видео- и цифровых взаимодействиях.",
+    "url":  "https://www.pindrop.com/platform",
+    "sourceCheckedAt":  "2026-12-21",
+    "availability":  "platform",
+    "relatedEntityIds":  [
+                             "pindrop.product.pulse-meetings",
+                             "pindrop.product.pulse-calls",
+                             "pindrop.product.botstopper",
+                             "pindrop.product.protect",
+                             "pindrop.product.fraud-assist",
+                             "pindrop.product.passport",
+                             "pindrop.product.vericall"
+                         ]
+}

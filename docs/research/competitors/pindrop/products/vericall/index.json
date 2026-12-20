@@ -1,0 +1,15 @@
+{
+    "schemaVersion":  1,
+    "id":  "pindrop.product.vericall",
+    "kind":  "product",
+    "slug":  "vericall",
+    "category":  "authentication-engine",
+    "name":  "VeriCall® Technology",
+    "description":  "Проверяет номер звонящего (ANI) и выявляет риск подмены номера, чтобы доверенные звонки можно было обслуживать с меньшим трением.",
+    "url":  "https://www.pindrop.com/passport/vericall-technology",
+    "sourceCheckedAt":  "2026-12-21",
+    "availability":  "optional-add-on-or-standalone",
+    "relatedEntityIds":  [
+                             "pindrop.product.passport"
+                         ]
+}

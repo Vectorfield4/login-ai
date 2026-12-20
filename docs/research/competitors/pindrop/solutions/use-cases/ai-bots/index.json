@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "pindrop.use-case.ai-bots",
+  "kind": "use-case-solution",
+  "slug": "ai-bots",
+  "category": "ai-agent-traffic",
+  "name": "Detect AI bots and agents",
+  "description": "Определяет автоматизированных и AI-звонящих в контакт-центре, чтобы команда могла выбрать способ маршрутизации и обработки трафика.",
+  "url": "https://www.pindrop.com/use-cases/ai-bot-detection",
+  "sourceCheckedAt": "2026-12-21",
+  "relatedEntityIds": [
+    "pindrop.product.botstopper",
+    "pindrop.product.pulse-calls"
+  ]
+}

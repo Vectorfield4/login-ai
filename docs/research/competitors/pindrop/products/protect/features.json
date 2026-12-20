@@ -1,0 +1,23 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "real-time-risk-assessment",
+                      "name":  "Real-time risk assessment",
+                      "description":  "Оценивает звонок по сигналам голоса, устройства, поведения и сети во время взаимодействия.",
+                      "sourceUrl":  "https://www.pindrop.com/protect"
+                  },
+                  {
+                      "id":  "ivr-and-agent-scoring",
+                      "name":  "IVR and agent scoring",
+                      "description":  "Передаёт контекст риска на этапах автоматического меню и общения с оператором.",
+                      "sourceUrl":  "https://www.pindrop.com/protect"
+                  },
+                  {
+                      "id":  "fraud-lookback",
+                      "name":  "Fraud look-back",
+                      "description":  "Повторно анализирует предыдущие звонки с учётом обновившейся информации о мошенничестве.",
+                      "sourceUrl":  "https://www.pindrop.com/protect"
+                  }
+              ]
+}

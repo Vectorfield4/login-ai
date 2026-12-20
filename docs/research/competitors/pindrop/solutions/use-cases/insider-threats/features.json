@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "live-meeting-impersonation-detection",
+      "name": "Live meeting impersonation detection",
+      "description": "Ищет синтетический голос, замену изображения и другие признаки подмены участника на протяжении встречи.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/multimodal-deepfake-detection"
+    },
+    {
+      "id": "participant-identity-context",
+      "name": "Participant identity context",
+      "description": "Сопоставляет голос участника с ожидаемой личностью и добавляет контекст риска местоположения.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/multimodal-deepfake-detection"
+    },
+    {
+      "id": "high-trust-workflow-coverage",
+      "name": "High-trust workflow coverage",
+      "description": "Решение описывает применение при удалённом найме, встречах руководителей и финансовых согласованиях.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/multimodal-deepfake-detection"
+    }
+  ]
+}

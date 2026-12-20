@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "voice-signal-analysis",
+      "name": "Voice signal analysis",
+      "category": "voice-analysis",
+      "description": "Анализирует характеристики звонка, чтобы различать живую речь, синтетическую речь и автоматизированный вызов.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/ai-bot-detection"
+    },
+    {
+      "id": "ai-voice-consortium",
+      "name": "Pindrop AI Voice Consortium",
+      "category": "voice-intelligence",
+      "description": "Сверяет AI-голоса с базой зарегистрированных голосов, описанной Pindrop для BotStopper.",
+      "sourceUrl": "https://www.pindrop.com/botstopper"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://login-ai.local/schemas/pindrop/catalog.schema.json",
+  "title": "Pindrop competitor catalog index",
+  "type": "object",
+  "required": ["schemaVersion", "name", "url", "sourceCheckedAt", "counts", "groups"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "name": { "const": "Pindrop" },
+    "url": { "type": "string", "format": "uri" },
+    "sourceCheckedAt": { "type": "string", "format": "date" },
+    "counts": {
+      "type": "object",
+      "required": ["products", "namedProductsAndAddOns", "industrySolutions", "useCaseSolutions"],
+      "properties": {
+        "products": { "type": "integer", "minimum": 1 },
+        "namedProductsAndAddOns": { "type": "integer", "minimum": 1 },
+        "industrySolutions": { "type": "integer", "minimum": 1 },
+        "useCaseSolutions": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "groups": {
+      "type": "object",
+      "required": ["products", "industrySolutions", "useCaseSolutions"],
+      "properties": {
+        "products": { "const": "./products/index.json" },
+        "industrySolutions": { "const": "./solutions/industries/index.json" },
+        "useCaseSolutions": { "const": "./solutions/use-cases/index.json" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

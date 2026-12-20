@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "live-risk-scoring",
+      "name": "Live risk scoring",
+      "description": "Оценивает риск на этапах IVR и общения с оператором, чтобы добавить контекст к маршрутизации, проверке и эскалации.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/risk-detection"
+    },
+    {
+      "id": "continuous-lookback",
+      "name": "Continuous look-back",
+      "description": "Повторно оценивает прошлые звонки при поступлении новой информации о мошенничестве и помогает находить ранее неочевидные связи.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/risk-detection"
+    },
+    {
+      "id": "fraud-case-investigation",
+      "name": "Fraud case investigation",
+      "description": "Fraud Assist собирает данные по звонку и сигналы риска для работы с расследованиями.",
+      "sourceUrl": "https://www.pindrop.com/pindrop-protect/fraud-assist"
+    }
+  ]
+}

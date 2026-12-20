@@ -1,0 +1,23 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "passive-caller-authentication",
+                      "name":  "Passive caller authentication",
+                      "description":  "Проверяет клиента в фоне без обязательного ввода PIN или произнесения фиксированной фразы.",
+                      "sourceUrl":  "https://www.pindrop.com/passport"
+                  },
+                  {
+                      "id":  "continuous-call-verification",
+                      "name":  "Continuous call verification",
+                      "description":  "Продолжает оценивать идентичность звонящего от соединения до этапа оператора.",
+                      "sourceUrl":  "https://www.pindrop.com/passport"
+                  },
+                  {
+                      "id":  "friction-reduction",
+                      "name":  "Friction reduction",
+                      "description":  "Позволяет сократить использование статических вопросов и одноразовых кодов для проверки звонящего.",
+                      "sourceUrl":  "https://www.pindrop.com/passport"
+                  }
+              ]
+}

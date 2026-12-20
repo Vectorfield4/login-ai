@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "call-summaries",
+                      "name":  "Call summaries",
+                      "description":  "Создаёт краткие сводки звонков с контекстом намерения и результата обращения.",
+                      "sourceUrl":  "https://www.pindrop.com/pindrop-protect/fraud-assist"
+                  },
+                  {
+                      "id":  "centralized-case-evidence",
+                      "name":  "Centralized case evidence",
+                      "description":  "Собирает данные звонка, сигналы риска и связанную активность в одном месте.",
+                      "sourceUrl":  "https://www.pindrop.com/pindrop-protect/fraud-assist"
+                  },
+                  {
+                      "id":  "automatic-case-notes",
+                      "name":  "Automatic case notes",
+                      "description":  "Готовит заметки по делу, сокращая ручную работу аналитика.",
+                      "sourceUrl":  "https://www.pindrop.com/pindrop-protect/fraud-assist"
+                  },
+                  {
+                      "id":  "multilingual-case-summaries",
+                      "name":  "Multilingual case summaries",
+                      "description":  "Формирует англоязычное резюме многоязычного звонка.",
+                      "sourceUrl":  "https://www.pindrop.com/pindrop-protect/fraud-assist"
+                  }
+              ]
+}

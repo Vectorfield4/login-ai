@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "kind": "use-case-solutions",
+  "count": 6,
+  "entities": [
+    "fraud-risk/index.json",
+    "customer-auth/index.json",
+    "deepfake-defense/index.json",
+    "hiring-fraud/index.json",
+    "insider-threats/index.json",
+    "ai-bots/index.json"
+  ]
+}

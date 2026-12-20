@@ -1,0 +1,17 @@
+{
+    "schemaVersion":  1,
+    "id":  "pindrop.product.protect",
+    "kind":  "product",
+    "slug":  "protect",
+    "category":  "risk-engine",
+    "name":  "Pindrop® Protect",
+    "description":  "Оценивает риск мошенничества на протяжении звонка и может повторно пересчитывать риск прошлых звонков при появлении новой информации.",
+    "url":  "https://www.pindrop.com/protect",
+    "sourceCheckedAt":  "2026-12-21",
+    "availability":  "standard",
+    "relatedEntityIds":  [
+                             "pindrop.product.fraud-assist",
+                             "pindrop.product.pulse-calls",
+                             "pindrop.product.passport"
+                         ]
+}

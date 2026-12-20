@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "Pindrop",
+  "url": "https://www.pindrop.com/",
+  "sourceCheckedAt": "2026-12-21",
+  "counts": {
+    "products": 8,
+    "namedProductsAndAddOns": 7,
+    "industrySolutions": 4,
+    "useCaseSolutions": 6
+  },
+  "groups": {
+    "products": "./products/index.json",
+    "industrySolutions": "./solutions/industries/index.json",
+    "useCaseSolutions": "./solutions/use-cases/index.json"
+  }
+}

@@ -1,0 +1,23 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "live-audio-deepfake-detection",
+                      "name":  "Live audio deepfake detection",
+                      "description":  "Проверяет голос в текущем звонке на признаки синтетической или клонированной речи.",
+                      "sourceUrl":  "https://www.pindrop.com/pulse-for-contact-centers"
+                  },
+                  {
+                      "id":  "ivr-and-agent-coverage",
+                      "name":  "IVR and agent coverage",
+                      "description":  "Передаёт сигнал о синтетическом голосе на этапах IVR и общения с оператором.",
+                      "sourceUrl":  "https://www.pindrop.com/pulse-for-contact-centers"
+                  },
+                  {
+                      "id":  "risk-context",
+                      "name":  "Risk context",
+                      "description":  "Добавляет сигнал синтетического голоса к решениям об аутентификации, маршрутизации и проверке звонка.",
+                      "sourceUrl":  "https://www.pindrop.com/pulse-for-contact-centers"
+                  }
+              ]
+}

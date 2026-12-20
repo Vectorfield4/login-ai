@@ -1,0 +1,23 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "ani-validation",
+                      "name":  "ANI validation",
+                      "description":  "Проверяет достоверность ANI каждого входящего звонка в реальном времени.",
+                      "sourceUrl":  "https://www.pindrop.com/passport/vericall-technology"
+                  },
+                  {
+                      "id":  "spoof-detection",
+                      "name":  "Spoof detection",
+                      "description":  "Помечает звонки с признаками подмены caller ID и передаёт контекст риска.",
+                      "sourceUrl":  "https://www.pindrop.com/passport/vericall-technology"
+                  },
+                  {
+                      "id":  "step-up-authentication",
+                      "name":  "Step-up authentication",
+                      "description":  "Позволяет применять дополнительную проверку к звонкам, которым требуется усиленный контроль.",
+                      "sourceUrl":  "https://www.pindrop.com/passport/vericall-technology"
+                  }
+              ]
+}

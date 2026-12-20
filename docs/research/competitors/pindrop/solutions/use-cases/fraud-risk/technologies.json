@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "voice-device-behavior-network-analysis",
+      "name": "Voice, device, behavior, and network analysis",
+      "category": "risk-signals",
+      "description": "Совместный анализ голосовых, устройственных, поведенческих и сетевых сигналов звонка.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/risk-detection"
+    },
+    {
+      "id": "fraud-intelligence-lookback",
+      "name": "Fraud intelligence look-back",
+      "category": "risk-analysis",
+      "description": "Применение обновлённой информации о мошенничестве к ранее обработанным звонкам.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/risk-detection"
+    }
+  ]
+}

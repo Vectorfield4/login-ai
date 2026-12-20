@@ -1,0 +1,23 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "human-or-machine-detection",
+                      "name":  "Human or machine detection",
+                      "description":  "Определяет, взаимодействует ли с контакт-центром человек или автоматизированный звонящий.",
+                      "sourceUrl":  "https://www.pindrop.com/botstopper"
+                  },
+                  {
+                      "id":  "ai-voice-consortium-matching",
+                      "name":  "AI voice consortium matching",
+                      "description":  "Сверяет обнаруженные AI-голоса с зарегистрированными голосами в AI Voice Consortium Pindrop.",
+                      "sourceUrl":  "https://www.pindrop.com/botstopper"
+                  },
+                  {
+                      "id":  "traffic-handling-signal",
+                      "name":  "Traffic handling signal",
+                      "description":  "Передаёт команде сигнал для выбора дальнейшей обработки автоматизированного трафика.",
+                      "sourceUrl":  "https://www.pindrop.com/botstopper"
+                  }
+              ]
+}

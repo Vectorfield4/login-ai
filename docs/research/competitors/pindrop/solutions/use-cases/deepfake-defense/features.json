@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "live-synthetic-audio-detection",
+      "name": "Live synthetic audio detection",
+      "description": "Анализирует голос в ходе звонка и передаёт сигнал о синтетической или клонированной речи.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/audio-deepfake-detection"
+    },
+    {
+      "id": "meeting-audio-video-analysis",
+      "name": "Meeting audio and video analysis",
+      "description": "Pulse for Meetings анализирует звук и видео встречи на признаки дипфейков и подмены участников.",
+      "sourceUrl": "https://www.pindrop.com/pulse-for-meetings"
+    },
+    {
+      "id": "risk-context-for-existing-controls",
+      "name": "Risk context for existing controls",
+      "description": "Сигнал обнаружения дипфейка можно учитывать вместе с проверкой клиента и оценкой риска.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/audio-deepfake-detection"
+    }
+  ]
+}

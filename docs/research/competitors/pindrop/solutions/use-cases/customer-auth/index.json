@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "pindrop.use-case.customer-auth",
+  "kind": "use-case-solution",
+  "slug": "customer-auth",
+  "category": "customer-security",
+  "name": "Authenticate customers",
+  "description": "Пассивно проверяет личность клиента в ходе телефонного взаимодействия, используя несколько сигналов, чтобы сократить зависимость от статических вопросов и одноразовых кодов.",
+  "url": "https://www.pindrop.com/use-cases/multifactor-authentication",
+  "sourceCheckedAt": "2026-12-21",
+  "relatedEntityIds": [
+    "pindrop.product.passport",
+    "pindrop.product.vericall"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "multisignal-fraud-analysis",
+                      "name":  "Multi-signal fraud analysis",
+                      "category":  "risk-analysis",
+                      "description":  "Сочетает анализ голоса, устройства, поведения, сетевых и метаданных сигналов.",
+                      "sourceUrl":  "https://www.pindrop.com/protect"
+                  },
+                  {
+                      "id":  "continuous-call-scoring",
+                      "name":  "Continuous call scoring",
+                      "category":  "risk-analysis",
+                      "description":  "Пересматривает оценку прошлых звонков по мере обновления fraud intelligence.",
+                      "sourceUrl":  "https://www.pindrop.com/protect"
+                  },
+                  {
+                      "id":  "fraud-intelligence-network",
+                      "name":  "Pindrop Intelligence Network",
+                      "category":  "fraud-intelligence",
+                      "description":  "Использует общие сведения о подтверждённых мошеннических звонках из сети Pindrop.",
+                      "sourceUrl":  "https://www.pindrop.com/protect"
+                  }
+              ]
+}

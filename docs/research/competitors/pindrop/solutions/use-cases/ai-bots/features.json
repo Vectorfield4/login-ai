@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "human-or-machine-detection",
+      "name": "Human-or-machine detection",
+      "description": "Определяет, является ли входящий вызов человеческим или автоматизированным, в реальном времени.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/ai-bot-detection"
+    },
+    {
+      "id": "ai-voice-consortium-matching",
+      "name": "AI voice consortium matching",
+      "description": "Сопоставляет обнаруженные AI-голоса с зарегистрированными голосами консорциума Pindrop.",
+      "sourceUrl": "https://www.pindrop.com/botstopper"
+    },
+    {
+      "id": "bot-traffic-handling-signal",
+      "name": "Bot traffic handling signal",
+      "description": "Передаёт организации сигнал, чтобы она могла решить, пропустить, перенаправить или ограничить автоматизированный трафик.",
+      "sourceUrl": "https://www.pindrop.com/use-cases/ai-bot-detection"
+    }
+  ]
+}

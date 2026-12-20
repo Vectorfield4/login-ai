@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "fraud-risk-scoring",
+      "name": "Fraud and risk scoring",
+      "description": "Оценивает риск взаимодействия и помогает обнаруживать захват аккаунта в контакт-центре.",
+      "sourceUrl": "https://www.pindrop.com/industry/banking-and-finance"
+    },
+    {
+      "id": "passive-caller-authentication",
+      "name": "Passive caller authentication",
+      "description": "Проверяет клиентов и сотрудников в реальном времени без прерывания разговора.",
+      "sourceUrl": "https://www.pindrop.com/industry/banking-and-finance"
+    },
+    {
+      "id": "meeting-deepfake-detection",
+      "name": "Meeting deepfake detection",
+      "description": "Выявляет синтетические аудио и видео в виртуальных встречах и подсвечивает сигналы риска местоположения.",
+      "sourceUrl": "https://www.pindrop.com/industry/banking-and-finance"
+    }
+  ]
+}

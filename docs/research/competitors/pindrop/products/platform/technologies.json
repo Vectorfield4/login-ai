@@ -1,0 +1,19 @@
+{
+    "schemaVersion":  1,
+    "items":  [
+                  {
+                      "id":  "multisignal-identity-analysis",
+                      "name":  "Multi-signal identity analysis",
+                      "category":  "identity-analysis",
+                      "description":  "Объединяет контекст голосовых, поведенческих, сетевых и устройственных сигналов для оценки идентичности и риска.",
+                      "sourceUrl":  "https://www.pindrop.com/platform"
+                  },
+                  {
+                      "id":  "continuous-identity-verification",
+                      "name":  "Continuous identity verification",
+                      "category":  "authentication",
+                      "description":  "Переоценивает сигналы идентичности на протяжении реального взаимодействия.",
+                      "sourceUrl":  "https://www.pindrop.com/platform"
+                  }
+              ]
+}
