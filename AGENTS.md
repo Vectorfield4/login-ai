@@ -53,6 +53,15 @@ Radix Dialog + GSAP + Vitest 3 + Testing Library + Biome 2 + Storybook 9.
 10. Always commit completed, authorized changes before handing them back. Stage
     only files and hunks for the current task; leave unrelated worktree changes
     unstaged. Use a prefix accepted by `scripts/commit-convention.mjs`.
+11. Published-page copy is frozen after its first production publication. Finish
+    all wording before release. Do not change headings, body copy, CTA or link
+    labels, page titles/descriptions, or other visible/search-facing text on a
+    published page, including typo fixes and paraphrases, unless the user gives
+    an explicit new instruction. Independently sourced dynamic facts may update
+    only through a defined component with a named source of truth, owner, and
+    update contract; they must not rewrite the frozen copy. This is a
+    conservative project SEO-risk policy based on observed ranking sensitivity,
+    not a claim that Yandex forbids edits or applies a universal character limit.
 
 ## Layout
 
