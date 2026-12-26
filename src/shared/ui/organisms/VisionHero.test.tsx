@@ -148,6 +148,29 @@ describe("VisionHero", () => {
     expect(video).toHaveAttribute("src", visionScenes[0].film?.mobile);
   });
 
+  it("при повороте сохраняет позицию в главе, но не возвращает читателя от новостей", () => {
+    const refresh = vi.fn();
+    scroll.create.mockReturnValue({ start: 0, end: 1400, kill: scroll.kill, refresh });
+    const jump = vi.spyOn(window, "scrollTo");
+    const { container, chapters, unmount } = home();
+    const track = container.querySelector("#vision")?.firstElementChild as HTMLElement;
+    vi.spyOn(window, "innerHeight", "get").mockReturnValue(390);
+    const y = vi.spyOn(window, "scrollY", "get").mockReturnValue(700);
+    vi.spyOn(track, "getBoundingClientRect").mockReturnValue(new DOMRect(0, -700, 844, 1000));
+    fireEvent.click(chapters[1]);
+    jump.mockClear();
+    fireEvent(window, new Event("resize"));
+    expect(jump).toHaveBeenCalledWith({ top: 305, behavior: "instant" });
+    expect(refresh).toHaveBeenCalledOnce();
+    y.mockReturnValue(1550);
+    fireEvent(window, new Event("resize"));
+    expect(jump).toHaveBeenCalledOnce();
+    unmount();
+    y.mockReturnValue(700);
+    fireEvent(window, new Event("resize"));
+    expect(jump).toHaveBeenCalledOnce();
+  });
+
   it("кадрирует диалог вертикально и сохраняет время при повороте телефона", () => {
     const match = window.matchMedia;
     const events = new EventTarget();

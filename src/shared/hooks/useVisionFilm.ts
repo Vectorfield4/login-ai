@@ -54,6 +54,23 @@ export function useVisionChapters(scenes: VisionScene[]) {
             onRefresh: select,
           });
     };
+    // A rotation changes the length of the sticky track. Preserve the point
+    // in the shot before ScrollTrigger samples the old scroll offset against
+    // the new height. Once the reader reaches the news, leave scrolling alone.
+    const keepChapter = () => {
+      const stepper = trigger.current;
+      if (!stepper) return;
+      const length = stepper.end - stepper.start;
+      const offset = window.scrollY - stepper.start;
+      if (length <= 0 || offset < 0 || offset > length + 1) return;
+      const bounds = element.getBoundingClientRect();
+      const resized = bounds.height - window.innerHeight;
+      if (resized <= 0 || Math.abs(resized - length) < 1) return;
+      const progress = Math.min(1, offset / length);
+      const top = window.scrollY + bounds.top + progress * resized;
+      window.scrollTo({ top, behavior: "instant" });
+      stepper.refresh();
+    };
     const followLink = () => {
       const chapter = scenes.findIndex(({ slug }) => location.hash === `#${slug}`);
       if (chapter >= 0) goTo(chapter);
@@ -67,9 +84,11 @@ export function useVisionChapters(scenes: VisionScene[]) {
     } else {
       setSelected((index) => index ?? 0);
     }
+    window.addEventListener("resize", keepChapter, true);
     window.addEventListener("hashchange", followLink);
     query.addEventListener("change", update);
     return () => {
+      window.removeEventListener("resize", keepChapter, true);
       window.removeEventListener("hashchange", followLink);
       query.removeEventListener("change", update);
       trigger.current?.kill();
@@ -144,6 +163,7 @@ export function useVisionFilm(film: VisionScene["film"], active: boolean) {
       update();
     });
     observer.observe(video);
+    compact.addEventListener("change", update);
     portrait?.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
     query.addEventListener("change", update);
@@ -151,6 +171,7 @@ export function useVisionFilm(film: VisionScene["film"], active: boolean) {
     return () => {
       disposed = true;
       observer.disconnect();
+      compact.removeEventListener("change", update);
       portrait?.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
       query.removeEventListener("change", update);
