@@ -5,6 +5,12 @@ if ! command -v docker >/dev/null 2>&1; then
   exit 0
 fi
 
+BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+if [ -n "$BRANCH" ] && [ "$BRANCH" != "HEAD" ]; then
+  BRANCH_TAG="$(printf '%s' "$BRANCH" | tr '/: @#' '-----')"
+  export BRANCH_TAG
+fi
+
 if docker compose up --build -d; then
   echo "Login AI refreshed in Docker Desktop at http://localhost:8081."
 else

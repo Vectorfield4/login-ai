@@ -1,5 +1,6 @@
 services:
   login-ai:
+    image: login-ai:${BRANCH_TAG:-latest}
     build: .
     container_name: login-ai
     ports:
