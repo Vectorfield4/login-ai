@@ -17,6 +17,7 @@ import { showcase } from "./showcase";
 import { solutionPage } from "./solutionPage";
 import { solutionsPage } from "./solutionsPage";
 import { teamPage } from "./teamPage";
+import { tradingTerminal } from "./tradingTerminal";
 import { ui } from "./ui";
 
 export const ru = {
@@ -38,6 +39,7 @@ export const ru = {
   showcase,
   newsPage,
   teamPage,
+  tradingTerminal,
   pricing,
   calculator,
 };

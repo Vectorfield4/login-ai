@@ -69,6 +69,7 @@ import { sovereignModelDeployment } from "./fixtures/sovereign-model-deployment"
 import { speechAnalytics } from "./fixtures/speech-analytics";
 import { speechRecognitionSystems } from "./fixtures/speech-recognition-systems";
 import { syntheticData } from "./fixtures/synthetic-data";
+import { tradingSoftware } from "./fixtures/trading-software";
 import { uiUxDesign } from "./fixtures/ui-ux-design";
 import { videoGeneration } from "./fixtures/video-generation";
 import { voiceAudioGeneration } from "./fixtures/voice-audio-generation";
@@ -82,6 +83,7 @@ import type { Service } from "./services";
 export const services: Service[] = [
   softwareDevelopment,
   highloadBackend,
+  tradingSoftware,
   corporateWebsites,
   landingPages,
   uiUxDesign,

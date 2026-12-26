@@ -18,6 +18,7 @@ import { showcase } from "./showcase";
 import { solutionPage } from "./solutionPage";
 import { solutionsPage } from "./solutionsPage";
 import { teamPage } from "./teamPage";
+import { tradingTerminal } from "./tradingTerminal";
 import { ui } from "./ui";
 
 export const en: RuDict = {
@@ -39,6 +40,7 @@ export const en: RuDict = {
   showcase,
   newsPage,
   teamPage,
+  tradingTerminal,
   pricing,
   calculator,
 };

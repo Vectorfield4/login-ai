@@ -69,6 +69,7 @@ import { sovereign_model_deploymentEn } from "./en/sovereign-model-deployment";
 import { speechAnalyticsEn } from "./en/speech-analytics";
 import { speech_recognition_systemsEn } from "./en/speech-recognition-systems";
 import { syntheticDataEn } from "./en/synthetic-data";
+import { tradingSoftwareEn } from "./en/trading-software";
 import { uiUxDesignEn } from "./en/ui-ux-design";
 import { video_generationEn } from "./en/video-generation";
 import { voice_audio_generationEn } from "./en/voice-audio-generation";
@@ -143,6 +144,7 @@ import { sovereign_model_deploymentRu } from "./ru/sovereign-model-deployment";
 import { speechAnalyticsRu } from "./ru/speech-analytics";
 import { speech_recognition_systemsRu } from "./ru/speech-recognition-systems";
 import { syntheticDataRu } from "./ru/synthetic-data";
+import { tradingSoftwareRu } from "./ru/trading-software";
 import { uiUxDesignRu } from "./ru/ui-ux-design";
 import { video_generationRu } from "./ru/video-generation";
 import { voice_audio_generationRu } from "./ru/voice-audio-generation";
@@ -205,6 +207,7 @@ export const servicesRu = {
     "corporate-websites": corporate_websitesRu,
     "deterministic-rag-systems": deterministic_rag_systemsRu,
     "highload-backend": highload_backendRu,
+    "trading-software": tradingSoftwareRu,
     "image-generation": image_generationRu,
     "information-monitoring": information_monitoringRu,
     "landing-pages": landing_pagesRu,
@@ -284,6 +287,7 @@ export const servicesEn = {
     "corporate-websites": corporate_websitesEn,
     "deterministic-rag-systems": deterministic_rag_systemsEn,
     "highload-backend": highload_backendEn,
+    "trading-software": tradingSoftwareEn,
     "image-generation": image_generationEn,
     "information-monitoring": information_monitoringEn,
     "landing-pages": landing_pagesEn,

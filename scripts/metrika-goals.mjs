@@ -26,7 +26,7 @@ async function readGoalDefinitions() {
   );
 
   if (
-    definitions.length !== 9 ||
+    definitions.length !== 10 ||
     new Set(definitions.map(({ name }) => name)).size !== definitions.length
   ) {
     throw new Error(

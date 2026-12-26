@@ -134,8 +134,10 @@ its levels without controls), so content stays accessible.
   (layer conflicts with `global.css`, or unresolved `@/` imports in fixtures).
 - Do not change `trailingSlash`.
 - One SEO resolver only: `src/shared/data/seo.ts`. Do not add copies.
-- `react-hook-form`, `zod`, R3F/Three, MUI, i18next, Zustand, TanStack Query,
+- `react-hook-form`, `zod`, R3F, MUI, i18next, Zustand, TanStack Query,
   MSW and `vite-prerender-plugin` are gone — do not reintroduce those patterns.
+- The trading service island may import Three.js dynamically. Keep its
+  static poster and all offer text available without JavaScript or WebGL.
 
 ## Verification
 

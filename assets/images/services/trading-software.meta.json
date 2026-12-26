@@ -1,0 +1,28 @@
+{
+  "kind": "service",
+  "slug": "trading-software",
+  "title": "Разработка программного обеспечения для биржевой торговли",
+  "keywords": [
+    "automation",
+    "market",
+    "risk",
+    "data",
+    "api",
+    "monitoring",
+    "analytics",
+    "model",
+    "integration",
+    "audit"
+  ],
+  "topic": "Algorithmic trading and order controls",
+  "object": "a physical trading terminal with eleven machined candlesticks on steel stems, two keys and a rotary encoder",
+  "visual_config": {
+    "focal_element": "candlestick",
+    "environment_glow": "crimson_halo",
+    "control_layer": [],
+    "display_elements": [
+      "bar_chart"
+    ],
+    "composition": "ascending_diagonal"
+  }
+}

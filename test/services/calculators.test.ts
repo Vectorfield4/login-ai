@@ -59,6 +59,7 @@ const CALCULATOR_SERVICES = [
   "ai-presentations-training",
   "software-development",
   "highload-backend",
+  "trading-software",
   "ai-crm-integration",
   "ai-task-tracker-integration",
   "ai-erp-integration",

@@ -4,4 +4,9 @@
 coverage
 dist
 node_modules
+.cache
+data
+.worktrees
+.env*
+**/.git
 *.log

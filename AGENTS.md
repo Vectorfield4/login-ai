@@ -12,6 +12,14 @@ Radix Dialog + GSAP + Vitest 3 + Testing Library + Biome 2 + Storybook 9.
 
 ## Commands
 
+Use Node 24+ and the local Astro preview for ordinary work. Follow
+[local verification](README.md#local-verification). Skip Docker discovery,
+inspection, builds and restarts unless the current task expressly requests
+container work. The existing Compose details are recorded in the README.
+Install UI/UX packages and browser tools globally on the workstation. Reuse
+existing dependencies across worktrees and link global packages as needed.
+Keep application imports declared in the manifest and lockfile for CI.
+
 - `npm run dev` — dev server (port 4321)
 - `npm run build` — `tsc -b && astro build`, prerenders every route into `dist/`
 - `npm run preview` — serve the production build
@@ -47,7 +55,10 @@ Radix Dialog + GSAP + Vitest 3 + Testing Library + Biome 2 + Storybook 9.
 8. State lives in React. Forms use local state and the browser's own
    `elements`/`validity` API, data comes from build-time fixtures, cross-tree
    state uses context. That leaves react-hook-form, zod, react-query, zustand,
-   MSW, Three/R3F, i18next and TanStack Query without a job here.
+   MSW, R3F, i18next and TanStack Query without a job here. The trading
+   service loads Three.js on demand for its interactive model. Trading
+   software belongs in AI Finance. Keep only the offer and its presentation
+   on this site.
 9. Doc comments and `//` explanations in English. Test names and UI/i18n text in
    Russian.
 10. Always commit completed, authorized changes before handing them back. Stage

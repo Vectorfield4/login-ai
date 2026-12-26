@@ -1,4 +1,4 @@
-/** CTA event identifiers emitted by Login AI before they are grouped in Metrica. */
+/** Event identifiers emitted by Login AI before they are grouped in Metrica. */
 export const YM_GOALS = {
   homeFooterCta: "home_footer_cta",
   casesHubCta: "cases_hub_cta",
@@ -22,11 +22,12 @@ export const YM_GOALS = {
   showcaseBanner: "showcase_banner",
   serviceHomeOrder: "service_home_order",
   ctfGameCompleted: "ctf_game_completed",
+  tradingTerminal: "trading_terminal_activated",
 } as const;
 
 export type YmGoal = (typeof YM_GOALS)[keyof typeof YM_GOALS];
 
-/** Event identifiers mapped to the ten-goal reporting plan. */
+/** Group contact events by destination and keep interactive goals independent. */
 export const YM_GOAL_TARGETS: Record<YmGoal, string> = {
   [YM_GOALS.homeFooterCta]: "home_footer_cta",
   [YM_GOALS.casesHubCta]: "case_contact",
@@ -50,9 +51,10 @@ export const YM_GOAL_TARGETS: Record<YmGoal, string> = {
   [YM_GOALS.showcaseBanner]: "showcase_contact",
   [YM_GOALS.serviceHomeOrder]: "service_contact",
   [YM_GOALS.ctfGameCompleted]: "ctf_game_completed",
+  [YM_GOALS.tradingTerminal]: YM_GOALS.tradingTerminal,
 };
 
-/** API definitions for the eight grouped CTA goals and the separate CTF goal. */
+/** API definitions for grouped CTA goals, CTF completion and trading demo activation. */
 export const YM_GOAL_DEFINITIONS = [
   {
     name: "calculator_contact",
@@ -77,5 +79,11 @@ export const YM_GOAL_DEFINITIONS = [
     target: "ctf_game_completed",
     type: "contain",
     url: "ctf_game_completed",
+  },
+  {
+    name: "trading_terminal_activated",
+    target: "trading_terminal_activated",
+    type: "exact",
+    url: "trading_terminal_activated",
   },
 ] as const;

@@ -1,4 +1,4 @@
-# Yandex Metrika contact goals
+# Yandex Metrika goals
 
 The site uses counter `109615934`. Contact-oriented links carry a
 `data-ym-goal` event identifier. The shared click handler maps that identifier
@@ -8,14 +8,13 @@ as `lang`. It waits for the counter callback before navigating to contacts,
 with a one-second fallback when the counter is unavailable. Calculator
 configuration is kept in the contacts URL but is never sent to Metrika.
 
-The Metrika counter has eight grouped CTA goals, one email auto-goal, and one
-separate CTF completion goal. The source identifiers below remain distinct for
-placement-level reporting; RU and EN share a goal and are distinguished by the
-`lang` event parameter.
+The reporting plan covers eight grouped CTA goals, an automatic email goal,
+CTF completion and trading terminal activation. Source identifiers distinguish
+placements. RU and EN share each goal and send the language in `lang`.
 
 The repository keeps the event-to-goal mapping and grouped definitions in
-`src/shared/data/ymGoals.ts`. Run `npm run metrika:goals` to inspect the nine
-user-created action-goal definitions. To create only missing definitions, set
+`src/shared/data/ymGoals.ts`. Run `npm run metrika:goals` to inspect the ten
+action-goal definitions offline. To create only missing definitions, set
 `YANDEX_METRIKA_OAUTH_TOKEN` for the local process and run
 `npm run metrika:goals -- --apply`. The script skips matching existing action
 conditions and stops on name or condition conflicts; it never deletes goals.
@@ -50,8 +49,29 @@ and [goal list method](https://yandex.com/dev/metrika/en/management/openapi/goal
 | `showcase_banner` | Showcase banner CTA |
 | `service_home_order` | Home service spotlight order CTA |
 | `ctf_game_completed` | CTF kids game completion (existing event) |
+| `trading_terminal_activated` | First simulated disconnect in the trading software demo |
 
 The CTF goal is an existing non-contact conversion and stays separate from the
 eight grouped CTA goals. Its completion event is emitted by the game in
 `public/games/ctf-kids/index.html`. Navigation links, direct email links, and
 other non-contact actions are not tracked as CTA conversions.
+
+## Trading terminal activation
+
+The site sends the event directly from the demo button. Deploying the site
+does not create a goal in Metrika. Follow the [Metrika event setup guide](https://yandex.ru/support/metrica/ru/general/goal-js-event.html)
+to add the goal manually.
+
+1. Select counter `109615934` and open **Цели**. Check for an existing goal
+   with the same identifier and condition before adding one.
+2. Choose **Добавить цель** → **Целевое событие** (JavaScript event).
+3. Use `trading_terminal_activated` as both the name and the identifier.
+   Choose **совпадает** for an exact match and save the goal.
+4. Open either language of the `trading-software` service. Loading the page
+   should send zero activations. Simulate a disconnect and verify one
+   `reachGoal` call with the page path, `lang` and
+   `placement: "trading_terminal_activated"`. Reconnect and repeat the
+   disconnect on the same page. The count should remain one.
+
+The hero contact button continues to report `service_detail_hero` to
+`service_contact`. The demo switch never opens the contact form.

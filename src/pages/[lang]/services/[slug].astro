@@ -6,6 +6,7 @@ import { getServiceExamples } from "../../../app/data/serviceExamples";
 import { getServiceImage } from "../../../app/data/serviceImages";
 import BaseLayout from "../../../app/layouts/BaseLayout.astro";
 import { getServiceBySlug, getServices, TechStackSection } from "../../../entities/service";
+import { TradingTerminal } from "../../../features/trading-terminal";
 import { resolveBreadcrumbs } from "../../../shared/data/breadcrumbs";
 import { resolveEntityIcon } from "../../../shared/data/iconCatalog";
 import { routeUrl } from "../../../shared/data/routes";
@@ -64,7 +65,10 @@ const t = createT(currentLang, astroDicts);
 const cover = getServiceImage(slug);
 const examples = await getServiceExamples(service.examples);
 const archvizExamples = await getServiceExamples(service.archvizExamples);
-const heroImage = cover ? await getImage({ src: cover, width: 1200, height: 630, format: "webp", quality: 85 }) : undefined;
+const showTradingTerminal = slug === "trading-software";
+const heroImage = cover && !showTradingTerminal
+  ? await getImage({ src: cover, width: 1200, height: 630, format: "webp", quality: 85 })
+  : undefined;
 const Icon = resolveEntityIcon(service.icon);
 const breadcrumbs = resolveBreadcrumbs(`/services/${slug}`, currentLang);
 // Обратная связь: статьи, ссылающиеся на эту услугу в frontmatter. Список
@@ -99,43 +103,53 @@ const mechanismItems = service.mechanism?.map((item) => {
         <Breadcrumbs items={breadcrumbs.items} lang={currentLang} />
       ) : null}
 
-      <Section itemScope itemProp="mainEntity" itemType={schemaIri(SCHEMA_TYPE.service)}>
-        <Container>
-          <Stack gap={2}>
-            {heroImage ? (
-              <ImageHero
-                image={{ src: heroImage.src, width: 1200, height: 630 }}
-                title={service.title}
-                description={service.description}
-                icon={service.icon}
-                lang={currentLang}
-              />
-            ) : (
-              <>
-                <Stack direction="row" gap={2} alignItems="center">
-                  <IconCircle size={64}>
-                    <Icon size={28} />
-                  </IconCircle>
-                  <Typography variant="h2" component="h1" itemProp="name">
-                    {t(service.title)}
+      {showTradingTerminal ? (
+        <TradingTerminal
+          client:load
+          lang={currentLang}
+          title={service.title}
+          description={service.description}
+          tagline={service.tagline}
+        />
+      ) : (
+        <Section itemScope itemProp="mainEntity" itemType={schemaIri(SCHEMA_TYPE.service)}>
+          <Container>
+            <Stack gap={2}>
+              {heroImage ? (
+                <ImageHero
+                  image={{ src: heroImage.src, width: 1200, height: 630 }}
+                  title={service.title}
+                  description={service.description}
+                  icon={service.icon}
+                  lang={currentLang}
+                />
+              ) : (
+                <>
+                  <Stack direction="row" gap={2} alignItems="center">
+                    <IconCircle size={64}>
+                      <Icon size={28} />
+                    </IconCircle>
+                    <Typography variant="h2" component="h1" itemProp="name">
+                      {t(service.title)}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="body1" itemProp="description">
+                    {t(service.description)}
                   </Typography>
-                </Stack>
-                <Typography variant="body1" itemProp="description">
-                  {t(service.description)}
-                </Typography>
-              </>
-            )}
-            <Typography variant="h6" color="textSecondary">
-              {t(service.tagline)}
-            </Typography>
-            <Stack direction="row" gap={1}>
-              <Button href={routeUrl("/contacts", currentLang)} variant="contained" size="large" ymGoal={YM_GOALS.serviceDetailHero}>
-                {t("servicePage.ctaButton")}
-              </Button>
+                </>
+              )}
+              <Typography variant="h6" color="textSecondary">
+                {t(service.tagline)}
+              </Typography>
+              <Stack direction="row" gap={1}>
+                <Button href={routeUrl("/contacts", currentLang)} variant="contained" size="large" ymGoal={YM_GOALS.serviceDetailHero}>
+                  {t("servicePage.ctaButton")}
+                </Button>
+              </Stack>
             </Stack>
-          </Stack>
-        </Container>
-      </Section>
+          </Container>
+        </Section>
+      )}
 
       <BlockSection
         alt
