@@ -66,36 +66,43 @@ export function computeFlyoutFit(
 }
 
 /**
- * Measured viewport fit for a panel whose offset parent is the row it belongs
- * to. The panel anchors itself with `position: absolute; top: 0; left: 100%`,
- * so the parent rect gives the unshifted position and `scrollHeight` the
- * uncapped height — `rect.height` would report an already applied cap and
- * toggle it forever.
+ * Place sibling columns next to their expanded rows. CSS bounds each column's
+ * height separately, so use its visible height even when the inside can scroll.
+ * The wrapper's top is stable while the columns slide relative to one another.
  */
-export function useViewportFit<T extends HTMLElement>() {
+export function useViewportFit<T extends HTMLElement>(parentOffset = 0) {
   const ref = useRef<T>(null);
-  const [fit, setFit] = useState<FlyoutFit>({ offsetTop: 0, offsetLeft: 0 });
+  const [offsetTop, setOffsetTop] = useState(0);
 
   useLayoutEffect(() => {
+    const panel = ref.current;
+    const wrapper = panel?.parentElement;
+    if (!panel || !wrapper) return;
+    const previous = panel.previousElementSibling;
+    const row = previous?.querySelector('[aria-expanded="true"]')?.parentElement;
+
     const measure = () => {
-      const element = ref.current;
-      const anchor = element?.parentElement;
-      if (!element || !anchor) return;
-      const anchorRect = anchor.getBoundingClientRect();
-      const panelRect = element.getBoundingClientRect();
-      setFit(
-        computeFlyoutFit(
-          { top: anchorRect.top, left: anchorRect.left, width: anchorRect.width },
-          { width: panelRect.width, height: element.scrollHeight },
-          { width: window.innerWidth, height: window.innerHeight },
-        ),
+      const rect = wrapper.getBoundingClientRect();
+      const top = rect.top + (Number.parseFloat(getComputedStyle(wrapper).paddingTop) || 0);
+      const offset =
+        row && previous ? Math.max(0, parentOffset + row.offsetTop - previous.scrollTop) : 0;
+      const box = panel.getBoundingClientRect();
+      const fit = computeFlyoutFit(
+        { top: top + offset, left: rect.left, width: rect.width },
+        { width: box.width, height: box.height || panel.scrollHeight },
+        { width: window.innerWidth, height: window.innerHeight },
       );
+      setOffsetTop(offset + fit.offsetTop);
     };
 
     measure();
+    previous?.addEventListener("scroll", measure);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
+    return () => {
+      previous?.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, [parentOffset]);
 
-  return { ref, fit };
+  return { ref, offsetTop };
 }

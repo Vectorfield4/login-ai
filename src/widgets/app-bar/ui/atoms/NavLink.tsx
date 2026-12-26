@@ -1,5 +1,6 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
+import { ArrowUpRight, ChevronLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { tokens } from "@/shared/design/tokens.stylex.ts";
 
@@ -24,8 +25,10 @@ type NavLinkProps = {
   tone?: "default" | "primary";
   /** Optional inline icon (no circular background), e.g. a service menu entry. */
   icon?: ReactNode;
+  expanded?: boolean;
   onNavigate?: () => void;
   onMouseEnter?: () => void;
+  onFocus?: () => void;
   role?: string;
   style?: StyleXStyles;
 };
@@ -54,21 +57,59 @@ const styles = stylex.create({
   barTrigger: {
     display: "inline-flex",
     alignItems: "center",
-    gap: tokens.spacing05,
-    fontSize: "inherit",
-    fontFamily: "inherit",
-    cursor: "pointer",
+    paddingInline: "clamp(12px,1.1vw,20px) 2px",
+    color: "inherit",
+    fontWeight: 610,
+    whiteSpace: "nowrap",
+    borderRadius: "inherit",
+    textDecoration: "none",
+    ":focus-visible": { outline: "2px solid currentColor", outlineOffset: -3 },
   },
   item: {
-    display: "block",
-    padding: `${tokens.spacing1} ${tokens.spacing2}`,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    padding: "10px 15px",
+    minHeight: "clamp(45px, 5.8dvh, 61px)",
+    borderRadius: 7,
+    backgroundColor: `var(--nav-sheet, ${tokens.colorSurface})`,
     color: tokens.colorText,
+    fontSize: "clamp(15px, 1.08vw, 18px)",
+    lineHeight: 1.18,
+    letterSpacing: "-.013em",
+    fontWeight: 570,
     textDecoration: "none",
-    fontWeight: 500,
-    fontSize: tokens.sizeBody2,
-    ":hover": {
-      backgroundColor: tokens.colorActionHover,
+    transition: "background-color .24s, color .2s",
+    "--nav-icon": `var(--nav-selected, ${tokens.colorPrimary})`,
+    ":is(:hover,:focus-visible)": {
+      backgroundColor: `var(--nav-background, ${tokens.colorPrimary})`,
+      color: `var(--nav-foreground, ${tokens.colorPrimaryContrastText})`,
+      "--nav-icon": "currentColor",
+      "--nav-step": "3px",
+      "--nav-arrow": "1",
     },
+    ":focus-visible": { outline: "2px solid currentColor", outlineOffset: -4 },
+    "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+  },
+  ancestor: {
+    color: `var(--nav-ink, ${tokens.colorPrimaryContrastText})`,
+    backgroundColor: `var(--nav-selected, ${tokens.colorPrimary})`,
+    "--nav-icon": "currentColor",
+  },
+  rowText: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 13,
+    transform: "translateX(var(--nav-step, 0px))",
+    transition: "transform .24s cubic-bezier(.22,.61,.36,1)",
+    "@media (prefers-reduced-motion: reduce)": { transition: "none", transform: "none" },
+  },
+  arrow: {
+    flexShrink: 0,
+    opacity: "var(--nav-arrow, 0)",
+    transition: "opacity .2s",
+    "@media (hover: none)": { opacity: 1 },
   },
   drawer: {
     padding: `${tokens.spacing2} ${tokens.spacing2}`,
@@ -108,7 +149,7 @@ const styles = stylex.create({
     display: "inline-flex",
     alignItems: "center",
     flexShrink: 0,
-    color: tokens.colorPrimary,
+    color: `var(--nav-icon, ${tokens.colorPrimary})`,
   },
 });
 
@@ -130,8 +171,10 @@ export default function NavLink({
   current,
   tone = "default",
   icon,
+  expanded,
   onNavigate,
   onMouseEnter,
+  onFocus,
   role,
   style,
 }: NavLinkProps) {
@@ -142,17 +185,37 @@ export default function NavLink({
       rel={target === "_blank" ? "noopener noreferrer" : undefined}
       onClick={onNavigate}
       onMouseEnter={onMouseEnter}
+      onFocus={onFocus}
       role={role}
       aria-current={current}
+      aria-expanded={expanded}
+      aria-haspopup={expanded === undefined ? undefined : "menu"}
       {...stylex.props(
-        variant === "barTrigger" ? styles.bar : styles[variant],
+        styles[variant],
         tone === "primary" && styles.primary,
         active && styles.activeTint,
         active && underline && styles.activeUnderline,
+        expanded && styles.ancestor,
         style,
       )}
     >
-      {icon ? (
+      {variant === "item" ? (
+        <>
+          <span {...stylex.props(styles.rowText)}>
+            {icon && (
+              <span aria-hidden="true" {...stylex.props(styles.icon)}>
+                {icon}
+              </span>
+            )}
+            <span>{children}</span>
+          </span>
+          {expanded === undefined ? (
+            <ArrowUpRight size={17} aria-hidden="true" {...stylex.props(styles.arrow)} />
+          ) : (
+            <ChevronLeft size={16} aria-hidden="true" />
+          )}
+        </>
+      ) : icon ? (
         <span {...stylex.props(styles.withIcon)}>
           <span {...stylex.props(styles.icon)} aria-hidden="true">
             {icon}

@@ -1,0 +1,33 @@
+---
+import { visionScenes } from "../../shared/data/visionScenes";
+
+const slugs = visionScenes.map(({ slug }) => slug);
+const fonts = ["unbounded", "manrope"];
+const subsets = Astro.currentLocale === "en" ? ["latin"] : ["cyrillic", "latin"];
+---
+
+{fonts.flatMap((family) =>
+  subsets.map((subset) => (
+    <link rel="preload" href={`/fonts/${family}/${subset}.woff2`} as="font" type="font/woff2" crossorigin />
+  ))
+)}
+
+<script define:vars={{ slugs }}>
+  // A static home always starts with the first headline. When restoring a later
+  // chapter, show its still before React mounts and reveal only its own copy.
+  const requested = slugs.includes(location.hash.slice(1))
+    ? location.hash.slice(1)
+    : history.state?.visionChapter;
+  if (slugs.includes(requested) && requested !== slugs[0]) {
+    const style = document.documentElement.style;
+    style.setProperty("--vision-pending", "hidden");
+    style.setProperty("--vision-cover-" + slugs[0], "0");
+    style.setProperty("--vision-cover-" + requested, "1");
+    // Keep the static links usable if the application bundle fails to load.
+    window.setTimeout(() => {
+      style.removeProperty("--vision-pending");
+      style.removeProperty("--vision-cover-" + slugs[0]);
+      style.removeProperty("--vision-cover-" + requested);
+    }, 3500);
+  }
+</script>

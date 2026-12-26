@@ -3,7 +3,7 @@ import { Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_EMAIL } from "@/shared/config/constants";
 import { getCleanPath, routeUrl } from "@/shared/data/routes";
-import { tokens } from "@/shared/design/tokens.stylex.ts";
+import { darkTheme, tokens } from "@/shared/design/tokens.stylex.ts";
 import { useBreakpointDown } from "@/shared/hooks/useMatchMedia";
 import { type AppLang, useT } from "@/shared/hooks/useT";
 import Container from "@/shared/ui/atoms/Container";
@@ -36,9 +36,32 @@ const styles = stylex.create({
     top: 0,
     zIndex: tokens.zAppbar,
     backgroundColor: tokens.colorSurface,
-    boxShadow: tokens.shadow1,
+    borderBottom: `1px solid ${tokens.colorDivider}`,
     transition: "transform 180ms cubic-bezier(0.16, 1, 0.3, 1)",
     "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+  },
+  floating: {
+    height: 76,
+    marginBottom: -76,
+    display: "flex",
+    alignItems: "center",
+    "@media (max-width: 899px)": { height: 64, marginBottom: -64 },
+  },
+  clear: {
+    backgroundColor: "transparent",
+    borderColor: "transparent",
+    fontFamily: "Manrope, system-ui, sans-serif",
+  },
+  wide: {
+    maxWidth: "none",
+    paddingInline: "clamp(20px, 5vw, 112px)",
+    "@media (max-width: 1180px)": { paddingInline: 16 },
+  },
+  homeBrand: { paddingInlineStart: 0 },
+  menuButton: {
+    flexShrink: 0,
+    "@media (min-width: 900px)": { display: "none" },
+    ":focus-visible": { outline: "2px solid currentColor", outlineOffset: -2 },
   },
   hidden: { transform: "translateY(-100%)" },
   row: {
@@ -47,18 +70,47 @@ const styles = stylex.create({
     gap: tokens.spacing05,
     paddingBlock: tokens.spacing1,
   },
+  tools: {
+    display: "flex",
+    alignItems: "center",
+    gap: 2,
+    padding: 4,
+    borderRadius: 10,
+    "@media (max-width: 899px)": { gap: 0, paddingBlock: 0 },
+  },
+  onFilm: {
+    color: "#fbfcff",
+    "--nav-sheet": "#202c3c",
+    "--nav-selected": "#ffe493",
+    "--nav-ink": "#12243b",
+    "--nav-frame": "#151e2b",
+    "--nav-background": "#fbfcff",
+    "--nav-foreground": "#12243b",
+  },
   spacer: { flexGrow: 1 },
   email: {
     fontSize: tokens.sizeBody2,
     color: tokens.colorTextSecondary,
     textDecoration: "none",
     whiteSpace: "nowrap",
+    "@media (max-width: 899px)": { display: "none" },
     ":hover": { color: tokens.colorPrimary, textDecoration: "underline" },
   },
 });
 
 /** App shell header: brand, navigation, language and theme toggles, mobile drawer. */
-export function AppBar({ lang }: { lang: AppLang }) {
+export function AppBar({ lang, overlayId }: { lang: AppLang; overlayId?: string }) {
+  const [overFilm, setOverFilm] = useState(Boolean(overlayId));
+  useEffect(() => {
+    if (!overlayId) return;
+    const hero = document.getElementById(overlayId);
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setOverFilm(entry.isIntersecting), {
+      rootMargin: "-76px 0px 0px",
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [overlayId]);
   const t = useT(lang);
   const currentPath = getCleanPath(useCurrentPathname());
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -102,7 +154,10 @@ export function AppBar({ lang }: { lang: AppLang }) {
     <header
       {...stylex.props(
         styles.bar,
-        hidden && !focusWithin && !drawerOpen && !menuOpen && styles.hidden,
+        Boolean(overlayId) && styles.floating,
+        overFilm && darkTheme,
+        overFilm && styles.clear,
+        hidden && !overFilm && !focusWithin && !drawerOpen && !menuOpen && styles.hidden,
       )}
       onFocusCapture={() => setFocusWithin(true)}
       onBlurCapture={(event) => {
@@ -112,24 +167,36 @@ export function AppBar({ lang }: { lang: AppLang }) {
         }
       }}
     >
-      <Container style={styles.row}>
-        {isMobile ? (
-          <IconButton label={t("ui.menu.openMenu")} onClick={() => setDrawerOpen(true)}>
+      <Container style={[styles.row, Boolean(overlayId) && styles.wide]}>
+        {isMobile || overlayId ? (
+          <IconButton
+            label={t("ui.menu.openMenu")}
+            onClick={() => setDrawerOpen(true)}
+            style={styles.menuButton}
+            aria-expanded={drawerOpen}
+            aria-haspopup="dialog"
+          >
             <Menu size={20} />
           </IconButton>
         ) : null}
-        <Brand href={routeUrl("/", lang)} lang={lang} />
+        <Brand
+          href={routeUrl("/", lang)}
+          lang={lang}
+          style={Boolean(overlayId) && styles.homeBrand}
+        />
         {isMobile ? null : (
           <a href={`mailto:${CONTACT_EMAIL}`} {...stylex.props(styles.email)}>
             {CONTACT_EMAIL}
           </a>
         )}
         <div {...stylex.props(styles.spacer)} />
-        {isMobile ? null : (
-          <AppBarNav currentPath={currentPath} lang={lang} onOpenChange={setMenuOpen} />
-        )}
-        <LanguageToggle lang={lang} />
-        <ThemeToggle lang={lang} />
+        <div {...stylex.props(styles.tools, overFilm && styles.onFilm)}>
+          {isMobile ? null : (
+            <AppBarNav currentPath={currentPath} lang={lang} onOpenChange={setMenuOpen} />
+          )}
+          <LanguageToggle lang={lang} />
+          <ThemeToggle lang={lang} />
+        </div>
       </Container>
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} label={t("ui.menu.openMenu")}>
         <AppBarDrawer

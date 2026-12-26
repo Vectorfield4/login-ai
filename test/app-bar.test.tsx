@@ -187,6 +187,51 @@ describe("AppBar", () => {
     expect(items[0]).toHaveTextContent("Все решения");
   });
 
+  it("открывает меню стрелкой и по Escape возвращает фокус на кнопку", () => {
+    renderAppBar("/");
+    const toggle = screen.getByRole("button", { name: "Решения" });
+    fireEvent.keyDown(toggle, { key: "ArrowDown" });
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const rows = screen.getAllByRole("menuitem");
+    expect(rows[0]).toHaveFocus();
+    fireEvent.keyDown(rows[0], { key: "ArrowUp" });
+    expect(rows.at(-1)).toHaveFocus();
+    fireEvent.keyDown(document.activeElement as HTMLElement, { key: "Escape" });
+    expect(toggle).toHaveFocus();
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  it("закрывает меню при клике снаружи и при переходе фокуса в соседний раздел", () => {
+    renderAppBar("/");
+    const toggle = screen.getByRole("button", { name: "Услуги" });
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    fireEvent.pointerDown(document.body);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    fireEvent.focusIn(screen.getByRole("button", { name: "Компания" }));
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("переходит по вложенным колонкам стрелками и сохраняет путь до услуги", () => {
+    renderAppBar("/");
+    fireEvent.click(screen.getByRole("button", { name: "Услуги" }));
+    const direction = screen.getByRole("menuitem", { name: "Инженерия и интеграции" });
+    fireEvent.focus(direction);
+    const group = screen.getByRole("menuitem", { name: "ИИ-интеграции" });
+    fireEvent.focus(group);
+    expect(direction).toHaveAttribute("aria-expanded", "true");
+    expect(group).toHaveAttribute("aria-expanded", "true");
+    fireEvent.keyDown(group, { key: "ArrowLeft" });
+    const row = screen.getByRole("menuitem", { name: "Интеграция ИИ с CRM" });
+    expect(row).toHaveFocus();
+    fireEvent.keyDown(row, { key: "ArrowRight" });
+    expect(group).toHaveFocus();
+    fireEvent.keyDown(group, { key: "ArrowRight" });
+    expect(direction).toHaveFocus();
+  });
+
   it("закрывает прошлый раздел сразу при переключении на другой", () => {
     renderAppBar("/ru/cases/");
 

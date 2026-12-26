@@ -1,4 +1,15 @@
 export const home = {
+  vision: {
+    sight: "Computer\nvision",
+    sightText: "Use your cameras to spot defects, check packaging and count items on the line.",
+    training: "AI training\nfor teams",
+    trainingText: "Your team learns to write prompts and check AI answers on real tasks.",
+    people: "People\noperations",
+    peopleText: "We review your sales conversations and suggest ways to handle common objections.",
+    discuss: "Discuss a project",
+    detail: "How it works",
+    chapters: "Our solutions",
+  },
   heroSubtitle: "AI solutions for business: from agentic systems to content generation.",
   heroText:
     "We automate processes, deploy computer vision, improve customer service, and accelerate content creation – fast, simple, and measurable.",

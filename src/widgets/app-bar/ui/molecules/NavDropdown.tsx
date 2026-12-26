@@ -1,11 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
 import { ChevronDown } from "lucide-react";
+import { type KeyboardEvent, useCallback, useId, useLayoutEffect, useRef } from "react";
 import { routeUrl } from "@/shared/data/routes";
 import { tokens } from "@/shared/design/tokens.stylex.ts";
 import { type AppLang, useT } from "@/shared/hooks/useT";
 import { isItemActive, type NavItem } from "../../model/nav";
-import NavLink, { activeNavLink } from "../atoms/NavLink";
-import NavChildrenList from "./NavChildrenList";
+import NavLink from "../atoms/NavLink";
+import NavFlyout from "./NavFlyout";
 
 type NavDropdownProps = {
   item: NavItem;
@@ -22,56 +23,63 @@ type NavDropdownProps = {
 };
 
 const styles = stylex.create({
-  root: { position: "relative" },
+  root: {
+    display: "flex",
+    alignItems: "stretch",
+    color: tokens.colorText,
+    borderRadius: 6,
+    transition: "background-color .24s, color .2s",
+    "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+  },
+  current: { backgroundColor: tokens.colorPrimarySoft, color: tokens.colorPrimarySoftText },
+  open: {
+    backgroundColor: `var(--nav-selected, ${tokens.colorPrimary})`,
+    color: `var(--nav-ink, ${tokens.colorPrimaryContrastText})`,
+  },
   trigger: {
+    minHeight: 44,
     display: "inline-flex",
     alignItems: "center",
-    gap: tokens.spacing05,
-    padding: `${tokens.spacing1} ${tokens.spacing2}`,
+    gap: 8,
+    paddingInline: "clamp(10px, 1vw, 18px)",
     backgroundColor: "transparent",
-    border: "1px solid transparent",
-    borderRadius: "0px",
-    color: tokens.colorText,
-    fontWeight: 600,
+    border: "none",
+    borderRadius: "inherit",
+    color: "inherit",
+    fontWeight: 610,
     fontSize: "inherit",
+    letterSpacing: "inherit",
     fontFamily: "inherit",
     cursor: "pointer",
-    transition: `background-color ${tokens.durationShortest} ease, border-radius ${tokens.durationShortest} ease, border-color ${tokens.durationShortest} ease`,
-    ":hover": {
-      backgroundColor: tokens.colorActionHover,
-      borderRadius: tokens.radiusBorder,
-      borderColor: tokens.colorDivider,
-    },
-    ":focus-visible": {
-      outline: `2px solid ${tokens.colorPrimary}`,
-      outlineOffset: "2px",
-    },
+    ":focus-visible": { outline: "2px solid currentColor", outlineOffset: -3 },
+  },
+  arrowButton: {
+    minWidth: 32,
+    paddingInline: "4px 12px",
+    "@media (pointer: coarse)": { minWidth: 44 },
   },
   chevron: {
-    flexShrink: 0,
-    verticalAlign: "middle",
-    transition: `transform ${tokens.durationShortest} ease`,
+    transition: "transform .28s cubic-bezier(.2,.7,.2,1)",
+    "@media (prefers-reduced-motion: reduce)": { transition: "none" },
   },
   chevronOpen: { transform: "rotate(180deg)" },
   panel: {
     position: "absolute",
     top: "100%",
-    left: 0,
-    minWidth: 232,
-    marginTop: tokens.spacing05,
-    padding: `${tokens.spacing1} 0`,
-    borderRadius: tokens.radiusBorder,
-    backgroundColor: tokens.colorSurface,
-    boxShadow: tokens.shadow8,
+    right: 0,
+    minWidth: "100%",
+    // Gaps between columns must not cover the buttons or film underneath.
+    pointerEvents: "none",
+    paddingTop: 10,
+    display: "flex",
+    flexDirection: "row-reverse",
+    alignItems: "flex-start",
+    gap: 5,
     zIndex: tokens.zAppbar,
   },
 });
 
-/**
- * Bar entry that opens a menu of its section on hover: the trigger link plus
- * the panel with the "all entries" link and the section entries. The open state
- * is controlled by the nav, so opening another section closes this one at once.
- */
+/** Keep each index reachable as a link, with its own independent disclosure control. */
 export default function NavDropdown({
   item,
   currentPath,
@@ -83,51 +91,79 @@ export default function NavDropdown({
 }: NavDropdownProps) {
   const t = useT(lang);
   const sectionActive = isItemActive(currentPath, item);
+  const panelId = useId();
+  const panel = useRef<HTMLDivElement>(null);
+  const focusEdge = useRef<"first" | "last" | null>(null);
+  const pinned = useRef(false);
+  const focusItem = useCallback((last: boolean) => {
+    const links = panel.current?.querySelectorAll<HTMLElement>('[role="menuitem"]');
+    if (links?.length) links[last ? links.length - 1 : 0].focus();
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!open) pinned.current = false;
+    if (open && focusEdge.current) focusItem(focusEdge.current === "last");
+    focusEdge.current = null;
+  }, [open, focusItem]);
+
+  const handleKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (panel.current?.contains(event.target as Node)) return;
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    const last = event.key === "ArrowUp";
+    if (open) focusItem(last);
+    else {
+      focusEdge.current = last ? "last" : "first";
+      onEnter();
+    }
+  };
 
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: hover container
-    <div onMouseEnter={onEnter} onMouseLeave={onLeave} {...stylex.props(styles.root)}>
-      {item.path ? (
+    // biome-ignore lint/a11y/noStaticElementInteractions: the native link and disclosure share a hover area
+    <div
+      onMouseEnter={onEnter}
+      onMouseLeave={onLeave}
+      onKeyDown={handleKey}
+      {...stylex.props(styles.root, sectionActive && styles.current, open && styles.open)}
+    >
+      {item.path && (
         <NavLink
           href={routeUrl(item.path, lang)}
           variant="barTrigger"
-          active={sectionActive}
+          onNavigate={onNavigate}
           current={sectionActive ? (currentPath === item.path ? "page" : "true") : undefined}
         >
           {t(item.titleKey)}
-          <ChevronDown
-            size={14}
-            aria-hidden="true"
-            {...stylex.props(styles.chevron, open && styles.chevronOpen)}
-          />
         </NavLink>
-      ) : (
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-haspopup="menu"
-          {...stylex.props(styles.trigger, sectionActive && activeNavLink)}
-        >
-          {t(item.titleKey)}
-          <ChevronDown
-            size={14}
-            aria-hidden="true"
-            {...stylex.props(styles.chevron, open && styles.chevronOpen)}
-          />
-        </button>
       )}
-      {open ? (
-        <div role="menu" {...stylex.props(styles.panel)}>
-          <NavChildrenList
-            item={item}
-            currentPath={currentPath}
-            lang={lang}
-            variant="item"
-            itemRole="menuitem"
-            onNavigate={onNavigate}
-          />
+      <button
+        type="button"
+        aria-label={t(item.titleKey)}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-controls={open ? panelId : undefined}
+        onClick={() => {
+          if (open && pinned.current) onNavigate();
+          else {
+            pinned.current = true;
+            onEnter();
+          }
+        }}
+        {...stylex.props(styles.trigger, Boolean(item.path) && styles.arrowButton)}
+      >
+        {!item.path && t(item.titleKey)}
+        <ChevronDown
+          size={15}
+          strokeWidth={1.7}
+          aria-hidden="true"
+          {...stylex.props(styles.chevron, open && styles.chevronOpen)}
+        />
+      </button>
+      {open && (
+        <div id={panelId} ref={panel} {...stylex.props(styles.panel)}>
+          <NavFlyout item={item} lang={lang} currentPath={currentPath} onNavigate={onNavigate} />
         </div>
-      ) : null}
+      )}
     </div>
   );
 }

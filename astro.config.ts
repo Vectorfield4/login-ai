@@ -60,6 +60,8 @@ export default defineConfig({
   i18n: {
     defaultLocale: "ru",
     locales: ["ru", "en"],
-    routing: { prefixDefaultLocale: false },
+    // Both languages have explicit [lang] routes. The extra Russian home
+    // at / must remain directly accessible alongside /ru/ and /en/.
+    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
 });

@@ -5,12 +5,14 @@ import { getHomeNewsColumns } from "../features/home-news/model/newsFeed";
 import { routeUrl } from "../shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "../shared/data/schema";
 import { resolvePageMeta } from "../shared/data/seo";
+import { visionScenes } from "../shared/data/visionScenes";
 import { YM_GOALS } from "../shared/data/ymGoals";
 import { astroDicts } from "../shared/i18n/dict";
 import { createT } from "../shared/i18n/t";
 import { Container, Section } from "../shared/ui/atoms";
 import { SectionHeader } from "../shared/ui/molecules";
 import { CtaBlock } from "../shared/ui/organisms/CtaBlock";
+import { VisionHero } from "../shared/ui/organisms/VisionHero";
 import { AppBar } from "../widgets/app-bar";
 
 const lang = "ru" as const;
@@ -21,9 +23,15 @@ const meta = resolvePageMeta(lang, "/");
 
 <BaseLayout lang={lang} title={meta.title} description={meta.description} path="/">
   <div class="page">
-    <AppBar lang={lang} client:visible />
+    <AppBar lang={lang} overlayId="vision" client:load />
     <main class="page-main" itemScope itemType={schemaIri(SCHEMA_TYPE.webPage)}>
-      <Section alt>
+      <VisionHero
+        lang={lang}
+        id="vision"
+        scenes={visionScenes}
+        client:load
+      />
+      <Section alt id="news">
         <Container>
           <SectionHeader
             eyebrow={t("home.newsEyebrow")}

@@ -1,4 +1,22 @@
-import { Gamepad2 } from "lucide-react";
+import {
+  Boxes,
+  Building2,
+  ChartNoAxesCombined,
+  Code2,
+  Factory,
+  Gamepad2,
+  Headset,
+  Hospital,
+  Image,
+  Layers,
+  Mail,
+  Newspaper,
+  ScanEye,
+  ScanSearch,
+  ShieldCheck,
+  UsersRound,
+  Workflow,
+} from "lucide-react";
 import {
   getServices,
   groupServices,
@@ -46,13 +64,27 @@ export interface NavItem {
   children?: NavChild[];
 }
 
+const solutionIcons: Record<string, SvgIconComponent> = {
+  "agentic-systems": Workflow,
+  "computer-vision": ScanEye,
+  "defect-detection": ScanSearch,
+  "interior-3d-visualization": Boxes,
+  "customer-experience": Headset,
+  "content-generation": Image,
+  "app-development-systems": Code2,
+  "medical-clinics": Hospital,
+  manufacturers: Factory,
+  "real-estate": Building2,
+  "reputation-management": ShieldCheck,
+};
+
 function toChildren(
   entries: { slug: string; navTitle: string; icon?: SvgIconComponent; emoji?: string }[],
 ): NavChild[] {
   return entries.map((entry) => ({
     slug: entry.slug,
     titleKey: entry.navTitle,
-    icon: entry.icon,
+    icon: entry.icon ?? solutionIcons[entry.slug],
     emoji: entry.emoji,
   }));
 }
@@ -133,11 +165,16 @@ export const NAV_ITEMS: NavItem[] = [
   {
     titleKey: "ui.menu.company",
     children: [
-      { slug: "news", path: "/news", titleKey: "ui.menu.news" },
-      { slug: "cases", path: "/cases", titleKey: "ui.menu.cases" },
-      { slug: "team", path: "/team", titleKey: "ui.menu.team" },
-      { slug: "contacts", path: "/contacts", titleKey: "ui.menu.contacts" },
-      { slug: "investors", path: "/investors", titleKey: "ui.menu.investors" },
+      { slug: "news", path: "/news", titleKey: "ui.menu.news", icon: Newspaper },
+      { slug: "cases", path: "/cases", titleKey: "ui.menu.cases", icon: Layers },
+      { slug: "team", path: "/team", titleKey: "ui.menu.team", icon: UsersRound },
+      { slug: "contacts", path: "/contacts", titleKey: "ui.menu.contacts", icon: Mail },
+      {
+        slug: "investors",
+        path: "/investors",
+        titleKey: "ui.menu.investors",
+        icon: ChartNoAxesCombined,
+      },
     ],
   },
 ];

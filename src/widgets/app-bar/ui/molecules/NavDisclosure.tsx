@@ -18,6 +18,7 @@ const styles = stylex.create({
   trigger: {
     display: "flex",
     alignItems: "center",
+    justifyContent: "space-between",
     width: "100%",
     gap: tokens.spacing05,
     padding: `${tokens.spacing2} ${tokens.spacing2}`,
@@ -31,10 +32,12 @@ const styles = stylex.create({
     textAlign: "left",
     cursor: "pointer",
   },
+  expanded: { backgroundColor: "#ffe493", color: "#12243b" },
   chevron: {
     flexShrink: 0,
     verticalAlign: "middle",
     transition: `transform ${tokens.durationShortest} ease`,
+    "@media (prefers-reduced-motion: reduce)": { transition: "none" },
   },
   chevronOpen: { transform: "rotate(180deg)" },
   panel: { display: "flex", flexDirection: "column" },
@@ -55,7 +58,7 @@ export default function NavDisclosure({
         onClick={onToggle}
         aria-expanded={open}
         aria-current={active ? "true" : undefined}
-        {...stylex.props(styles.trigger, active && activeNavLink)}
+        {...stylex.props(styles.trigger, active && activeNavLink, open && styles.expanded)}
       >
         {label}
         <ChevronDown

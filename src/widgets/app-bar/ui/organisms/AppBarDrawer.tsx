@@ -81,7 +81,6 @@ export default function AppBarDrawer({ currentPath, lang, onNavigate }: AppBarDr
                 item={item}
                 currentPath={currentPath}
                 lang={lang}
-                variant="subItem"
                 onNavigate={onNavigate}
               />
             </NavDisclosure>

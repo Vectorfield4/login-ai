@@ -16,6 +16,7 @@ import {
 import { YM_GOAL_TARGETS } from "../../shared/data/ymGoals";
 import { darkThemeClassName } from "../../shared/design/theme";
 import ContactFormDialog from "../../shared/ui/organisms/ContactFormDialog";
+import HomeFilmHead from "./HomeFilmHead.astro";
 
 interface Props {
   lang: "ru" | "en";
@@ -124,6 +125,7 @@ const ogType = resolveOgType(path);
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    {path === "/" && <HomeFilmHead />}
     <link rel="stylesheet" href="/stylex.css" />
     <title>{meta.title}</title>
     <meta name="description" content={finalDescription} />

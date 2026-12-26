@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { routeUrl } from "@/shared/data/routes";
 import { SCHEMA_TYPE, schemaIri } from "@/shared/data/schema";
 import { tokens } from "@/shared/design/tokens.stylex.ts";
@@ -19,7 +19,7 @@ type AppBarNavProps = {
  * gap between the trigger and its panel; hovering another section or a plain
  * link closes the current one at once.
  */
-const CLOSE_DELAY_MS = 250;
+const CLOSE_DELAY_MS = 180;
 
 const styles = stylex.create({
   nav: {
@@ -33,7 +33,9 @@ const styles = stylex.create({
     },
     alignItems: "center",
     gap: tokens.spacing05,
-    marginLeft: tokens.spacing2,
+    position: "relative",
+    fontSize: "clamp(15px,1.05vw,18px)",
+    letterSpacing: "-.016em",
   },
 });
 
@@ -47,12 +49,13 @@ export default function AppBarNav({ currentPath, lang, onOpenChange }: AppBarNav
   const [openKey, setOpenKey] = useState<string | null>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  const cancelClose = () => {
+  const nav = useRef<HTMLElement>(null);
+  const cancelClose = useCallback(() => {
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
-  };
+  }, []);
 
   const openSection = (key: string) => {
     cancelClose();
@@ -60,29 +63,51 @@ export default function AppBarNav({ currentPath, lang, onOpenChange }: AppBarNav
     onOpenChange(true);
   };
 
-  const closeNow = () => {
+  const closeNow = useCallback(() => {
     cancelClose();
     setOpenKey(null);
     onOpenChange(false);
-  };
+  }, [cancelClose, onOpenChange]);
 
   const scheduleClose = () => {
     cancelClose();
     closeTimerRef.current = window.setTimeout(() => {
-      setOpenKey(null);
-      onOpenChange(false);
+      if (!nav.current?.querySelector('[role="menu"] :focus-visible')) closeNow();
     }, CLOSE_DELAY_MS);
   };
 
-  useEffect(
-    () => () => {
-      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    },
-    [],
-  );
+  useEffect(() => cancelClose, [cancelClose]);
+  useEffect(() => {
+    if (!openKey) return;
+    const outside = (event: Event) => {
+      if (!(event.target instanceof Node)) return;
+      const section = nav.current?.querySelector('button[aria-expanded="true"]')?.parentElement;
+      if (
+        !nav.current?.contains(event.target) ||
+        (event.type === "focusin" && !section?.contains(event.target))
+      )
+        closeNow();
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (nav.current?.contains(document.activeElement)) {
+        nav.current.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus();
+      }
+      closeNow();
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [openKey, closeNow]);
 
   return (
     <nav
+      ref={nav}
       itemScope
       itemType={schemaIri(SCHEMA_TYPE.siteNavigationElement)}
       {...stylex.props(styles.nav)}
